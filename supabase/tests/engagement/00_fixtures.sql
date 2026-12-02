@@ -468,6 +468,122 @@ CREATE TRIGGER trigger_notify_admin_initiated
 REVOKE EXECUTE ON FUNCTION public.notify_admin_initiated_notification() FROM PUBLIC, anon, authenticated;
 
 -- ---------------------------------------------------------------------------
+-- chat + complaints (021 / 031 / 077 / 101 / 135) and the justified chat
+-- access gate admin_log_message_read as of migration 136.
+-- ---------------------------------------------------------------------------
+CREATE TABLE public.conversations (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  application_id UUID UNIQUE REFERENCES public.applications (id) ON DELETE CASCADE,
+  barista_id UUID NOT NULL REFERENCES public.users (id) ON DELETE CASCADE,
+  business_id UUID NOT NULL REFERENCES public.users (id) ON DELETE CASCADE,
+  last_message_at TIMESTAMPTZ,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+CREATE TABLE public.messages (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  conversation_id UUID NOT NULL REFERENCES public.conversations (id) ON DELETE CASCADE,
+  sender_id UUID NOT NULL REFERENCES public.users (id) ON DELETE CASCADE,
+  message_text TEXT NOT NULL CHECK (length(message_text) > 0 AND length(message_text) <= 2000),
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
+CREATE TABLE public.application_disputes (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  application_id UUID NOT NULL REFERENCES public.applications (id) ON DELETE CASCADE,
+  reporter_role TEXT NOT NULL CHECK (reporter_role IN ('barista', 'business')),
+  reporter_id UUID NOT NULL REFERENCES public.users (id) ON DELETE CASCADE,
+  reportee_id UUID NOT NULL REFERENCES public.users (id) ON DELETE CASCADE,
+  category TEXT NOT NULL DEFAULT 'other',
+  severity TEXT NOT NULL DEFAULT 'warning',
+  description TEXT NOT NULL DEFAULT 'fixture dispute description, thirty characters plus',
+  status TEXT NOT NULL DEFAULT 'submitted'
+    CHECK (status IN ('submitted', 'under_review', 'resolved', 'dismissed')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (application_id, reporter_role)
+);
+
+CREATE TABLE public.user_reports (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  reporter_id UUID NOT NULL REFERENCES public.users (id) ON DELETE CASCADE,
+  target_type TEXT NOT NULL CHECK (target_type IN ('user', 'job', 'message', 'review', 'business', 'branch')),
+  target_id UUID NOT NULL,
+  target_user_id UUID REFERENCES public.users (id) ON DELETE SET NULL,
+  reason_code TEXT NOT NULL DEFAULT 'other',
+  status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'triaged', 'resolved', 'dismissed')),
+  created_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+
+CREATE OR REPLACE FUNCTION public.admin_log_message_read(p_conversation_id uuid, p_reason text)
+RETURNS bigint
+LANGUAGE plpgsql
+SECURITY DEFINER
+SET search_path TO 'pg_catalog', 'public'
+AS $function$
+DECLARE
+  v_admin_id UUID := (SELECT auth.uid());
+  v_conv RECORD;
+  v_justified BOOLEAN := false;
+  v_audit_id BIGINT;
+BEGIN
+  PERFORM public.raise_admin_only();
+
+  IF p_reason IS NULL OR length(p_reason) < 10 THEN
+    RAISE EXCEPTION 'admin_log_message_read: reason must be at least 10 characters'
+      USING ERRCODE = '22023';
+  END IF;
+
+  SELECT c.application_id, c.barista_id, c.business_id
+    INTO v_conv
+    FROM public.conversations c
+    WHERE c.id = p_conversation_id;
+
+  IF NOT FOUND THEN
+    RAISE EXCEPTION 'admin_log_message_read: conversation not found'
+      USING ERRCODE = '02000';
+  END IF;
+
+  IF EXISTS (
+    SELECT 1 FROM public.application_disputes
+    WHERE application_id = v_conv.application_id
+      AND status IN ('submitted', 'under_review')
+  ) THEN
+    v_justified := true;
+  END IF;
+
+  IF NOT v_justified AND EXISTS (
+    SELECT 1 FROM public.user_reports
+    WHERE status IN ('open', 'triaged')
+      AND (
+        (target_type = 'user' AND target_id IN (v_conv.barista_id, v_conv.business_id))
+        OR (target_type = 'message' AND target_id IN (
+          SELECT id FROM public.messages WHERE conversation_id = p_conversation_id
+        ))
+        OR (reporter_id IN (v_conv.barista_id, v_conv.business_id)
+            AND target_user_id IN (v_conv.barista_id, v_conv.business_id))
+      )
+  ) THEN
+    v_justified := true;
+  END IF;
+
+  IF NOT v_justified THEN
+    RAISE EXCEPTION 'admin_log_message_read: no open dispute or report justifies access'
+      USING ERRCODE = '42501';
+  END IF;
+
+  INSERT INTO public.audit_log
+    (admin_id, action, target_table, target_id, before, after, reason)
+  VALUES
+    (v_admin_id, 'message.read', 'conversations', p_conversation_id, NULL, NULL, p_reason)
+  RETURNING id INTO v_audit_id;
+
+  RETURN v_audit_id;
+END;
+$function$;
+REVOKE EXECUTE ON FUNCTION public.admin_log_message_read(uuid, text) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_log_message_read(uuid, text) TO authenticated, service_role;
+
+-- ---------------------------------------------------------------------------
 -- Test helpers
 -- ---------------------------------------------------------------------------
 CREATE SCHEMA IF NOT EXISTS test;
