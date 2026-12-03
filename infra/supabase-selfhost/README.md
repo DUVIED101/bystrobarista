@@ -185,8 +185,16 @@ To unfreeze: `ALTER ROLE authenticator RESET pgrst.db_pre_request; NOTIFY pgrst,
   `pg_dump`, Storage tarball, pgsodium key volume → `bb-s3:bystrobarista-backups/<stamp>`,
   14-day retention, last 3 copies kept locally.
 - `scripts/restore.sh <dir | bb-s3:bucket/stamp>` — monthly drill on a scratch stack.
-- External heartbeat on `https://api.bystrobarista.com/auth/v1/health` and `/rest/v1/`
-  (UptimeRobot or Yandex Monitoring), disk alert at 80 %.
+- `bystrobarista-supabase.service` (enabled by `deploy.sh`) runs `docker compose up -d --wait`
+  after every boot; `bystrobarista-supabase-watchdog.timer` runs `scripts/watchdog.sh` every
+  2 min and starts any service that is not running (log: `journalctl -t bystrobarista-watchdog`).
+  Docker's restart policy alone left `rest` down for 7 h after the hard reset of 2026-12-03.
+  To stop services on purpose, `touch MAINTENANCE` in this directory first and remove it
+  afterwards; `restore.sh` does that itself.
+- External heartbeat: `.github/workflows/uptime.yml` runs `smoke-test.sh` plus the web pages
+  every 5 min from GitHub; two failures in a row fail the run and GitHub e-mails the account
+  that last edited the schedule. Needs the repo secret `SUPABASE_ANON_KEY`. Disk alert at 80 % is
+  still open.
 - Cloudflare / RKN no longer matter for the API: nginx answers from Moscow.
 
 ## Lessons from the first rehearsal (2026-09-08)

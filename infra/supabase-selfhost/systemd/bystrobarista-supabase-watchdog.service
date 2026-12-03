@@ -1,0 +1,8 @@
+[Unit]
+Description=Start any stopped container of the BystroBarista Supabase stack
+Requires=docker.service
+After=docker.service bystrobarista-supabase.service
+
+[Service]
+Type=oneshot
+ExecStart=/opt/bystrobarista/supabase/scripts/watchdog.sh

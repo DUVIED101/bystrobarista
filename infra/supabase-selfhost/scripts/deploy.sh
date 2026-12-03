@@ -36,7 +36,7 @@ log "Syncing to $HOST:${REMOTE_DIR}…"
 ssh "$HOST" "mkdir -p $REMOTE_DIR"
 rsync -az --delete \
   --exclude '.env' --exclude 'volumes/db/data' --exclude 'volumes/storage' \
-  --exclude 'backups' --exclude 'sql/vault-secrets.sql' --exclude 'volumes/api/envoy/lds.yaml' \
+  --exclude 'backups' --exclude 'sql/vault-secrets.sql' --exclude 'volumes/api/envoy/lds.yaml' --exclude 'MAINTENANCE' \
   "$STAGE/" "$HOST:$REMOTE_DIR/"
 
 log "Starting / updating containers…"
@@ -60,6 +60,11 @@ sed "s/__DOMAIN__/\$DOMAIN/g" nginx-api.conf > /etc/nginx/sites-available/supaba
 rm -f /etc/nginx/sites-enabled/00-default
 ln -sf /etc/nginx/sites-available/supabase-api /etc/nginx/sites-enabled/supabase-api
 nginx -t && systemctl reload nginx
+# Bring the stack up after every boot and restart stopped containers every 2 min.
+install -m 0644 systemd/*.service systemd/*.timer /etc/systemd/system/
+systemctl daemon-reload
+systemctl enable bystrobarista-supabase.service
+systemctl enable --now bystrobarista-supabase-watchdog.timer
 # Nightly backup at 03:00 MSK (00:00 UTC).
 ( crontab -l 2>/dev/null | grep -v 'supabase/scripts/backup.sh' || true; echo "0 0 * * * $REMOTE_DIR/scripts/backup.sh >> /var/log/bystrobarista-backup.log 2>&1" ) | crontab -
 docker compose ps

@@ -24,7 +24,9 @@ fi
 [[ -f "$WORK/db.dump" ]] || { echo "ERROR: $WORK/db.dump not found" >&2; exit 1; }
 ( cd "$WORK" && sha256sum -c --quiet SHA256SUMS )
 
-log "Stopping API services (db stays up)…"
+touch MAINTENANCE
+trap 'rm -f MAINTENANCE' EXIT
+log "Stopping API services (db stays up; watchdog paused)…"
 docker compose stop auth rest realtime storage functions meta studio api-gw supavisor >/dev/null
 
 log "Restoring roles…"

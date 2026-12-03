@@ -1,0 +1,45 @@
+name: uptime
+
+# External heartbeat for prod. A failed scheduled run makes GitHub e-mail the
+# account that last edited this schedule (Settings → Notifications → Actions).
+# Fails only when the check fails twice in a row, a minute apart.
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: uptime
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: infra/supabase-selfhost/scripts/smoke-test.sh
+          sparse-checkout-cone-mode: false
+
+      - name: API smoke test + web pages
+        env:
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          if [[ -z "$SUPABASE_ANON_KEY" ]]; then
+            echo "::warning::repo secret SUPABASE_ANON_KEY is not set, uptime check skipped"
+            exit 0
+          fi
+          check() {
+            bash infra/supabase-selfhost/scripts/smoke-test.sh || return 1
+            for url in https://app.bystrobarista.com https://www.bystrobarista.com; do
+              code=$(curl -sS -L -o /dev/null -w '%{http_code}' --max-time 20 "$url" || true)
+              echo "  $url → $code"
+              [[ "$code" == 200 ]] || return 1
+            done
+          }
+          check && exit 0
+          echo "::warning::first attempt failed, retrying in 60 s"
+          sleep 60
+          check || { echo "::error::prod is down (two failed checks in a row)"; exit 1; }
