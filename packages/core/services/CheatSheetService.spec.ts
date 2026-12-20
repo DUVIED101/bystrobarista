@@ -180,6 +180,25 @@ describe('getRegisterPhotoUrl', () => {
   });
 });
 
+describe('removeRegisterPhotos', () => {
+  it('deletes the given paths from the private bucket in one call', async () => {
+    const remove = jest.fn(() => Promise.resolve({ data: [], error: null }));
+    mockStorageFrom.mockReturnValue({ remove });
+    const paths = ['owner-1/branch-1/register_1.jpg', 'owner-1/branch-1/register_2.jpg'];
+
+    await CheatSheetService.removeRegisterPhotos(paths);
+
+    expect(mockStorageFrom.mock.calls).toEqual([['cheat-sheet-photos']]);
+    expect(remove.mock.calls).toEqual([[paths]]);
+  });
+
+  it('skips the network call when there is nothing to delete', async () => {
+    await CheatSheetService.removeRegisterPhotos([]);
+
+    expect(mockStorageFrom).not.toHaveBeenCalled();
+  });
+});
+
 describe('normalizeDraft', () => {
   it.each<{ name: string; draft: BranchCheatSheetDraft; expected: BranchCheatSheetDraft }>([
     {

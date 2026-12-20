@@ -21,7 +21,7 @@ export const ChatsStackTablet: React.FC = () => {
       <Stack.Screen
         name="ConversationsList"
         getComponent={() => require('../screens/_tablet/ChatsTabletScreen').ChatsTabletScreen}
-        options={{ headerShown: false }}
+        options={{ headerShown: false, title: t('nav.chat') }}
       />
       <Stack.Screen
         name="Chat"

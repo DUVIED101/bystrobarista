@@ -35,7 +35,7 @@ export const BusinessProfileStack: React.FC = () => {
         getComponent={() =>
           require('../screens/business/BusinessProfileScreen').BusinessProfileScreen
         }
-        options={{ headerShown: false }}
+        options={{ headerShown: false, title: t('nav.tabs.profile') }}
       />
       <Stack.Screen
         name="BusinessProfileSetup"

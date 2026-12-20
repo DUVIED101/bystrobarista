@@ -105,6 +105,12 @@ export const CheatSheetService = {
     return path;
   },
 
+  async removeRegisterPhotos(paths: string[]): Promise<void> {
+    if (paths.length === 0) return;
+    const { error } = await supabase.storage.from(BUCKET).remove(paths);
+    if (error) throw error;
+  },
+
   async getRegisterPhotoUrl(path: string): Promise<string> {
     const { data, error } = await supabase.storage
       .from(BUCKET)

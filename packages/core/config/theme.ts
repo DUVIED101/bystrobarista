@@ -39,7 +39,7 @@ export type ThemeColors = { [K in keyof typeof LIGHT_COLORS]: string };
 export const DARK_COLORS: ThemeColors = {
   primary: '#D2915C',
   onPrimary: '#1C120B',
-  secondary: '#E29A62',
+  secondary: '#F28C38',
   accent: '#FF8A5C',
   onAccent: '#FFFFFF',
   background: '#121212',

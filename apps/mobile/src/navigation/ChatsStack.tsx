@@ -32,7 +32,7 @@ export const ChatsStack: React.FC = () => {
         getComponent={() =>
           require('../screens/chat/ConversationsListScreen').ConversationsListScreen
         }
-        options={{ headerShown: false }}
+        options={{ headerShown: false, title: t('nav.chat') }}
       />
       <Stack.Screen
         name="Chat"

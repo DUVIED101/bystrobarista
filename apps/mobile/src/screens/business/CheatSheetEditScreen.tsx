@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -54,6 +54,22 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
   const [isLoading, setIsLoading] = useState(true);
   const [isUploading, setIsUploading] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  // Storage paths for orphan cleanup: the photo stored on the server, and
+  // every photo uploaded in this session that hasn't been saved yet.
+  const savedPhotoPathRef = useRef<string | null>(null);
+  const unsavedUploadsRef = useRef<string[]>([]);
+
+  useEffect(
+    () => () => {
+      const unsaved = unsavedUploadsRef.current;
+      if (unsaved.length > 0) {
+        CheatSheetService.removeRegisterPhotos(unsaved).catch(error =>
+          console.warn('Cheat sheet photo cleanup failed:', error)
+        );
+      }
+    },
+    []
+  );
 
   useEffect(() => {
     let cancelled = false;
@@ -61,6 +77,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
       try {
         const sheet = await CheatSheetService.getForBranch(branchId);
         if (!sheet || cancelled) return;
+        savedPhotoPathRef.current = sheet.registerPhotoPath;
         setDraft({
           registerPhotoPath: sheet.registerPhotoPath,
           wifiName: sheet.wifiName,
@@ -124,6 +141,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
     setIsUploading(true);
     try {
       const path = await CheatSheetService.uploadRegisterPhoto(ownerId, branchId, uri);
+      unsavedUploadsRef.current.push(path);
       patch({ registerPhotoPath: path });
       setPhotoPreview(uri);
     } catch (error) {
@@ -142,6 +160,15 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
     setIsSaving(true);
     try {
       await CheatSheetService.save(branchId, draft);
+      const kept = draft.registerPhotoPath;
+      const obsolete = [savedPhotoPathRef.current, ...unsavedUploadsRef.current].filter(
+        (path): path is string => !!path && path !== kept
+      );
+      savedPhotoPathRef.current = kept;
+      unsavedUploadsRef.current = [];
+      CheatSheetService.removeRegisterPhotos(obsolete).catch(error =>
+        console.warn('Cheat sheet photo cleanup failed:', error)
+      );
       showSuccessToast(t('cheatSheet.saved'));
       navigation.goBack();
     } catch (error) {

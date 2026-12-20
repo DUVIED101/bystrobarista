@@ -30,7 +30,7 @@ export const BusinessSearchStack: React.FC = () => {
       <Stack.Screen
         name="BaristaFeed"
         getComponent={() => require('../screens/business/BaristaFeedScreen').BaristaFeedScreen}
-        options={{ headerShown: false }}
+        options={{ headerShown: false, title: t('nav.tabs.baristas') }}
       />
       <Stack.Screen
         name="ViewBaristaProfile"

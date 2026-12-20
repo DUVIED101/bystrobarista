@@ -1470,6 +1470,7 @@
   },
   "common": {
     "save": "Save",
+    "choose": "Choose",
     "cancel": "Cancel",
     "delete": "Delete",
     "edit": "Edit",
