@@ -32,7 +32,12 @@ tiWithDefaults.defaultProps.maxFontSizeMultiplier = 1.5;
 // RN 0.73 + iOS 18+ leaks pending callbacks from AccessibilityInfo when the
 // app backgrounds (e.g. during OAuth SFSafariViewController). Dev-only noise
 // that covers the screen with a yellow LogBox; harmless in production.
-LogBox.ignoreLogs([/Excessive number of pending callbacks/]);
+LogBox.ignoreLogs([
+  /Excessive number of pending callbacks/,
+  // Theme preference is applied during bootstrap, before any useColorScheme
+  // subscriber exists; the native event has no listener yet. Harmless.
+  /Sending `appearanceChanged` with no listeners registered/,
+]);
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import { AppNavigator } from './navigation/AppNavigator';
 import { useNotificationSetup } from './hooks/useNotificationSetup';

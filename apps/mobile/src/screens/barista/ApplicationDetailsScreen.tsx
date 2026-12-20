@@ -1013,7 +1013,7 @@ const useStyles = makeStyles(colors => ({
     alignItems: 'center',
   },
   completeButtonDisabled: {
-    backgroundColor: colors.textSecondary,
+    backgroundColor: '#6B7280',
   },
   completeButtonText: {
     color: colors.onAccent,
