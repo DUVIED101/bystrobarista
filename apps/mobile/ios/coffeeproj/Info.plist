@@ -56,10 +56,10 @@
 		<key>NSAllowsLocalNetworking</key>
 		<true/>
 	</dict>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>БыстроБариста использует геолокацию, чтобы показывать вакансии рядом с вами.</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Камера нужна, чтобы снять фото профиля или заведения прямо в приложении.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>БыстроБариста использует геолокацию, чтобы показывать вакансии рядом с вами.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Нужен доступ к фото для загрузки изображений профиля и заведения.</string>
 	<key>UIAppFonts</key>
@@ -67,6 +67,23 @@
 		<string>MaterialCommunityIcons.ttf</string>
 		<string>Ionicons.ttf</string>
 	</array>
+	<key>UIApplicationSceneManifest</key>
+	<dict>
+		<key>UIApplicationSupportsMultipleScenes</key>
+		<false/>
+		<key>UISceneConfigurations</key>
+		<dict>
+			<key>UIWindowSceneSessionRoleApplication</key>
+			<array>
+				<dict>
+					<key>UISceneConfigurationName</key>
+					<string>Default Configuration</string>
+					<key>UISceneDelegateClassName</key>
+					<string>$(PRODUCT_MODULE_NAME).SceneDelegate</string>
+				</dict>
+			</array>
+		</dict>
+	</dict>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>remote-notification</string>
