@@ -53,6 +53,12 @@ export const validateImageAsset = (asset: AssetForValidation): PhotoRejection | 
 export const buildBusinessLogoPath = (ownerId: string, timestamp: number): string =>
   `${ownerId}/logo_${timestamp}.jpg`;
 
+export const buildCheatSheetPhotoPath = (
+  ownerId: string,
+  branchId: string,
+  timestamp: number
+): string => `${ownerId}/${branchId}/register_${timestamp}.jpg`;
+
 export const buildBranchPhotoPath = (
   ownerId: string,
   branchId: string,

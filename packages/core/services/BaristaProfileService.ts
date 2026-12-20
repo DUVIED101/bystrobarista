@@ -33,6 +33,7 @@ export class BaristaProfileService {
         bio: data.bio,
         years_of_experience: data.yearsOfExperience,
         equipment_experience: data.equipmentExperience || [],
+        brewing_methods: data.brewingMethods ?? [],
         certifications: data.certifications || [],
         languages: data.languages || [],
         preferred_metro_stations: data.preferredMetroStations || [],
@@ -136,6 +137,9 @@ export class BaristaProfileService {
       }
       if (updates.equipmentExperience !== undefined) {
         dbUpdates.equipment_experience = updates.equipmentExperience;
+      }
+      if (updates.brewingMethods !== undefined) {
+        dbUpdates.brewing_methods = updates.brewingMethods;
       }
       if (updates.certifications !== undefined) {
         dbUpdates.certifications = updates.certifications;
@@ -419,6 +423,7 @@ export class BaristaProfileService {
       bio: db.bio,
       yearsOfExperience: db.years_of_experience,
       equipmentExperience: db.equipment_experience || [],
+      brewingMethods: db.brewing_methods || [],
       certifications: db.certifications || [],
       languages: db.languages || [],
       preferredMetroStations: db.preferred_metro_stations || [],

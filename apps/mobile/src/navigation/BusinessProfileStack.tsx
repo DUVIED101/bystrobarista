@@ -9,6 +9,7 @@ export type BusinessProfileStackParamList = {
   BusinessProfileHome: undefined;
   BusinessProfileSetup: undefined;
   BranchManagement: { businessId: string };
+  BranchCheatSheet: { branchId: string; branchName: string };
   BusinessReviews: undefined;
   UserReviews: { userId: string };
   NotificationFeed: undefined;
@@ -48,6 +49,13 @@ export const BusinessProfileStack: React.FC = () => {
           require('../screens/business/BranchManagementScreen').BranchManagementScreen
         }
         options={{ title: t('nav.branches') }}
+      />
+      <Stack.Screen
+        name="BranchCheatSheet"
+        getComponent={() =>
+          require('../screens/business/CheatSheetEditScreen').CheatSheetEditScreen
+        }
+        options={{ title: t('cheatSheet.title') }}
       />
       <Stack.Screen
         name="BusinessReviews"

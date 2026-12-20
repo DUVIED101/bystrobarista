@@ -1,6 +1,7 @@
 import {
   buildBusinessLogoPath,
   buildBranchPhotoPath,
+  buildCheatSheetPhotoPath,
   canAddPhoto,
   isFileTooLarge,
   MAX_PHOTO_BYTES,
@@ -22,6 +23,14 @@ describe('storage paths', () => {
       const path = buildBranchPhotoPath('owner-uuid-1', 'branch-uuid-2', 1700000000000);
 
       expect(path).toBe('owner-uuid-1/branch-uuid-2/photo_1700000000000.jpg');
+    });
+  });
+
+  describe('buildCheatSheetPhotoPath', () => {
+    it('puts owner then branch first, as the cheat-sheet-photos storage policies read them', () => {
+      const path = buildCheatSheetPhotoPath('owner-uuid-1', 'branch-uuid-2', 1700000000000);
+
+      expect(path).toBe('owner-uuid-1/branch-uuid-2/register_1700000000000.jpg');
     });
   });
 });

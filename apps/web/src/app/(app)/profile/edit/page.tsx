@@ -17,9 +17,11 @@ import {
   withSchedulePart,
 } from "@bystrobarista/core/config/schedulePatterns";
 import {
+  BREWING_METHODS,
   DAYS_OF_WEEK,
   WORKLOAD_TYPES,
   type BaristaProfile,
+  type BrewingMethod,
   type DayOfWeek,
   type ShiftTime,
   type WorkloadType,
@@ -117,6 +119,7 @@ function BaristaProfileEditWizard(): React.JSX.Element {
   const [bio, setBio] = useState("");
   const [yearsOfExperience, setYearsOfExperience] = useState("");
   const [selectedEquipment, setSelectedEquipment] = useState<string[]>([]);
+  const [brewingMethods, setBrewingMethods] = useState<BrewingMethod[]>([]);
   const [medicalBookExpiresOn, setMedicalBookExpiresOn] = useState("");
   const [preferredMetroStations, setPreferredMetroStations] = useState<
     string[]
@@ -179,6 +182,7 @@ function BaristaProfileEditWizard(): React.JSX.Element {
               : "",
           );
           setSelectedEquipment(profile.equipmentExperience);
+          setBrewingMethods(profile.brewingMethods ?? []);
           setCertifications(profile.certifications);
           setPreferredMetroStations(profile.preferredMetroStations);
           setSelectedShiftTimes(profile.preferredShiftTimes);
@@ -297,6 +301,7 @@ function BaristaProfileEditWizard(): React.JSX.Element {
           ? parseFloat(yearsOfExperience)
           : undefined,
         equipmentExperience: selectedEquipment,
+        brewingMethods,
         certifications,
         languages: ["Russian"],
         preferredMetroStations: normalizePreferredMetroStations(
@@ -503,6 +508,26 @@ function BaristaProfileEditWizard(): React.JSX.Element {
                   </div>
                 </div>
               ))}
+            </div>
+            <div className="flex flex-col gap-1">
+              <span className={sectionLabel}>
+                {t("baristaSetup.fieldBrewingMethods")}
+              </span>
+              <div className="flex flex-wrap gap-2">
+                {BREWING_METHODS.map((value) => (
+                  <button
+                    key={value}
+                    type="button"
+                    aria-pressed={brewingMethods.includes(value)}
+                    onClick={() =>
+                      setBrewingMethods(toggleIn(brewingMethods, value))
+                    }
+                    className={chip(brewingMethods.includes(value))}
+                  >
+                    {t(`brewingMethod.${value}`)}
+                  </button>
+                ))}
+              </div>
             </div>
             <label className="flex flex-col gap-1">
               <span className={sectionLabel}>{t("medicalBook.label")}</span>

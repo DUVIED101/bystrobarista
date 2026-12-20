@@ -25,9 +25,11 @@ import {
   isMetroAnySelection,
 } from "@bystrobarista/core/config/metroFilter";
 import {
+  BREWING_METHODS,
   DAYS_OF_WEEK,
   WORKLOAD_TYPES,
   type BaristaProfile,
+  type BrewingMethod,
   type DayOfWeek,
   type ShiftTime,
   type WorkloadType,
@@ -124,6 +126,7 @@ type Form = {
   bio: string;
   yearsOfExperience: string;
   equipment: string[];
+  brewingMethods: BrewingMethod[];
   medicalBookExpiresOn: string;
   metroStations: string[];
   shiftTimes: ShiftTime[];
@@ -148,6 +151,7 @@ const formFromProfile = (
   yearsOfExperience:
     profile.yearsOfExperience != null ? String(profile.yearsOfExperience) : "",
   equipment: profile.equipmentExperience,
+  brewingMethods: profile.brewingMethods ?? [],
   medicalBookExpiresOn: profile.medicalBookExpiresOn ?? "",
   metroStations: profile.preferredMetroStations,
   shiftTimes: profile.preferredShiftTimes,
@@ -298,6 +302,7 @@ export default function ProfilePage(): React.JSX.Element {
           ? parseFloat(form.yearsOfExperience)
           : undefined,
         equipmentExperience: form.equipment,
+        brewingMethods: form.brewingMethods,
         certifications: profile.certifications,
         preferredMetroStations: normalizePreferredMetroStations(
           form.city,
@@ -786,6 +791,26 @@ export default function ProfilePage(): React.JSX.Element {
                   </div>
                 ))}
                 <span className={fieldLabel}>
+                  {t("baristaSetup.fieldBrewingMethods")}
+                </span>
+                <div className="mt-1 flex flex-wrap gap-2">
+                  {BREWING_METHODS.map((value) => (
+                    <button
+                      key={value}
+                      type="button"
+                      aria-pressed={form.brewingMethods.includes(value)}
+                      onClick={() =>
+                        patch({
+                          brewingMethods: toggleIn(form.brewingMethods, value),
+                        })
+                      }
+                      className={chip(form.brewingMethods.includes(value))}
+                    >
+                      {t(`brewingMethod.${value}`)}
+                    </button>
+                  ))}
+                </div>
+                <span className={fieldLabel}>
                   {t("baristaProfileScreen.certifications")}
                 </span>
                 <div className="mt-1 flex flex-col gap-2">
@@ -899,6 +924,18 @@ export default function ProfilePage(): React.JSX.Element {
                         {otherEquipment.join(", ")}
                       </p>
                     )}
+                  </>
+                )}
+                {profile.brewingMethods.length > 0 && (
+                  <>
+                    <p className={label}>
+                      {t("baristaSetup.fieldBrewingMethods")}
+                    </p>
+                    <p className="text-sm">
+                      {profile.brewingMethods
+                        .map((m) => t(`brewingMethod.${m}`))
+                        .join(", ")}
+                    </p>
                   </>
                 )}
                 {profile.certifications.length > 0 && (

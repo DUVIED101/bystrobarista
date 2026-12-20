@@ -16,8 +16,13 @@ import type {
   ShiftTime,
   DayOfWeek,
   WorkloadType,
+  BrewingMethod,
 } from '@bystrobarista/core/types/baristaProfile';
-import { DAYS_OF_WEEK, WORKLOAD_TYPES } from '@bystrobarista/core/types/baristaProfile';
+import {
+  BREWING_METHODS,
+  DAYS_OF_WEEK,
+  WORKLOAD_TYPES,
+} from '@bystrobarista/core/types/baristaProfile';
 import type { Equipment } from '@bystrobarista/core/types/business';
 import { DEFAULT_CITY, getCityLabel, type CityCode } from '@bystrobarista/core/types/city';
 import { COLORS, EQUIPMENT_TYPES } from '@bystrobarista/core/config/constants';
@@ -88,6 +93,7 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
     const [showCityModal, setShowCityModal] = useState(false);
     const [showAvailableFromModal, setShowAvailableFromModal] = useState(false);
     const [showWorkloadModal, setShowWorkloadModal] = useState(false);
+    const [showBrewingModal, setShowBrewingModal] = useState(false);
     const [showDaysModal, setShowDaysModal] = useState(false);
     const [pendingAvailableFrom, setPendingAvailableFrom] = useState<Date>(() =>
       parseIsoDate(currentFilters.availableFromDateMax)
@@ -225,6 +231,25 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
     const handleClearWorkload = useCallback(() => {
       onFilterChange({ ...currentFilters, workloadTypesAny: undefined });
       setShowWorkloadModal(false);
+    }, [currentFilters, onFilterChange]);
+
+    const handleBrewingToggle = useCallback(
+      (method: BrewingMethod) => {
+        const current = currentFilters.brewingMethodsAny || [];
+        const next = current.includes(method)
+          ? current.filter(m => m !== method)
+          : [...current, method];
+        onFilterChange({
+          ...currentFilters,
+          brewingMethodsAny: next.length > 0 ? next : undefined,
+        });
+      },
+      [currentFilters, onFilterChange]
+    );
+
+    const handleClearBrewing = useCallback(() => {
+      onFilterChange({ ...currentFilters, brewingMethodsAny: undefined });
+      setShowBrewingModal(false);
     }, [currentFilters, onFilterChange]);
 
     const handleDayToggle = useCallback(
@@ -395,6 +420,23 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
               {t('baristaFilterBar.workload')}
               {(currentFilters.workloadTypesAny?.length ?? 0) > 0 &&
                 ` (${currentFilters.workloadTypesAny?.length})`}
+            </Text>
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            style={[
+              styles.filterChip,
+              (currentFilters.brewingMethodsAny?.length ?? 0) > 0 && styles.filterChipActive,
+            ]}
+            onPress={() => setShowBrewingModal(true)}>
+            <Text
+              style={[
+                styles.filterChipText,
+                (currentFilters.brewingMethodsAny?.length ?? 0) > 0 && styles.filterChipTextActive,
+              ]}>
+              {t('baristaFilterBar.brewing')}
+              {(currentFilters.brewingMethodsAny?.length ?? 0) > 0 &&
+                ` (${currentFilters.brewingMethodsAny?.length})`}
             </Text>
           </TouchableOpacity>
 
@@ -740,6 +782,66 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
                     (currentFilters.workloadTypesAny?.length ?? 0) > 0 && styles.doneButtonHalf,
                   ]}
                   onPress={() => setShowWorkloadModal(false)}>
+                  <Text style={styles.doneButtonText}>
+                    {t('baristaFilterBar.done', { defaultValue: 'Готово' })}
+                  </Text>
+                </TouchableOpacity>
+              </View>
+            </View>
+          </Pressable>
+        </Modal>
+
+        <Modal
+          visible={showBrewingModal}
+          animationType="slide"
+          transparent
+          onRequestClose={() => setShowBrewingModal(false)}>
+          <Pressable style={styles.modalOverlay} onPress={() => setShowBrewingModal(false)}>
+            <View style={styles.modalContent} onStartShouldSetResponder={() => true}>
+              <View style={styles.modalHeader}>
+                <Text style={styles.modalTitle}>{t('baristaFilterBar.chooseBrewing')}</Text>
+                <TouchableOpacity onPress={() => setShowBrewingModal(false)}>
+                  <Text style={styles.closeButton}>✕</Text>
+                </TouchableOpacity>
+              </View>
+
+              <View style={styles.optionList}>
+                {BREWING_METHODS.map(method => {
+                  const isSelected = currentFilters.brewingMethodsAny?.includes(method) || false;
+                  return (
+                    <TouchableOpacity
+                      key={method}
+                      style={[styles.optionItem, isSelected && styles.optionItemSelected]}
+                      onPress={() => handleBrewingToggle(method)}>
+                      <Text
+                        style={[
+                          styles.optionItemText,
+                          isSelected && styles.optionItemTextSelected,
+                        ]}>
+                        {t(`brewingMethod.${method}`)}
+                      </Text>
+                      {isSelected && <Text style={styles.checkmark}>✓</Text>}
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+
+              <View style={styles.modalButtonsRow}>
+                {(currentFilters.brewingMethodsAny?.length ?? 0) > 0 && (
+                  <TouchableOpacity
+                    style={[styles.doneButton, styles.clearButton]}
+                    onPress={handleClearBrewing}>
+                    <Text style={[styles.doneButtonText, styles.clearButtonText]}>
+                      {t('baristaFilterBar.clear', { defaultValue: 'Очистить' })}
+                    </Text>
+                  </TouchableOpacity>
+                )}
+                <TouchableOpacity
+                  style={[
+                    styles.doneButton,
+                    (currentFilters.brewingMethodsAny?.length ?? 0) > 0 && styles.doneButtonHalf,
+                  ]}
+                  onPress={() => setShowBrewingModal(false)}>
                   <Text style={styles.doneButtonText}>
                     {t('baristaFilterBar.done', { defaultValue: 'Готово' })}
                   </Text>

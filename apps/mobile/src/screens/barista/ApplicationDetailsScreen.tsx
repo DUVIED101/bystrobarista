@@ -26,6 +26,7 @@ import { handleApiError } from '../../utils/handleApiError';
 import { ApplicationService } from '@bystrobarista/core/services/ApplicationService';
 import { ReviewService } from '@bystrobarista/core/services/ReviewService';
 import { ReviewModal } from '../../components/ReviewModal';
+import { CheatSheetCard } from '../../components/CheatSheetCard';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { queryKeys } from '../../lib/queryClient';
 import {
@@ -34,7 +35,7 @@ import {
   getShiftStart,
 } from '@bystrobarista/core/utils/shiftLifecycle';
 import type { Application, DisputeSummary } from '@bystrobarista/core/types/application';
-import type { ApplicationId, UserId } from '@bystrobarista/core/types/ids';
+import type { ApplicationId, BranchId, UserId } from '@bystrobarista/core/types/ids';
 import type { ApplicationReview } from '@bystrobarista/core/types/review';
 
 type BaristaStackParamList = {
@@ -534,6 +535,10 @@ export const ApplicationDetailsScreen: React.FC<Props> = ({ navigation, route })
           ) : null}
           {job?.branchName && <Text style={styles.branchName}>{job.branchName}</Text>}
         </View>
+
+        {job?.branchId && (
+          <CheatSheetCard branchId={job.branchId as BranchId} status={currentStatus} />
+        )}
 
         {/* Location */}
         {(job?.location?.address || job?.metroStation) && (
