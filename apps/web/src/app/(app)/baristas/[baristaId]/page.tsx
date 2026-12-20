@@ -142,7 +142,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
 
   return (
     <div className="mx-auto max-w-2xl pb-24">
-      <div className="rounded-card border border-line bg-white p-4">
+      <div className="rounded-card border border-line bg-surface p-4">
         <div className="flex items-center gap-4">
           {profile.avatarUrl ? (
             <button
@@ -160,7 +160,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
               />
             </button>
           ) : (
-            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary text-2xl font-bold text-white">
+            <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary text-2xl font-bold text-on-primary">
               {profile.firstName[0]}
               {profile.lastName[0]}
             </div>
@@ -222,20 +222,20 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       </div>
 
       {profile.bio && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>{t("viewBarista.about")}</h2>
           <p className="whitespace-pre-wrap text-sm">{profile.bio}</p>
         </div>
       )}
 
       {workExperiences.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <WorkExperienceList experiences={workExperiences} locale={locale} />
         </div>
       )}
 
       {profile.equipmentExperience.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("viewBarista.equipmentExperience")}
           </h2>
@@ -250,7 +250,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       )}
 
       {profile.brewingMethods.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("baristaSetup.fieldBrewingMethods")}
           </h2>
@@ -265,7 +265,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       )}
 
       {profile.certifications.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>{t("viewBarista.certifications")}</h2>
           {profile.certifications.map((certification, index) => (
             <p key={certification} className="text-sm leading-relaxed">
@@ -275,7 +275,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
         </div>
       )}
 
-      <div className="mt-4 rounded-card border border-line bg-white p-4">
+      <div className="mt-4 rounded-card border border-line bg-surface p-4">
         <h2 className={sectionTitle}>{t("medicalBook.label")}</h2>
         <span
           className={`inline-block rounded-chip px-2.5 py-1 text-xs font-medium ${MEDICAL_BOOK_CLASSES[medicalStatus]}`}
@@ -287,7 +287,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       {isCityCode(profile.city) &&
         MetroService.hasMetro(profile.city) &&
         profile.preferredMetroStations.length > 0 && (
-          <div className="mt-4 rounded-card border border-line bg-white p-4">
+          <div className="mt-4 rounded-card border border-line bg-surface p-4">
             <h2 className={sectionTitle}>{t("viewBarista.preferredMetro")}</h2>
             <div className="flex flex-wrap gap-1.5">
               {isMetroAnySelection(profile.preferredMetroStations) ? (
@@ -304,7 +304,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
         )}
 
       {profile.preferredShiftTimes.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("viewBarista.preferredShiftTimes")}
           </h2>
@@ -319,7 +319,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       )}
 
       {(profile.hourlyRateMin != null || profile.hourlyRateMax != null) && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>{t("viewBarista.hourlyRate")}</h2>
           <p className="text-sm font-semibold text-primary">
             {profile.hourlyRateMin != null &&
@@ -332,7 +332,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       )}
 
       {profile.availableFromDate && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("baristaSetup.fieldAvailableFrom")}
           </h2>
@@ -341,7 +341,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       )}
 
       {profile.workloadTypes.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("baristaSetup.fieldWorkloadTypes")}
           </h2>
@@ -356,7 +356,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       )}
 
       {profile.availableDays.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("baristaSetup.fieldAvailableDays")}
           </h2>
@@ -371,7 +371,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       )}
 
       {profile.preferredSchedulePatterns.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("baristaSetup.fieldSchedulePatterns")}
           </h2>
@@ -386,7 +386,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
       )}
 
       {profile.portfolioPhotos.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>{t("viewBarista.portfolio")}</h2>
           <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">
             {profile.portfolioPhotos.map((url, i) => (
@@ -418,7 +418,7 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
                 : `/jobs/new?offerTo=${baristaId}`
             }
             data-tour="barista.offer"
-            className="block rounded-card bg-primary px-4 py-3 text-center text-sm font-semibold text-white"
+            className="block rounded-card bg-primary px-4 py-3 text-center text-sm font-semibold text-on-primary"
           >
             {t("viewBarista.offerJob")}
           </Link>

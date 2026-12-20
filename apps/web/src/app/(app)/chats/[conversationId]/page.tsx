@@ -262,7 +262,7 @@ export default function ChatConversationPage(): React.JSX.Element {
                 className="h-10 w-10 rounded-full bg-bg-secondary object-cover"
               />
             ) : (
-              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
+              <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
                 {(otherPartyName ?? "?").charAt(0).toUpperCase()}
               </div>
             )}
@@ -330,8 +330,8 @@ export default function ChatConversationPage(): React.JSX.Element {
                   <div
                     className={`max-w-[75%] rounded-[18px] px-3 py-2 ${
                       isOwn
-                        ? "rounded-br-[4px] bg-primary text-white"
-                        : "rounded-bl-[4px] bg-[#E5E7EB] text-ink"
+                        ? "rounded-br-[4px] bg-primary text-on-primary"
+                        : "rounded-bl-[4px] bg-line text-ink"
                     }`}
                   >
                     <p className="whitespace-pre-line break-words text-sm">
@@ -340,7 +340,7 @@ export default function ChatConversationPage(): React.JSX.Element {
                     <p
                       className={`mt-0.5 text-[11px] ${
                         isOwn
-                          ? "text-right text-white/80"
+                          ? "text-right text-on-primary/80"
                           : "text-left text-ink-secondary"
                       }`}
                     >
@@ -381,11 +381,11 @@ export default function ChatConversationPage(): React.JSX.Element {
         )}
 
       {isClosed ? (
-        <div className="shrink-0 rounded-card bg-[#FEF2F2] p-4 text-center">
-          <p className="font-semibold text-[#991B1B]">
+        <div className="shrink-0 rounded-card bg-error-surface p-4 text-center">
+          <p className="font-semibold text-on-error-surface">
             {t("chat.closed.title")}
           </p>
-          <p className="text-sm text-[#991B1B]">
+          <p className="text-sm text-on-error-surface">
             {applicationStatus === "withdrawn"
               ? t("chat.closed.cancelled")
               : applicationStatus === "expired"
@@ -430,7 +430,7 @@ export default function ChatConversationPage(): React.JSX.Element {
           <button
             type="submit"
             disabled={!messageText.trim() || isSending}
-            className="rounded-input bg-primary px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-input bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-50"
           >
             {t("chat.send")}
           </button>

@@ -11,11 +11,15 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
-import { changeLanguage, getCurrentLanguage, type SupportedLanguage } from '@bystrobarista/core/i18n';
+import {
+  changeLanguage,
+  getCurrentLanguage,
+  type SupportedLanguage,
+} from '@bystrobarista/core/i18n';
 import type { SettingsStackParamList } from '../../navigation/SettingsStack';
 import { supabase } from '../../config/supabase';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Navigation = NativeStackNavigationProp<SettingsStackParamList, 'Language'>;
 
@@ -29,6 +33,8 @@ const OPTIONS: ReadonlyArray<Option> = [
 export const LanguageScreen: React.FC = () => {
   const navigation = useNavigation<Navigation>();
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [selected, setSelected] = useState<SupportedLanguage>(getCurrentLanguage());
   const [isChanging, setIsChanging] = useState(false);
 
@@ -78,7 +84,7 @@ export const LanguageScreen: React.FC = () => {
                   disabled={isChanging}>
                   <Text style={styles.rowLabel}>{t(option.labelKey)}</Text>
                   {isSelected && isChanging ? (
-                    <ActivityIndicator size="small" color={COLORS.primary} />
+                    <ActivityIndicator size="small" color={colors.primary} />
                   ) : isSelected ? (
                     <Text style={styles.checkmark}>{'✓'}</Text>
                   ) : null}
@@ -93,16 +99,16 @@ export const LanguageScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   scrollContent: {
     paddingVertical: 16,
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     marginHorizontal: 16,
     borderRadius: 12,
     overflow: 'hidden',
@@ -117,16 +123,16 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   checkmark: {
     fontSize: 18,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   separator: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     marginLeft: 16,
   },
-});
+}));

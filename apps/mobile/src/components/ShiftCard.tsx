@@ -5,10 +5,12 @@ import { useTranslation } from 'react-i18next';
 import { transformedImageUrl } from '../utils/imageTransform';
 import type { TFunction } from 'i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
 import type { Application, ShiftLifecycleStatus } from '@bystrobarista/core/types/application';
 import type { Job } from '@bystrobarista/core/types/job';
 import { getCityLabel, isCityCode } from '@bystrobarista/core/types/city';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type ShiftCardProps = {
   job: Job;
@@ -18,18 +20,18 @@ type ShiftCardProps = {
   onPressAcceptedChat: (application: Application) => void;
 };
 
-const getStatusColor = (status: ShiftLifecycleStatus): string => {
+const getStatusColor = (status: ShiftLifecycleStatus, colors: ThemeColors): string => {
   switch (status) {
     case 'open':
-      return COLORS.success;
+      return colors.success;
     case 'under_review':
-      return COLORS.warning;
+      return colors.warning;
     case 'accepted':
-      return COLORS.primary;
+      return colors.primary;
     case 'in_progress':
-      return COLORS.accent;
+      return colors.accent;
     case 'completed':
-      return COLORS.textSecondary;
+      return colors.textSecondary;
   }
 };
 
@@ -53,6 +55,8 @@ const MAX_VISIBLE_AVATARS = 3;
 export const ShiftCard = React.memo<ShiftCardProps>(
   ({ job, applications, lifecycle, onPressApplicants, onPressAcceptedChat }) => {
     const { t, i18n } = useTranslation();
+    const styles = useStyles();
+    const colors = useThemeColors();
     const locale = i18n.language;
 
     const acceptedApp = useMemo(
@@ -104,7 +108,7 @@ export const ShiftCard = React.memo<ShiftCardProps>(
               <MaterialCommunityIcons
                 name="calendar-blank"
                 size={14}
-                color={COLORS.textSecondary}
+                color={colors.textSecondary}
               />
               <Text style={styles.metaText}>{shiftDate}</Text>
               <Text style={styles.metaDot}>·</Text>
@@ -112,14 +116,14 @@ export const ShiftCard = React.memo<ShiftCardProps>(
             </View>
             {metroOrBranch ? (
               <View style={styles.metaRow}>
-                <MaterialCommunityIcons name="subway" size={14} color={COLORS.textSecondary} />
+                <MaterialCommunityIcons name="subway" size={14} color={colors.textSecondary} />
                 <Text style={styles.metaText} numberOfLines={1}>
                   {metroOrBranch}
                 </Text>
               </View>
             ) : null}
           </View>
-          <View style={[styles.statusPill, { backgroundColor: getStatusColor(lifecycle) }]}>
+          <View style={[styles.statusPill, { backgroundColor: getStatusColor(lifecycle, colors) }]}>
             <Text style={styles.statusText}>{getStatusLabel(lifecycle, t)}</Text>
           </View>
         </View>
@@ -160,7 +164,7 @@ export const ShiftCard = React.memo<ShiftCardProps>(
               <MaterialCommunityIcons
                 name="message-text-outline"
                 size={20}
-                color={COLORS.background}
+                color={colors.onPrimary}
               />
               <Text style={styles.chatButtonText}>{t('shifts.chat')}</Text>
             </TouchableOpacity>
@@ -220,14 +224,14 @@ ShiftCard.displayName = 'ShiftCard';
 const AVATAR_SIZE = 44;
 const PENDING_AVATAR_SIZE = 32;
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: RADII.card,
     padding: 14,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   headerRow: {
     flexDirection: 'row',
@@ -242,7 +246,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   metaRow: {
@@ -253,11 +257,11 @@ const styles = StyleSheet.create({
   },
   metaText: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   metaDot: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginHorizontal: 2,
   },
   statusPill: {
@@ -268,7 +272,7 @@ const styles = StyleSheet.create({
   statusText: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.background,
+    color: colors.onAccent,
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
@@ -277,7 +281,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 10,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   acceptedAvatar: {
     width: AVATAR_SIZE,
@@ -291,11 +295,11 @@ const styles = StyleSheet.create({
   acceptedName: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   acceptedSubtext: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   chatButton: {
@@ -304,11 +308,11 @@ const styles = StyleSheet.create({
     gap: 6,
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: RADII.pill,
   },
   chatButtonText: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontSize: 13,
     fontWeight: '600',
   },
@@ -317,7 +321,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingTop: 10,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   pendingAvatars: {
     flexDirection: 'row',
@@ -326,7 +330,7 @@ const styles = StyleSheet.create({
   },
   pendingAvatarWrap: {
     borderWidth: 2,
-    borderColor: COLORS.background,
+    borderColor: colors.surface,
     borderRadius: PENDING_AVATAR_SIZE / 2 + 2,
   },
   pendingAvatar: {
@@ -335,44 +339,44 @@ const styles = StyleSheet.create({
     borderRadius: PENDING_AVATAR_SIZE / 2,
   },
   avatarFallback: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     justifyContent: 'center',
     alignItems: 'center',
   },
   avatarInitials: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   avatarInitialsSmall: {
     fontSize: 11,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   avatarMore: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
   },
   avatarMoreText: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
   pendingText: {
     flex: 1,
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
   emptyApplicantsRow: {
     paddingTop: 10,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   emptyApplicantsText: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontStyle: 'italic',
   },
-});
+}));

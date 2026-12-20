@@ -89,7 +89,7 @@ function BrowserPushCard({ userId }: { userId: UserId }): React.JSX.Element {
             : "";
 
   return (
-    <div className="mb-4 rounded-card border border-line bg-white px-4 py-3">
+    <div className="mb-4 rounded-card border border-line bg-surface px-4 py-3">
       <div className="flex min-h-[44px] items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm">{t("push.settings.label")}</p>
@@ -110,7 +110,7 @@ function BrowserPushCard({ userId }: { userId: UserId }): React.JSX.Element {
             type="button"
             onClick={() => void handleEnable()}
             disabled={busy}
-            className="shrink-0 rounded-input bg-primary px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="shrink-0 rounded-input bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary disabled:opacity-50"
           >
             {t("push.settings.enable")}
           </button>
@@ -324,7 +324,7 @@ export default function NotificationSettingsPage(): React.JSX.Element {
         {t("settings.notifications.title")}
       </h1>
       {userId && <BrowserPushCard userId={userId as UserId} />}
-      <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
+      <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
         {prefRows.map((row) => (
           <label
             key={row.key}

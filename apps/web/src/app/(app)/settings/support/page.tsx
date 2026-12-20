@@ -19,7 +19,7 @@ export default function SupportPage(): React.JSX.Element {
       <div className="flex flex-wrap gap-3">
         <a
           href={`mailto:${email}`}
-          className="inline-block rounded-card bg-primary px-6 py-3 text-sm font-semibold text-white"
+          className="inline-block rounded-card bg-primary px-6 py-3 text-sm font-semibold text-on-primary"
         >
           {email}
         </a>

@@ -26,7 +26,7 @@ export default function DocumentsPage(): React.JSX.Element {
       <h1 className="mb-6 text-2xl font-bold">
         {t("settings.items.documents")}
       </h1>
-      <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
+      <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
         {items.map((item) => (
           <Link
             key={item.href}

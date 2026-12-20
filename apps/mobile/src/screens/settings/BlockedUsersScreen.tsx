@@ -1,14 +1,15 @@
 import React, { useEffect, useLayoutEffect } from 'react';
-import { View, Text, StyleSheet, FlatList, TouchableOpacity, Alert } from 'react-native';
+import { View, Text, FlatList, TouchableOpacity, Alert } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useBlockedUsersStore } from '@bystrobarista/core/stores/blockedUsersStore';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export const BlockedUsersScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
+  const styles = useStyles();
   const blocked = useBlockedUsersStore(s => s.blocked);
   const hydrate = useBlockedUsersStore(s => s.hydrate);
   const unblock = useBlockedUsersStore(s => s.unblock);
@@ -70,18 +71,18 @@ export const BlockedUsersScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.backgroundSecondary },
+const useStyles = makeStyles(colors => ({
+  container: { flex: 1, backgroundColor: colors.backgroundSecondary },
   listContent: { paddingVertical: 16 },
   emptyContent: { flexGrow: 1, justifyContent: 'center' },
   emptyWrap: { paddingHorizontal: 32, alignItems: 'center' },
-  emptyTitle: { fontSize: 18, fontWeight: '600', color: COLORS.text, marginBottom: 8 },
-  emptyBody: { fontSize: 14, color: COLORS.textSecondary, textAlign: 'center', lineHeight: 20 },
+  emptyTitle: { fontSize: 18, fontWeight: '600', color: colors.text, marginBottom: 8 },
+  emptyBody: { fontSize: 14, color: colors.textSecondary, textAlign: 'center', lineHeight: 20 },
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     paddingHorizontal: 16,
     paddingVertical: 14,
     marginHorizontal: 16,
@@ -89,6 +90,6 @@ const styles = StyleSheet.create({
     minHeight: 44,
   },
   separator: { height: 8 },
-  name: { fontSize: 16, color: COLORS.text, flex: 1, marginRight: 12 },
-  action: { fontSize: 15, color: COLORS.primary, fontWeight: '600' },
-});
+  name: { fontSize: 16, color: colors.text, flex: 1, marginRight: 12 },
+  action: { fontSize: 15, color: colors.primary, fontWeight: '600' },
+}));

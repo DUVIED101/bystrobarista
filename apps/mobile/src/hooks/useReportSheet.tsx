@@ -4,14 +4,12 @@ import {
   KeyboardAvoidingView,
   Modal,
   Platform,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ReportService } from '@bystrobarista/core/services/ReportService';
 import { reportSubmitErrorKey } from '@bystrobarista/core/utils/complaints';
 import { navigateTab } from '../navigation/navigationRef';
@@ -19,6 +17,7 @@ import type { ReportReasonCode, ReportTargetType } from '@bystrobarista/core/typ
 import { showErrorToast, showSuccessToast } from '../stores/errorToastStore';
 import { handleApiError } from '../utils/handleApiError';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 const REASONS_BY_TARGET: Record<ReportTargetType, ReportReasonCode[]> = {
   user: ['spam', 'fraud', 'harassment', 'noshow', 'offensive_photo', 'other'],
@@ -43,6 +42,8 @@ type SheetProps = {
  */
 const ReportSheet = memo<SheetProps>(({ target, onClose }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [reason, setReason] = useState<ReportReasonCode | null>(null);
   const [details, setDetails] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -123,7 +124,7 @@ const ReportSheet = memo<SheetProps>(({ target, onClose }) => {
             value={details}
             onChangeText={setDetails}
             placeholder={t('report.detailsPlaceholder')}
-            placeholderTextColor={COLORS.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             multiline
             maxLength={500}
             style={styles.input}
@@ -144,7 +145,7 @@ const ReportSheet = memo<SheetProps>(({ target, onClose }) => {
                 (!reason || isSubmitting) && styles.submitButtonDisabled,
               ]}>
               {isSubmitting ? (
-                <ActivityIndicator color="#fff" />
+                <ActivityIndicator color={colors.onPrimary} />
               ) : (
                 <Text style={styles.submitText}>{t('report.submit')}</Text>
               )}
@@ -180,14 +181,14 @@ export function useReportSheet() {
   return { open, sheet };
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   modalRoot: {
     flex: 1,
     justifyContent: 'flex-end',
     backgroundColor: 'rgba(0,0,0,0.5)',
   },
   sheet: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     padding: 20,
@@ -196,31 +197,31 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   subtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
     marginBottom: 16,
   },
   notice: {
     fontSize: 13,
-    color: COLORS.textSecondary,
-    backgroundColor: COLORS.backgroundSecondary,
+    color: colors.textSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderRadius: 8,
     paddingHorizontal: 12,
     paddingVertical: 8,
     marginBottom: 16,
   },
   noticeLink: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
     textDecorationLine: 'underline',
   },
   sectionLabel: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   reasonGrid: {
@@ -231,31 +232,31 @@ const styles = StyleSheet.create({
   },
   reasonChip: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 999,
     paddingHorizontal: 12,
     paddingVertical: 8,
   },
   reasonChipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   reasonChipText: {
-    color: COLORS.text,
+    color: colors.text,
     fontSize: 13,
   },
   reasonChipTextSelected: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
   },
   input: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 10,
     minHeight: 80,
     textAlignVertical: 'top',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 16,
   },
   row: {
@@ -268,25 +269,25 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
   },
   cancelText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   submitButton: {
     flex: 1,
     paddingVertical: 12,
     borderRadius: 12,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
   },
   submitText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   submitButtonDisabled: {
     opacity: 0.6,
   },
-});
+}));

@@ -1,8 +1,8 @@
 import React from 'react';
-import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import type { SocialLink, SocialPlatform } from '@bystrobarista/core/types/business';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   links: SocialLink[];
@@ -42,6 +42,8 @@ const PLATFORM_KEYS: { value: SocialPlatform; labelKey: string; placeholderKey: 
 
 export const SocialLinksEditor: React.FC<Props> = ({ links, onChange, disabled = false }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
 
   const getPlaceholder = (platform: SocialPlatform): string => {
     const entry = PLATFORM_KEYS.find(o => o.value === platform);
@@ -119,7 +121,7 @@ export const SocialLinksEditor: React.FC<Props> = ({ links, onChange, disabled =
                 }
               }}
               placeholder={getPlaceholder(link.platform)}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               maxLength={MAX_VALUE_LENGTH}
               editable={!disabled}
               autoCapitalize="none"
@@ -151,7 +153,7 @@ export const SocialLinksEditor: React.FC<Props> = ({ links, onChange, disabled =
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   row: {
     paddingVertical: 8,
     gap: 8,
@@ -165,21 +167,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   platformChipActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   platformChipText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
   platformChipTextActive: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   valueRow: {
     flexDirection: 'row',
@@ -189,24 +191,24 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 15,
-    color: COLORS.text,
-    backgroundColor: '#fff',
+    color: colors.text,
+    backgroundColor: colors.surface,
   },
   removeButton: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     justifyContent: 'center',
     alignItems: 'center',
   },
   removeText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 20,
     fontWeight: '600',
     lineHeight: 22,
@@ -218,7 +220,7 @@ const styles = StyleSheet.create({
   },
   addButtonText: {
     fontSize: 15,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
-});
+}));

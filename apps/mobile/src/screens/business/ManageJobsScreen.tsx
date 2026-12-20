@@ -3,7 +3,6 @@ import { useFocusEffect } from '@react-navigation/native';
 import {
   View,
   Text,
-  StyleSheet,
   SafeAreaView,
   FlatList,
   ActivityIndicator,
@@ -15,7 +14,6 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { JobService } from '@bystrobarista/core/services/JobService';
 import { BusinessService } from '@bystrobarista/core/services/BusinessService';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
@@ -23,6 +21,7 @@ import { JobCard } from '../../components/JobCard';
 import { AddFab } from '../../components/AddFab';
 import type { Job, JobStatus } from '@bystrobarista/core/types/job';
 import { showErrorToast } from '../../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type BusinessStackParamList = {
   CreateJob: undefined;
@@ -55,6 +54,8 @@ const getTabLabelKey = (status: JobStatus): string => {
 
 export const ManageJobsScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [jobs, setJobs] = useState<Job[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [isRefreshing, setIsRefreshing] = useState(false);
@@ -239,7 +240,7 @@ export const ManageJobsScreen: React.FC<Props> = ({ navigation }) => {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -284,7 +285,7 @@ export const ManageJobsScreen: React.FC<Props> = ({ navigation }) => {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor={COLORS.primary}
+            tintColor={colors.primary}
           />
         }
       />
@@ -297,10 +298,10 @@ export const ManageJobsScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   loadingContainer: {
     flex: 1,
@@ -310,19 +311,19 @@ const styles = StyleSheet.create({
   header: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   tabsContainer: {
     flexDirection: 'row',
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   tab: {
     flex: 1,
@@ -335,19 +336,19 @@ const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
   },
   tabActive: {
-    borderBottomColor: COLORS.primary,
+    borderBottomColor: colors.primary,
   },
   tabText: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '500',
   },
   tabTextActive: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   countBadge: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 12,
@@ -355,15 +356,15 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   countBadgeActive: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   countText: {
     fontSize: 12,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '600',
   },
   countTextActive: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   listContent: {
     padding: 16,
@@ -376,12 +377,12 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
-});
+}));

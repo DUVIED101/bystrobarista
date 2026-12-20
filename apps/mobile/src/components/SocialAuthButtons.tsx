@@ -6,12 +6,15 @@ import { GoogleSignin, statusCodes } from '@react-native-google-signin/google-si
 import { authorize, type AuthConfiguration } from 'react-native-app-auth';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { GOOGLE_IOS_CLIENT_ID, YANDEX_CLIENT_ID } from '@env';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { AuthService } from '@bystrobarista/core/services/AuthService';
-import { stashPendingAccountType, clearPendingAccountType } from '@bystrobarista/core/utils/socialAuthStash';
+import {
+  stashPendingAccountType,
+  clearPendingAccountType,
+} from '@bystrobarista/core/utils/socialAuthStash';
 import { stashConsentAccepted, clearStashedConsent } from '@bystrobarista/core/utils/consentStash';
 import { getErrorMessage } from '../utils/getErrorMessage';
 import type { AccountType } from '@bystrobarista/core/types';
+import { makeStyles, useTheme } from '../theme/ThemeContext';
 
 type Provider = 'apple' | 'google' | 'yandex';
 
@@ -69,6 +72,9 @@ export const SocialAuthButtons: React.FC<Props> = ({
   consentAccepted = false,
 }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const { theme, colors } = useTheme();
+  const appleGlyph = theme === 'dark' ? '#000000' : '#FFFFFF';
   const [busy, setBusy] = useState<Provider | null>(null);
 
   // Stash/clear consent before kicking off any provider. Stale stash from a
@@ -236,7 +242,11 @@ export const SocialAuthButtons: React.FC<Props> = ({
 
       <View style={[styles.row, disabled && styles.rowDisabled]}>
         <TouchableOpacity
-          style={[styles.iconButton, styles.appleButton]}
+          style={[
+            styles.iconButton,
+            styles.appleButton,
+            theme === 'dark' && styles.appleButtonDark,
+          ]}
           onPress={handleApple}
           disabled={busy !== null || disabled}
           activeOpacity={0.8}
@@ -244,9 +254,9 @@ export const SocialAuthButtons: React.FC<Props> = ({
           accessibilityLabel={t('auth.social.appleLabel')}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
           {busy === 'apple' ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color={appleGlyph} />
           ) : (
-            <MaterialCommunityIcons name="apple" size={28} color="#fff" />
+            <MaterialCommunityIcons name="apple" size={28} color={appleGlyph} />
           )}
         </TouchableOpacity>
 
@@ -259,9 +269,9 @@ export const SocialAuthButtons: React.FC<Props> = ({
           accessibilityLabel={t('auth.social.googleLabel')}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
           {busy === 'google' ? (
-            <ActivityIndicator color={COLORS.text} />
+            <ActivityIndicator color={colors.text} />
           ) : (
-            <MaterialCommunityIcons name="google" size={26} color={COLORS.text} />
+            <MaterialCommunityIcons name="google" size={26} color={colors.text} />
           )}
         </TouchableOpacity>
 
@@ -274,7 +284,7 @@ export const SocialAuthButtons: React.FC<Props> = ({
           accessibilityLabel={t('auth.social.yandexLabel')}
           hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
           {busy === 'yandex' ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color={colors.onAccent} />
           ) : (
             <Text style={styles.yandexIcon}>Я</Text>
           )}
@@ -286,7 +296,7 @@ export const SocialAuthButtons: React.FC<Props> = ({
 
 const ICON_SIZE = 56;
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     gap: 12,
   },
@@ -299,11 +309,11 @@ const styles = StyleSheet.create({
   separatorLine: {
     flex: 1,
     height: StyleSheet.hairlineWidth,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
   },
   separatorLabel: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   row: {
     flexDirection: 'row',
@@ -324,18 +334,21 @@ const styles = StyleSheet.create({
   appleButton: {
     backgroundColor: '#000000',
   },
-  googleButton: {
+  appleButtonDark: {
     backgroundColor: '#FFFFFF',
+  },
+  googleButton: {
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   yandexButton: {
     backgroundColor: '#FC3F1D',
   },
   yandexIcon: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 26,
     fontWeight: '800',
     lineHeight: 28,
   },
-});
+}));

@@ -42,8 +42,8 @@ type LookupStatus = "idle" | "searching" | "found" | "notFound" | "rateLimited";
 const chip = (active: boolean): string =>
   `rounded-full border px-3 py-1.5 text-sm font-medium whitespace-nowrap ${
     active
-      ? "border-primary bg-primary text-white"
-      : "border-line bg-white text-ink"
+      ? "border-primary bg-primary text-on-primary"
+      : "border-line bg-surface text-ink"
   }`;
 
 const fieldLabel = "text-sm font-medium text-ink";
@@ -358,7 +358,7 @@ export default function BranchesPage(): React.JSX.Element {
             type="button"
             onClick={openCreate}
             data-tour="branches.add"
-            className="rounded-card bg-primary px-4 py-2 text-sm font-semibold text-white"
+            className="rounded-card bg-primary px-4 py-2 text-sm font-semibold text-on-primary"
           >
             {t("branches.add")}
           </button>
@@ -374,7 +374,7 @@ export default function BranchesPage(): React.JSX.Element {
       {form && (
         <div
           ref={formRef}
-          className="mb-6 flex flex-col gap-4 rounded-card border border-line bg-white p-4 sm:p-6"
+          className="mb-6 flex flex-col gap-4 rounded-card border border-line bg-surface p-4 sm:p-6"
         >
           <h2 className="text-lg font-semibold">
             {t(
@@ -518,7 +518,7 @@ export default function BranchesPage(): React.JSX.Element {
               onClick={() => void handleSave()}
               disabled={isSaving}
               data-tour="branches.add"
-              className="flex-1 rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+              className="flex-1 rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-50"
             >
               {t(
                 form.editingBranch
@@ -551,7 +551,7 @@ export default function BranchesPage(): React.JSX.Element {
           {branches.map((branch) => (
             <div
               key={branch.id}
-              className="mb-3 rounded-card border border-line bg-white p-4"
+              className="mb-3 rounded-card border border-line bg-surface p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0 flex-1">

@@ -23,7 +23,7 @@ export function CurrentEmploymentCard({
     .join(" · ");
 
   return (
-    <section className="mb-4 rounded-card border border-primary bg-white p-4">
+    <section className="mb-4 rounded-card border border-primary bg-surface p-4">
       <p className="text-xs font-semibold uppercase text-primary">
         {t("employment.currentJob")}
       </p>
@@ -40,7 +40,7 @@ export function CurrentEmploymentCard({
       <div className="mt-3 flex flex-wrap gap-2">
         <Link
           href={`/applications/${employment.applicationId}`}
-          className="rounded-input bg-primary px-4 py-2 text-sm font-semibold text-white"
+          className="rounded-input bg-primary px-4 py-2 text-sm font-semibold text-on-primary"
         >
           {t("employment.openDetails")}
         </Link>

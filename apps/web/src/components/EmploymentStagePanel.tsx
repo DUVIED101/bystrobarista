@@ -31,7 +31,7 @@ type Props = {
 };
 
 const primaryButton =
-  "flex-1 rounded-card bg-success px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50";
+  "flex-1 rounded-card bg-success px-4 py-2.5 text-sm font-semibold text-on-accent disabled:opacity-50";
 const dangerButton =
   "flex-1 rounded-card border border-error px-4 py-2.5 text-sm font-semibold text-error disabled:opacity-50";
 const neutralButton =

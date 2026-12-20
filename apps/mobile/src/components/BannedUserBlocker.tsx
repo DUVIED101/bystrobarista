@@ -1,8 +1,8 @@
 import React, { memo, useCallback } from 'react';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
+import { makeStyles } from '../theme/ThemeContext';
 
 /**
  * Full-screen blocking modal shown while the user is banned. Sign-out is the
@@ -11,6 +11,7 @@ import { useAuthStore } from '@bystrobarista/core/stores/authStore';
  */
 export const BannedUserBlocker: React.FC = memo(() => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const user = useAuthStore(s => s.user);
   const signOut = useAuthStore(s => s.signOut);
 
@@ -43,10 +44,10 @@ export const BannedUserBlocker: React.FC = memo(() => {
 
 BannedUserBlocker.displayName = 'BannedUserBlocker';
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   root: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
@@ -54,44 +55,44 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 400,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderRadius: 16,
     padding: 24,
   },
   title: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.error,
+    color: colors.error,
     marginBottom: 12,
   },
   body: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 16,
   },
   reasonBlock: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 12,
     marginBottom: 16,
   },
   reasonLabel: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 4,
   },
   reasonText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   button: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 12,
     borderRadius: 12,
     alignItems: 'center',
   },
   buttonText: {
-    color: '#FFFFFF',
+    color: colors.onPrimary,
     fontWeight: '600',
   },
-});
+}));

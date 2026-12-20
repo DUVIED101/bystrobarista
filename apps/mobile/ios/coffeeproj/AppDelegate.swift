@@ -85,7 +85,11 @@ class AppDelegate: RCTAppDelegate, UNUserNotificationCenterDelegate, RNAppAuthAu
         center.removeDeliveredNotifications(withIdentifiers: ids)
       }
     }
-    UIApplication.shared.applicationIconBadgeNumber = 0
+    if #available(iOS 16.0, *) {
+      center.setBadgeCount(0)
+    } else {
+      UIApplication.shared.applicationIconBadgeNumber = 0
+    }
   }
 
   override func application(
@@ -182,6 +186,43 @@ class AppDelegate: RCTAppDelegate, UNUserNotificationCenterDelegate, RNAppAuthAu
     // Wait up to 100ms for response
     _ = semaphore.wait(timeout: .now() + 0.1)
     return metroAvailable
+  }
+}
+
+// iOS 27 terminates apps built with the iOS 27 SDK that don't adopt the
+// UIScene lifecycle. RCTAppDelegate still creates the window in
+// didFinishLaunching; the scene just adopts it. URL opens no longer reach
+// application(_:open:options:) under scenes, so forward them there.
+class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+  var window: UIWindow?
+
+  func scene(
+    _ scene: UIScene,
+    willConnectTo session: UISceneSession,
+    options connectionOptions: UIScene.ConnectionOptions
+  ) {
+    guard let windowScene = scene as? UIWindowScene,
+          let window = (UIApplication.shared.delegate as? AppDelegate)?.window
+    else { return }
+    window.windowScene = windowScene
+    self.window = window
+    window.makeKeyAndVisible()
+    forward(connectionOptions.urlContexts)
+  }
+
+  func scene(_ scene: UIScene, openURLContexts URLContexts: Set<UIOpenURLContext>) {
+    forward(URLContexts)
+  }
+
+  private func forward(_ contexts: Set<UIOpenURLContext>) {
+    guard let appDelegate = UIApplication.shared.delegate as? AppDelegate else { return }
+    for context in contexts {
+      var options: [UIApplication.OpenURLOptionsKey: Any] = [:]
+      if let source = context.options.sourceApplication {
+        options[.sourceApplication] = source
+      }
+      _ = appDelegate.application(UIApplication.shared, open: context.url, options: options)
+    }
   }
 }
 

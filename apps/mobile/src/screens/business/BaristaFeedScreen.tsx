@@ -1,17 +1,8 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  FlatList,
-  RefreshControl,
-  Alert,
-  ActivityIndicator,
-} from 'react-native';
+import { View, Text, FlatList, RefreshControl, Alert, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import {
   BaristaSearchService,
   BARISTA_SEARCH_PAGE_SIZE,
@@ -31,6 +22,7 @@ import type { UserId } from '@bystrobarista/core/types/ids';
 import type { UserReviewAggregate } from '@bystrobarista/core/types/review';
 import type { BusinessSearchStackParamList } from '../../navigation/BusinessSearchStack';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<BusinessSearchStackParamList, 'BaristaFeed'>;
@@ -46,6 +38,8 @@ const BaristaCardItem = React.memo<{
 
 export const BaristaFeedScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const userId = useAuthStore(s => s.user?.id);
   const unreadCount = useNotificationFeedStore(s => s.unreadCount);
   const [baristas, setBaristas] = useState<BaristaProfile[]>([]);
@@ -224,14 +218,14 @@ export const BaristaFeedScreen: React.FC<Props> = ({ navigation }) => {
           onEndReachedThreshold={0.5}
           ListFooterComponent={
             isLoadingMore ? (
-              <ActivityIndicator style={styles.footerLoader} color={COLORS.primary} />
+              <ActivityIndicator style={styles.footerLoader} color={colors.primary} />
             ) : null
           }
           refreshControl={
             <RefreshControl
               refreshing={isRefreshing}
               onRefresh={handleRefresh}
-              tintColor={COLORS.primary}
+              tintColor={colors.primary}
             />
           }
         />
@@ -240,16 +234,16 @@ export const BaristaFeedScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   skeletonCard: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     padding: 16,
     marginBottom: 12,
   },
@@ -267,13 +261,13 @@ const styles = StyleSheet.create({
   header: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   listContent: {
     padding: 16,
@@ -288,13 +282,13 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
-});
+}));

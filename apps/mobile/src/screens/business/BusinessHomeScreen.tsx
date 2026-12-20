@@ -34,7 +34,7 @@ import { ReviewService } from '@bystrobarista/core/services/ReviewService';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { useNotificationFeedStore } from '../../stores/notificationFeedStore';
 import { showErrorToast } from '../../stores/errorToastStore';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { ResponsiveContainer } from '../../components/ResponsiveContainer';
 import { classifyShiftLifecycle } from '@bystrobarista/core/utils/shiftLifecycle';
 import type { Job, JobStatus } from '@bystrobarista/core/types';
@@ -42,6 +42,7 @@ import type { Application, ShiftLifecycleStatus } from '@bystrobarista/core/type
 import type { Employment } from '@bystrobarista/core/types/employment';
 import type { ApplicationId, UserId } from '@bystrobarista/core/types/ids';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 const SHOW_ARCHIVED_KEY = 'business.showArchivedJobs';
 const ARCHIVED_STATUSES: JobStatus[] = ['filled', 'expired', 'cancelled'];
@@ -73,6 +74,8 @@ export const BusinessHomeScreen: React.FC<BusinessHomeScreenProps> = ({ navigati
   const [activeTab, setActiveTab] = useState<TabType>('jobs');
   const user = useAuthStore(s => s.user);
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const unreadCount = useNotificationFeedStore(state => state.unreadCount);
 
   // Resolve the businessId on every focus so the screen reflects newly created
@@ -473,7 +476,7 @@ export const BusinessHomeScreen: React.FC<BusinessHomeScreenProps> = ({ navigati
         <Switch
           value={showArchived}
           onValueChange={toggleShowArchived}
-          trackColor={{ false: COLORS.border, true: COLORS.primary }}
+          trackColor={{ false: colors.border, true: colors.primary }}
           thumbColor="#fff"
         />
       </View>
@@ -522,7 +525,7 @@ export const BusinessHomeScreen: React.FC<BusinessHomeScreenProps> = ({ navigati
           {[0, 0.15, 0.35, 0.6, 0.85, 1].map((opacity, i) => (
             <View
               key={i}
-              style={[styles.statusTabsFadeStrip, { backgroundColor: COLORS.background, opacity }]}
+              style={[styles.statusTabsFadeStrip, { backgroundColor: colors.background, opacity }]}
             />
           ))}
         </View>
@@ -580,7 +583,7 @@ export const BusinessHomeScreen: React.FC<BusinessHomeScreenProps> = ({ navigati
           style={styles.filterButton}
           onPress={() => setFilterSheetVisible(true)}
           accessibilityRole="button">
-          <MaterialCommunityIcons name="filter-variant" size={18} color={COLORS.text} />
+          <MaterialCommunityIcons name="filter-variant" size={18} color={colors.text} />
           <Text style={styles.filterButtonText}>{t('shifts.filter.title')}</Text>
           {activeFilterCount > 0 ? (
             <View style={styles.filterBadge}>
@@ -618,7 +621,7 @@ export const BusinessHomeScreen: React.FC<BusinessHomeScreenProps> = ({ navigati
           {[0, 0.15, 0.35, 0.6, 0.85, 1].map((opacity, i) => (
             <View
               key={i}
-              style={[styles.statusTabsFadeStrip, { backgroundColor: COLORS.background, opacity }]}
+              style={[styles.statusTabsFadeStrip, { backgroundColor: colors.background, opacity }]}
             />
           ))}
         </View>
@@ -743,7 +746,7 @@ export const BusinessHomeScreen: React.FC<BusinessHomeScreenProps> = ({ navigati
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.gateContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -756,7 +759,7 @@ export const BusinessHomeScreen: React.FC<BusinessHomeScreenProps> = ({ navigati
           <MaterialCommunityIcons
             name="storefront-outline"
             size={56}
-            color={COLORS.textSecondary}
+            color={colors.textSecondary}
           />
           <Text style={styles.gateTitle}>{t('businessGate.title')}</Text>
           <Text style={styles.gateSubtitle}>{t('businessGate.subtitle')}</Text>
@@ -817,16 +820,16 @@ export const BusinessHomeScreen: React.FC<BusinessHomeScreenProps> = ({ navigati
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   tabBar: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
   },
   tab: {
     flex: 1,
@@ -836,15 +839,15 @@ const styles = StyleSheet.create({
     borderBottomColor: 'transparent',
   },
   tabActive: {
-    borderBottomColor: COLORS.primary,
+    borderBottomColor: colors.primary,
   },
   tabText: {
     fontSize: 16,
     fontWeight: '500',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   tabTextActive: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   tabContent: {
@@ -856,16 +859,16 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingHorizontal: 16,
     paddingVertical: 6,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   archiveToggleText: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   statusTabsWrap: {
     position: 'relative',
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   statusTabs: {
     flexGrow: 0,
@@ -898,25 +901,25 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: RADII.pill,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   statusTabActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   statusTabText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     marginRight: 6,
   },
   statusTabTextActive: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   countBadge: {
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     borderRadius: RADII.pill,
     paddingHorizontal: 6,
     paddingVertical: 2,
@@ -925,7 +928,7 @@ const styles = StyleSheet.create({
   },
   countText: {
     fontSize: 12,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '600',
   },
   loader: {
@@ -935,10 +938,10 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   skeletonCard: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     padding: 16,
     marginBottom: 12,
   },
@@ -954,7 +957,7 @@ const styles = StyleSheet.create({
   },
   emptyStateText: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 16,
   },
   gateContainer: {
@@ -967,24 +970,24 @@ const styles = StyleSheet.create({
   gateTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     textAlign: 'center',
     marginTop: 8,
   },
   gateSubtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: 12,
   },
   gateCta: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 14,
     borderRadius: RADII.pill,
   },
   gateCtaText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -1003,16 +1006,16 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: RADII.pill,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   filterButtonText: {
     fontSize: 13,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   filterBadge: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: RADII.pill,
     paddingHorizontal: 6,
     minWidth: 18,
@@ -1022,8 +1025,8 @@ const styles = StyleSheet.create({
     marginLeft: 4,
   },
   filterBadgeText: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontSize: 11,
     fontWeight: '700',
   },
-});
+}));

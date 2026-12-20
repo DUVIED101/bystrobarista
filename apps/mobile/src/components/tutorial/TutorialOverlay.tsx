@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { selectCurrentStep, useTutorialStore } from '@bystrobarista/core/stores/tutorialStore';
 import {
   resolvePresentation,
@@ -38,6 +38,7 @@ import { pickAnchorEntries, useTutorialAnchorStore } from '../../stores/tutorial
 import { TutorialCard } from './TutorialCard';
 import { TutorialChip } from './TutorialChip';
 import { describeRoute, navigateToRoute, toTutorialRoute } from './tutorialBindings';
+import { makeStyles } from '../../theme/ThemeContext';
 
 const CARD_MAX_WIDTH = 360;
 const CARD_MARGIN = 16;
@@ -49,6 +50,9 @@ const TAB_BAR_HEIGHT = 49;
 const SPOTLIGHT_REMEASURE_MS = 250;
 const HINT_REMEASURE_MS = 500;
 const FADE_MS = 180;
+// The welcome card appears the instant MainTabs mounts after sign-up, often
+// under a finger still tapping through registration; ignore that carry-over.
+const CARD_TAP_GUARD_MS = 600;
 
 const sameRect = (a: Rect | null, b: Rect | null): boolean =>
   a === b ||
@@ -77,6 +81,7 @@ const openRoute = async (
 
 export const TutorialOverlay: React.FC = () => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const status = useTutorialStore(s => s.status);
   const showReplayHint = useTutorialStore(s => s.showReplayHint);
   const holdsCount = useTutorialStore(s => s.holds.length);
@@ -97,6 +102,7 @@ export const TutorialOverlay: React.FC = () => {
   const [collapsedKey, setCollapsedKey] = useState<TutorialStepKey | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
   const opacity = useRef(new Animated.Value(0)).current;
+  const shownAtRef = useRef(0);
 
   const active = status === 'active' && holdsCount === 0 && currentStep !== null;
 
@@ -225,6 +231,7 @@ export const TutorialOverlay: React.FC = () => {
       : null;
   useEffect(() => {
     if (!visibleKey) return;
+    shownAtRef.current = Date.now();
     if (reduceMotion) {
       opacity.setValue(1);
       return;
@@ -286,9 +293,15 @@ export const TutorialOverlay: React.FC = () => {
             title={title}
             body={body}
             primaryLabel={t('tutorial.common.start')}
-            onPrimary={() => store.completeStep(stepKey)}
+            onPrimary={() => {
+              if (Date.now() - shownAtRef.current >= CARD_TAP_GUARD_MS) {
+                store.completeStep(stepKey);
+              }
+            }}
             tertiaryLabel={skipAllLabel}
-            onTertiary={() => store.skipAll()}
+            onTertiary={() => {
+              if (Date.now() - shownAtRef.current >= CARD_TAP_GUARD_MS) store.skipAll();
+            }}
             maxBodyHeight={maxBodyHeight}
             style={{ width: cardWidth }}
           />
@@ -461,7 +474,7 @@ export const TutorialOverlay: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   root: {
     zIndex: 100,
     elevation: 100,
@@ -478,7 +491,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     borderRadius: RADII.card,
     borderWidth: 2,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
   },
   center: {
     ...StyleSheet.absoluteFillObject,
@@ -503,4 +516,4 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: CARD_MAX_WIDTH,
   },
-});
+}));

@@ -4,7 +4,6 @@ import {
   Alert,
   SafeAreaView,
   ScrollView,
-  StyleSheet,
   Text,
   TouchableOpacity,
   View,
@@ -12,7 +11,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { JobDetailsContent } from '../../components/JobDetailsContent';
 import {
   JobOfferJobUnavailableError,
@@ -26,6 +24,7 @@ import type { JobOfferId, UserId } from '@bystrobarista/core/types/ids';
 import type { UserReviewAggregate } from '@bystrobarista/core/types/review';
 import type { BaristaStackParamList } from '../../navigation/BaristaStack';
 import { showErrorToast } from '../../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<BaristaStackParamList, 'JobOffer'>;
@@ -35,6 +34,8 @@ type Props = {
 export const JobOfferScreen: React.FC<Props> = ({ navigation, route }) => {
   const { offerId } = route.params;
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [offer, setOffer] = useState<JobOffer | null>(null);
   const [ownerAggregate, setOwnerAggregate] = useState<UserReviewAggregate | null>(null);
   const [isLoading, setIsLoading] = useState(true);
@@ -131,7 +132,7 @@ export const JobOfferScreen: React.FC<Props> = ({ navigation, route }) => {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -208,7 +209,7 @@ export const JobOfferScreen: React.FC<Props> = ({ navigation, route }) => {
               onPress={handleAccept}
               disabled={isProcessing}>
               {isProcessing ? (
-                <ActivityIndicator color="#fff" />
+                <ActivityIndicator color={colors.onPrimary} />
               ) : (
                 <Text style={styles.acceptButtonText}>{t('jobOffer.interested')}</Text>
               )}
@@ -220,46 +221,46 @@ export const JobOfferScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+const useStyles = makeStyles(colors => ({
+  container: { flex: 1, backgroundColor: colors.background },
   loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   scrollContent: { paddingBottom: 40 },
   offerIntro: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     paddingHorizontal: 20,
     paddingTop: 16,
     paddingBottom: 4,
   },
-  offerIntroTitle: { fontSize: 14, color: COLORS.textSecondary, marginBottom: 4 },
-  offerIntroBusiness: { fontSize: 16, color: COLORS.text, fontWeight: '500' },
+  offerIntroTitle: { fontSize: 14, color: colors.textSecondary, marginBottom: 4 },
+  offerIntroBusiness: { fontSize: 16, color: colors.text, fontWeight: '500' },
   messageBlock: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 16,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     marginTop: 12,
   },
-  messageLabel: { fontSize: 13, fontWeight: '600', color: COLORS.textSecondary, marginBottom: 6 },
-  messageText: { fontSize: 15, color: COLORS.text, lineHeight: 22 },
+  messageLabel: { fontSize: 13, fontWeight: '600', color: colors.textSecondary, marginBottom: 6 },
+  messageText: { fontSize: 15, color: colors.text, lineHeight: 22 },
   emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-  emptyText: { fontSize: 16, color: COLORS.textSecondary, textAlign: 'center' },
+  emptyText: { fontSize: 16, color: colors.textSecondary, textAlign: 'center' },
   statusBanner: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: colors.warningSurface,
     paddingVertical: 14,
     paddingHorizontal: 16,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#FCD34D',
+    borderColor: colors.warning,
     marginTop: 16,
     marginHorizontal: 20,
   },
-  statusBannerText: { color: '#92400E', fontSize: 14, fontWeight: '600' },
+  statusBannerText: { color: colors.onWarningSurface, fontSize: 14, fontWeight: '600' },
   actions: { flexDirection: 'row', gap: 12, marginTop: 24, paddingHorizontal: 20 },
   button: { flex: 1, paddingVertical: 16, borderRadius: 999, alignItems: 'center' },
-  acceptButton: { backgroundColor: COLORS.primary },
-  acceptButtonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  acceptButton: { backgroundColor: colors.primary },
+  acceptButtonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
   declineButton: { borderWidth: 1, borderColor: '#EF4444' },
   declineButtonText: { color: '#EF4444', fontSize: 16, fontWeight: '600' },
   buttonDisabled: { opacity: 0.6 },
-});
+}));

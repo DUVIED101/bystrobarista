@@ -3,7 +3,6 @@ import {
   View,
   Text,
   TextInput,
-  StyleSheet,
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
@@ -14,16 +13,18 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import { appleAuth } from '@invertase/react-native-apple-authentication';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { AuthService } from '@bystrobarista/core/services/AuthService';
 import { BusinessService } from '@bystrobarista/core/services/BusinessService';
 import { JobService } from '@bystrobarista/core/services/JobService';
 import { hasPasswordAuth, isAppleOnlyUser } from '../../utils/authProvider';
+import { makeStyles, useTheme } from '../../theme/ThemeContext';
 
 export const DeleteAccountScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
+  const styles = useStyles();
+  const { theme, colors } = useTheme();
   const user = useAuthStore(s => s.user);
   const session = useAuthStore(s => s.session);
   const deleteAccount = useAuthStore(s => s.deleteAccount);
@@ -236,15 +237,20 @@ export const DeleteAccountScreen: React.FC = () => {
               <TouchableOpacity
                 style={[
                   styles.appleButton,
+                  theme === 'dark' && styles.appleButtonDark,
                   (isReauthingApple || appleIdToken !== null) && styles.appleButtonDisabled,
                 ]}
                 onPress={handleAppleReauth}
                 disabled={isReauthingApple || appleIdToken !== null}
                 activeOpacity={0.85}>
                 {isReauthingApple ? (
-                  <ActivityIndicator color="#fff" />
+                  <ActivityIndicator color={theme === 'dark' ? '#000000' : '#FFFFFF'} />
                 ) : (
-                  <Text style={styles.appleButtonText}>
+                  <Text
+                    style={[
+                      styles.appleButtonText,
+                      theme === 'dark' && styles.appleButtonTextDark,
+                    ]}>
                     {appleIdToken !== null
                       ? t('settings.delete.appleConfirmed')
                       : t('settings.delete.appleConfirm')}
@@ -270,7 +276,7 @@ export const DeleteAccountScreen: React.FC = () => {
                 disabled={isSendingOtp || !keywordMatches}
                 activeOpacity={0.7}>
                 {isSendingOtp ? (
-                  <ActivityIndicator color={COLORS.primary} />
+                  <ActivityIndicator color={colors.primary} />
                 ) : (
                   <Text style={styles.secondaryButtonText}>
                     {otpSent ? t('settings.delete.resendOtp') : t('settings.delete.sendOtp')}
@@ -308,7 +314,7 @@ export const DeleteAccountScreen: React.FC = () => {
             onPress={handleSubmit}
             activeOpacity={0.8}>
             {isSubmitting ? (
-              <ActivityIndicator color={COLORS.background} />
+              <ActivityIndicator color={colors.onAccent} />
             ) : (
               <Text style={styles.submitButtonText}>{t('settings.delete.submit')}</Text>
             )}
@@ -319,32 +325,32 @@ export const DeleteAccountScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   flex: { flex: 1 },
   scrollContent: {
     padding: 16,
   },
   warning: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 15,
     fontWeight: '600',
     marginBottom: 16,
     lineHeight: 22,
   },
   activeJobsBox: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: COLORS.warning,
+    borderColor: colors.warning,
     borderRadius: 12,
     padding: 12,
     marginBottom: 16,
   },
   activeJobsText: {
-    color: COLORS.text,
+    color: colors.text,
     fontSize: 14,
     marginBottom: 10,
   },
@@ -357,23 +363,23 @@ const styles = StyleSheet.create({
     height: 22,
     borderRadius: 4,
     borderWidth: 2,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     marginRight: 10,
     alignItems: 'center',
     justifyContent: 'center',
   },
   checkboxChecked: {
-    backgroundColor: COLORS.error,
-    borderColor: COLORS.error,
+    backgroundColor: colors.error,
+    borderColor: colors.error,
   },
   checkmark: {
-    color: COLORS.background,
+    color: colors.onAccent,
     fontSize: 14,
     fontWeight: '700',
   },
   checkboxLabel: {
     flex: 1,
-    color: COLORS.text,
+    color: colors.text,
     fontSize: 14,
   },
   field: {
@@ -381,29 +387,29 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 6,
   },
   input: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 12,
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   inputError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   errorText: {
     fontSize: 13,
-    color: COLORS.error,
+    color: colors.error,
     marginTop: 6,
   },
   submitButton: {
-    backgroundColor: COLORS.error,
+    backgroundColor: colors.error,
     borderRadius: 999,
     paddingVertical: 14,
     alignItems: 'center',
@@ -413,13 +419,13 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   submitButtonText: {
-    color: COLORS.background,
+    color: colors.onAccent,
     fontSize: 16,
     fontWeight: '600',
   },
   secondaryButton: {
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     borderRadius: 999,
     paddingVertical: 12,
     alignItems: 'center',
@@ -429,19 +435,19 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   secondaryButtonText: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 15,
     fontWeight: '600',
   },
   otpSentText: {
     marginTop: 8,
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   otpKeywordHint: {
     marginBottom: 6,
     fontSize: 13,
-    color: COLORS.warning,
+    color: colors.warning,
   },
   otpInputLabel: {
     marginTop: 16,
@@ -457,8 +463,14 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   appleButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 15,
     fontWeight: '600',
   },
-});
+  appleButtonDark: {
+    backgroundColor: '#FFFFFF',
+  },
+  appleButtonTextDark: {
+    color: '#000000',
+  },
+}));

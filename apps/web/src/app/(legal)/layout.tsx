@@ -12,7 +12,7 @@ export default function LegalLayout({
   children: React.ReactNode;
 }): React.JSX.Element {
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-surface">
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-2xl items-center px-4 py-4">
           <Link

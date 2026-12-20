@@ -3,10 +3,11 @@ import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { Avatar } from './Avatar';
 import { TutorialAnchor } from './tutorial/TutorialAnchor';
 import type { TutorialAnchorKey } from '@bystrobarista/core/types/tutorial';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 export type HeaderAction = {
   /** Text label — renders a pill button. Required when `icon` is not set. */
@@ -42,6 +43,8 @@ const formatBadge = (count: number): string => (count > 99 ? '99+' : String(coun
 
 export const ScreenHeaderWithActions = React.memo<ScreenHeaderWithActionsProps>(
   ({ title, actions, onBack, avatarUri, avatarName, onAvatarPress }) => {
+    const styles = useStyles();
+    const colors = useThemeColors();
     const insets = useSafeAreaInsets();
     const { t } = useTranslation();
     const hasAvatar = avatarUri !== undefined || avatarName !== undefined;
@@ -110,7 +113,7 @@ export const ScreenHeaderWithActions = React.memo<ScreenHeaderWithActionsProps>(
                           pointerEvents="none"
                         />
                       )}
-                      <MaterialCommunityIcons name={action.icon} size={24} color={COLORS.primary} />
+                      <MaterialCommunityIcons name={action.icon} size={24} color={colors.primary} />
                       {action.badgeCount !== undefined && action.badgeCount > 0 && (
                         <View style={styles.badge}>
                           <Text style={styles.badgeText} maxFontSizeMultiplier={1.2}>
@@ -142,11 +145,11 @@ export const ScreenHeaderWithActions = React.memo<ScreenHeaderWithActionsProps>(
   }
 );
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   row: {
     flexDirection: 'row',
@@ -163,7 +166,7 @@ const styles = StyleSheet.create({
   backArrow: {
     fontSize: 28,
     lineHeight: 28,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '400',
   },
   avatarSlot: {
@@ -173,7 +176,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
     marginRight: 12,
   },
@@ -186,14 +189,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: RADII.pill,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     minHeight: 36,
     justifyContent: 'center',
   },
   pillButtonText: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -214,9 +217,9 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   badgeText: {
-    color: '#FFFFFF',
+    color: colors.onAccent,
     fontSize: 11,
     fontWeight: '700',
     lineHeight: 14,
   },
-});
+}));

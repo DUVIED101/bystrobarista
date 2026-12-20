@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 // own minimal header like the legal layout does.
 export default function NotFound(): React.JSX.Element {
   return (
-    <div className="flex min-h-screen flex-col bg-white">
+    <div className="flex min-h-screen flex-col bg-surface">
       <header className="border-b border-line">
         <div className="mx-auto flex max-w-2xl items-center px-4 py-4">
           <Link
@@ -42,7 +42,7 @@ export default function NotFound(): React.JSX.Element {
         </p>
         <Link
           href="/"
-          className="mt-2 rounded-card bg-primary px-6 py-3 font-medium text-white"
+          className="mt-2 rounded-card bg-primary px-6 py-3 font-medium text-on-primary"
         >
           На главную
         </Link>

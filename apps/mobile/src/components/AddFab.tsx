@@ -1,9 +1,9 @@
 import React from 'react';
 import { StyleSheet, TouchableOpacity, View } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import type { TutorialAnchorKey } from '@bystrobarista/core/types/tutorial';
 import { TutorialAnchor } from './tutorial/TutorialAnchor';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   onPress: () => void;
@@ -19,27 +19,31 @@ export const AddFab: React.FC<Props> = ({
   accessibilityLabel,
   iconName = 'plus',
   tutorialKey,
-}) => (
-  <TouchableOpacity
-    style={styles.fab}
-    onPress={onPress}
-    accessibilityLabel={accessibilityLabel}
-    accessibilityRole="button"
-    activeOpacity={0.7}>
-    {tutorialKey && (
-      <TutorialAnchor
-        tutorialKey={tutorialKey}
-        style={StyleSheet.absoluteFill}
-        pointerEvents="none"
-      />
-    )}
-    <View style={styles.iconWrapper}>
-      <MaterialCommunityIcons name={iconName} size={ICON_SIZE} color={COLORS.background} />
-    </View>
-  </TouchableOpacity>
-);
+}) => {
+  const styles = useStyles();
+  const colors = useThemeColors();
+  return (
+    <TouchableOpacity
+      style={styles.fab}
+      onPress={onPress}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityRole="button"
+      activeOpacity={0.7}>
+      {tutorialKey && (
+        <TutorialAnchor
+          tutorialKey={tutorialKey}
+          style={StyleSheet.absoluteFill}
+          pointerEvents="none"
+        />
+      )}
+      <View style={styles.iconWrapper}>
+        <MaterialCommunityIcons name={iconName} size={ICON_SIZE} color={colors.onPrimary} />
+      </View>
+    </TouchableOpacity>
+  );
+};
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   fab: {
     position: 'absolute',
     right: 16,
@@ -47,11 +51,11 @@ const styles = StyleSheet.create({
     width: 56,
     height: 56,
     borderRadius: 28,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     elevation: 4,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.25,
     shadowRadius: 4,
@@ -62,4 +66,4 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
   },
-});
+}));

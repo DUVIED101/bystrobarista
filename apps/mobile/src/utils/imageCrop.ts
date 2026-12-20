@@ -1,5 +1,6 @@
 import ImagePicker, { type Image as CroppedImage } from 'react-native-image-crop-picker';
 import { launchImageLibrary } from 'react-native-image-picker';
+import i18next from 'i18next';
 import { MAX_PHOTO_BYTES, validateImageAsset } from '@bystrobarista/core/utils/storagePaths';
 
 export type CropError =
@@ -34,6 +35,12 @@ const isNativeModuleReady = (): boolean => {
     return false;
   }
 };
+
+const cropperTexts = () => ({
+  cropperCancelText: i18next.t('common.cancel'),
+  cropperChooseText: i18next.t('common.choose'),
+  loadingLabelText: i18next.t('common.loading'),
+});
 
 const isCancelled = (e: unknown): boolean => {
   const code = (e as { code?: string } | null)?.code;
@@ -98,6 +105,7 @@ export const pickAndCropAvatar = async (size: number = 800): Promise<CropOutcome
       includeBase64: false,
       forceJpg: true,
       avoidEmptySpaceAroundImage: true,
+      ...cropperTexts(),
     });
     return evaluateOutput(picked);
   } catch (e: unknown) {
@@ -134,6 +142,7 @@ export const pickAndCropRect = async (width: number, height: number): Promise<Cr
       includeBase64: false,
       forceJpg: true,
       avoidEmptySpaceAroundImage: true,
+      ...cropperTexts(),
     });
     return evaluateOutput(picked);
   } catch (e: unknown) {

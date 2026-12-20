@@ -1,7 +1,7 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { useThemeColors } from '../theme/ThemeContext';
 
 export type BusinessSearchStackParamList = {
   BaristaFeed: undefined;
@@ -15,6 +15,7 @@ const Stack = createNativeStackNavigator<BusinessSearchStackParamList>();
 
 export const BusinessSearchStack: React.FC = () => {
   const { t } = useTranslation();
+  const colors = useThemeColors();
   return (
     <Stack.Navigator
       initialRouteName="BaristaFeed"
@@ -22,14 +23,14 @@ export const BusinessSearchStack: React.FC = () => {
         headerShown: true,
         headerBackTitleVisible: false,
         headerStyle: {
-          backgroundColor: COLORS.background,
+          backgroundColor: colors.surface,
         },
-        headerTintColor: COLORS.text,
+        headerTintColor: colors.text,
       }}>
       <Stack.Screen
         name="BaristaFeed"
         getComponent={() => require('../screens/business/BaristaFeedScreen').BaristaFeedScreen}
-        options={{ headerShown: false }}
+        options={{ headerShown: false, title: t('nav.tabs.baristas') }}
       />
       <Stack.Screen
         name="ViewBaristaProfile"

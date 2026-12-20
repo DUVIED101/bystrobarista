@@ -10,13 +10,14 @@ import {
   Pressable,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII, EQUIPMENT_TYPES } from '@bystrobarista/core/config/constants';
+import { RADII, EQUIPMENT_TYPES } from '@bystrobarista/core/config/constants';
 import { MetroSelector, METRO_ANY } from './MetroSelector';
 import { CityPicker } from './CityPicker';
 import type { JobType } from '@bystrobarista/core/types/job';
 import type { Equipment } from '@bystrobarista/core/types/business';
 import type { CityCode } from '@bystrobarista/core/types/city';
 import { MetroService } from '@bystrobarista/core/utils/metro';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 export type ShiftFilters = {
   jobType?: JobType;
@@ -42,6 +43,8 @@ export const ShiftFilterSheet: React.FC<ShiftFilterSheetProps> = ({
   onClose,
 }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [draft, setDraft] = useState<ShiftFilters>(initialFilters);
 
   React.useEffect(() => {
@@ -164,7 +167,7 @@ export const ShiftFilterSheet: React.FC<ShiftFilterSheetProps> = ({
               <Switch
                 value={draft.includeArchive}
                 onValueChange={handleArchiveToggle}
-                trackColor={{ false: COLORS.border, true: COLORS.primary }}
+                trackColor={{ false: colors.border, true: colors.primary }}
                 thumbColor="#fff"
               />
             </View>
@@ -181,14 +184,14 @@ export const ShiftFilterSheet: React.FC<ShiftFilterSheetProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.4)',
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     maxHeight: '85%',
@@ -199,7 +202,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 4,
     borderRadius: 2,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     marginVertical: 8,
   },
   header: {
@@ -209,16 +212,16 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingBottom: 12,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
   },
   resetText: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   body: {
@@ -228,7 +231,7 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 13,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.4,
     marginBottom: 8,
@@ -244,19 +247,19 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: RADII.pill,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   pillActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   pillText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
   },
   pillTextActive: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   equipmentGrid: {
@@ -271,7 +274,7 @@ const styles = StyleSheet.create({
     marginTop: 24,
     paddingTop: 16,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   switchTextWrap: {
     flex: 1,
@@ -280,21 +283,21 @@ const styles = StyleSheet.create({
   switchLabel: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   switchSubLabel: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   footer: {
     padding: 16,
     paddingBottom: 24,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   applyButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 14,
     borderRadius: RADII.card,
     alignItems: 'center',
@@ -302,6 +305,6 @@ const styles = StyleSheet.create({
   applyButtonText: {
     fontSize: 16,
     fontWeight: '700',
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
-});
+}));

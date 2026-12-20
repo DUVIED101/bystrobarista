@@ -1,14 +1,14 @@
 import React from 'react';
-import { View, Text, StyleSheet, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { StarRow } from './StarRow';
 import { BranchPhotoGallery } from './BranchPhotoGallery';
 import { ReportButton } from './ReportButton';
 import type { Job, WeekdayKey } from '@bystrobarista/core/types/job';
 import type { UserReviewAggregate } from '@bystrobarista/core/types/review';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   job: Job;
@@ -59,6 +59,8 @@ export const JobDetailsContent: React.FC<Props> = ({
   isOwnJob = false,
 }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
 
   const formatDistance = (meters: number | null | undefined): string => {
@@ -102,7 +104,7 @@ export const JobDetailsContent: React.FC<Props> = ({
               <MaterialCommunityIcons
                 name="chevron-right"
                 size={18}
-                color={COLORS.primary}
+                color={colors.primary}
                 style={styles.businessNameChevron}
               />
             </TouchableOpacity>
@@ -361,17 +363,17 @@ export const JobDetailsContent: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   header: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   businessInfo: {
@@ -380,7 +382,7 @@ const styles = StyleSheet.create({
   businessName: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   businessNameRow: {
     flexDirection: 'row',
@@ -389,37 +391,37 @@ const styles = StyleSheet.create({
   businessNameLink: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   businessNameChevron: {
     marginLeft: 2,
   },
   branchName: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   reliabilityText: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   section: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   address: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   metroContainer: {
@@ -429,17 +431,17 @@ const styles = StyleSheet.create({
   },
   metroLabel: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginRight: 8,
   },
   metroStation: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   distance: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 8,
   },
   detailRow: {
@@ -449,26 +451,26 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   detailValue: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
   compensationAmount: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: colors.primary,
     marginBottom: 4,
   },
   compensationType: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   description: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 24,
   },
   reportSection: {
@@ -477,7 +479,7 @@ const styles = StyleSheet.create({
   },
   bulletItem: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
     lineHeight: 24,
   },
@@ -491,21 +493,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   tagBadgeUrgent: {
-    backgroundColor: COLORS.error,
-    borderColor: COLORS.error,
+    backgroundColor: colors.error,
+    borderColor: colors.error,
   },
   tagBadgeText: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   tagBadgeTextUrgent: {
-    color: '#fff',
+    color: colors.onAccent,
   },
   scheduleChipsBlock: {
     marginTop: 8,
@@ -520,13 +522,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   scheduleChipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
-});
+}));

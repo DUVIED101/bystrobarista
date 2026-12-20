@@ -4,9 +4,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
   SafeAreaView,
-  StatusBar,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -16,11 +14,11 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { AuthService } from '@bystrobarista/core/services/AuthService';
 import { getErrorMessage } from '../../utils/getErrorMessage';
 import type { AuthStackParamList } from '../../navigation/AuthStack';
 import { showErrorToast } from '../../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<AuthStackParamList, 'EmailVerification'>;
@@ -31,6 +29,8 @@ const CODE_LENGTH = 6;
 
 export const EmailVerificationScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const { email } = route.params;
 
   const [code, setCode] = useState('');
@@ -76,7 +76,6 @@ export const EmailVerificationScreen: React.FC<Props> = ({ navigation, route }) 
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardAvoid}>
@@ -107,7 +106,7 @@ export const EmailVerificationScreen: React.FC<Props> = ({ navigation, route }) 
                 value={code}
                 onChangeText={text => setCode(text.replace(/\D/g, '').slice(0, CODE_LENGTH))}
                 placeholder={t('auth.verify.codePlaceholder')}
-                placeholderTextColor={COLORS.textSecondary}
+                placeholderTextColor={colors.textSecondary}
                 keyboardType="number-pad"
                 maxLength={CODE_LENGTH}
                 autoFocus
@@ -121,7 +120,7 @@ export const EmailVerificationScreen: React.FC<Props> = ({ navigation, route }) 
               disabled={isSubmitting}
               activeOpacity={0.8}>
               {isSubmitting ? (
-                <ActivityIndicator color={COLORS.background} />
+                <ActivityIndicator color={colors.onPrimary} />
               ) : (
                 <Text style={styles.buttonText}>{t('auth.verify.cta')}</Text>
               )}
@@ -142,10 +141,10 @@ export const EmailVerificationScreen: React.FC<Props> = ({ navigation, route }) 
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   keyboardAvoid: {
     flex: 1,
@@ -165,7 +164,7 @@ const styles = StyleSheet.create({
   backArrow: {
     fontSize: 36,
     lineHeight: 36,
-    color: COLORS.text,
+    color: colors.text,
   },
   header: {
     marginBottom: 32,
@@ -173,12 +172,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 15,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     lineHeight: 22,
   },
   form: {
@@ -190,21 +189,21 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   input: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 18,
     letterSpacing: 4,
-    color: COLORS.text,
+    color: colors.text,
   },
   button: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingVertical: 14,
     alignItems: 'center',
@@ -216,7 +215,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
   resendWrap: {
     alignItems: 'center',
@@ -224,7 +223,7 @@ const styles = StyleSheet.create({
   },
   resendText: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
-});
+}));

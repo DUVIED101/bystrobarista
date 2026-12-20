@@ -86,7 +86,7 @@ export default function VisibilitySettingsPage(): React.JSX.Element {
       <h1 className="mb-6 text-2xl font-bold">
         {t("settings.visibility.title")}
       </h1>
-      <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-card border border-line bg-white px-4 py-3">
+      <label className="flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3">
         <span className="text-sm">
           {isBarista
             ? t("settings.visibility.baristaToggle")

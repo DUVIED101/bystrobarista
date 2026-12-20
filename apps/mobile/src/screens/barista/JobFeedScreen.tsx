@@ -12,7 +12,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { JobService } from '@bystrobarista/core/services/JobService';
 import { BaristaProfileService } from '@bystrobarista/core/services/BaristaProfileService';
 import { ReviewService } from '@bystrobarista/core/services/ReviewService';
@@ -38,6 +37,7 @@ import { useTutorialStore } from '@bystrobarista/core/stores/tutorialStore';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
 import { ProfileVisibilityBanner } from '../../components/ProfileVisibilityBanner';
 import type { BaristaProfile } from '@bystrobarista/core/types/baristaProfile';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type BaristaStackParamList = {
   JobFeed: undefined;
@@ -56,6 +56,7 @@ const JobCardWithDistance = React.memo<{
   alreadyApplied?: boolean;
 }>(({ job, onPressJobId, ownerAggregate, alreadyApplied }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const hasDistance = job.distance != null;
   const distanceLabel = hasDistance
     ? t('jobFeed.distanceFromYou', {
@@ -79,6 +80,8 @@ const JobCardWithDistance = React.memo<{
 export const JobFeedScreen: React.FC<Props> = ({ navigation }) => {
   const user = useAuthStore(s => s.user);
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const masterDetail = useMasterDetail();
   const queryClient = useQueryClient();
   const [userLocation, setUserLocation] = useState<GeoPoint | undefined>(undefined);
@@ -310,7 +313,7 @@ export const JobFeedScreen: React.FC<Props> = ({ navigation }) => {
           <RefreshControl
             refreshing={jobsQuery.isFetching && !jobsQuery.isPending}
             onRefresh={handleRefresh}
-            tintColor={COLORS.primary}
+            tintColor={colors.primary}
           />
         }
       />
@@ -318,19 +321,19 @@ export const JobFeedScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   listContent: {
     padding: 16,
   },
   skeletonCard: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     padding: 16,
     marginBottom: 12,
   },
@@ -344,28 +347,28 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
   distanceText: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: -8,
     marginBottom: 12,
     marginLeft: 16,
   },
   profileBanner: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: colors.warningSurface,
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#FCD34D',
+    borderBottomColor: colors.warning,
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
@@ -376,16 +379,16 @@ const styles = StyleSheet.create({
   bannerTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#92400E',
+    color: colors.onWarningSurface,
     marginBottom: 4,
   },
   bannerSubtitle: {
     fontSize: 14,
-    color: '#92400E',
+    color: colors.onWarningSurface,
   },
   bannerArrow: {
     fontSize: 24,
     fontWeight: '600',
-    color: '#92400E',
+    color: colors.onWarningSurface,
   },
-});
+}));

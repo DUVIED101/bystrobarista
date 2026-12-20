@@ -1470,6 +1470,7 @@
   },
   "common": {
     "save": "Save",
+    "choose": "Choose",
     "cancel": "Cancel",
     "delete": "Delete",
     "edit": "Edit",
@@ -1540,6 +1541,7 @@
       "changePassword": "Change Password",
       "verificationStatus": "Verification Status",
       "language": "Language",
+      "theme": "Appearance",
       "notifications": "Notifications",
       "visibility": "Profile Visibility",
       "blockedUsers": "Blocked Users",
@@ -1561,6 +1563,13 @@
       "title": "Language",
       "russian": "Русский",
       "english": "English"
+    },
+    "theme": {
+      "title": "Appearance",
+      "system": "System",
+      "dark": "Dark",
+      "light": "Light",
+      "systemHint": "“System” follows the theme set in your phone's settings."
     },
     "password": {
       "title": "Change Password",
@@ -2011,6 +2020,35 @@
     "eyebrow": "What's new",
     "ok": "Got it",
     "releases": {
+    "r20261220": {
+      "title": "Version 2.2",
+      "items": {
+        "darkTheme": {
+          "title": "Dark theme",
+          "body": "Pick System, Dark or Light in Settings → Appearance. The app switches instantly."
+        },
+        "cheatSheet": {
+          "title": "Shift cheat sheet",
+          "body": "Coffee shops fill it in for each location: register photo, Wi‑Fi, senior barista contact and recipes. Baristas see it in the application as soon as it is accepted."
+        },
+        "registry": {
+          "title": "Richer barista registry",
+          "body": "Workload and schedule now show right on the card next to the rate. Mark pour-over and immersion in your profile — coffee shops can find you with the Brewing filter."
+        },
+        "notifications": {
+          "title": "New notifications",
+          "body": "Shifts nearby, reminders about applications and offers, a weekly digest. Turn any of them off in Settings → Notifications."
+        },
+        "complaints": {
+          "title": "Complaints in one place",
+          "body": "Settings now has a single Complaints section with “Mine” and “Against me” tabs, showing the moderator decision and letting you reply."
+        },
+        "visibility": {
+          "title": "Profile visibility",
+          "body": "Profiles under 30% complete are hidden from coffee shops — a banner tells you what to add."
+        }
+      }
+    },
       "r20260906": {
         "title": "What changed in this update",
         "items": {

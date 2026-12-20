@@ -141,7 +141,7 @@ export function BusinessProfileView(): React.JSX.Element {
 
   if (!business) {
     return (
-      <div className="rounded-card border border-line bg-white p-6 text-center">
+      <div className="rounded-card border border-line bg-surface p-6 text-center">
         <MdiIcon
           path={mdiStorefrontOutline}
           size={48}
@@ -156,7 +156,7 @@ export function BusinessProfileView(): React.JSX.Element {
         <Link
           href="/profile/edit"
           data-tour="business.createCta"
-          className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
         >
           {t("businessProfile.createCta")}
         </Link>
@@ -177,7 +177,7 @@ export function BusinessProfileView(): React.JSX.Element {
           onClose={() => setLogoOpen(false)}
         />
       )}
-      <div className="rounded-card border border-line bg-white p-4">
+      <div className="rounded-card border border-line bg-surface p-4">
         <div className="flex items-center gap-4">
           {business.logoUrl ? (
             <button
@@ -228,14 +228,14 @@ export function BusinessProfileView(): React.JSX.Element {
         </div>
         <Link
           href="/profile/edit"
-          className="mt-3 inline-block rounded-input bg-primary px-3 py-1.5 text-sm font-medium text-white"
+          className="mt-3 inline-block rounded-input bg-primary px-3 py-1.5 text-sm font-medium text-on-primary"
         >
           {t("businessProfile.editProfile")}
         </Link>
       </div>
 
       {hasBrand && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className="mb-2 text-base font-semibold">
             {t("businessProfile.brandSection")}
           </h2>
@@ -264,7 +264,7 @@ export function BusinessProfileView(): React.JSX.Element {
         </div>
       )}
 
-      <div className="mt-4 rounded-card border border-line bg-white p-4">
+      <div className="mt-4 rounded-card border border-line bg-surface p-4">
         <h2 className="mb-2 text-base font-semibold">
           {t("businessProfile.organizationSection")}
         </h2>

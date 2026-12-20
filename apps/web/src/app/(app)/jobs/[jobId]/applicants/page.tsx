@@ -65,7 +65,7 @@ function AcceptPermanentDialog({
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-sm rounded-card bg-white p-6">
+      <div className="w-full max-w-sm rounded-card bg-surface p-6">
         <h2 className="text-lg font-semibold">
           {t("employment.accept.title")}
         </h2>
@@ -76,7 +76,7 @@ function AcceptPermanentDialog({
           <button
             type="button"
             onClick={() => onChoose(false)}
-            className="rounded-card bg-success px-4 py-2.5 text-sm font-semibold text-white"
+            className="rounded-card bg-success px-4 py-2.5 text-sm font-semibold text-on-accent"
           >
             {t("employment.accept.closeJob")}
           </button>
@@ -412,7 +412,7 @@ export default function ApplicantsPage(): React.JSX.Element {
       )}
 
       {pendingOffers.length > 0 && (
-        <div className="mb-4 rounded-card border border-line bg-white p-4">
+        <div className="mb-4 rounded-card border border-line bg-surface p-4">
           <h2 className="mb-2 text-sm font-semibold">
             {t("applicants.pendingOffersSection", {
               count: pendingOffers.length,
@@ -440,7 +440,7 @@ export default function ApplicantsPage(): React.JSX.Element {
                       className="h-9 w-9 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-white">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-xs font-bold text-on-primary">
                       {name[0]}
                     </div>
                   )}
@@ -498,7 +498,7 @@ export default function ApplicantsPage(): React.JSX.Element {
           return (
             <div
               key={app.id}
-              className="mb-3 rounded-card border border-line bg-white p-4"
+              className="mb-3 rounded-card border border-line bg-surface p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <div className="flex min-w-0 items-center gap-3">
@@ -512,7 +512,7 @@ export default function ApplicantsPage(): React.JSX.Element {
                       className="h-12 w-12 rounded-full object-cover"
                     />
                   ) : (
-                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">
                       {displayName(app, t)[0]}
                     </div>
                   )}
@@ -530,7 +530,7 @@ export default function ApplicantsPage(): React.JSX.Element {
                   </div>
                 </div>
                 <span
-                  className={`shrink-0 rounded-chip px-2 py-1 text-xs font-semibold text-white ${
+                  className={`shrink-0 rounded-chip px-2 py-1 text-xs font-semibold text-on-accent ${
                     employment
                       ? EMPLOYMENT_BADGE[employment.status]
                       : APPLICATION_BADGE[app.status]
@@ -572,7 +572,7 @@ export default function ApplicantsPage(): React.JSX.Element {
                 >
                   {t("applicants.chat")}
                   {unread > 0 && (
-                    <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1 text-xs font-bold text-white">
+                    <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1 text-xs font-bold text-on-accent">
                       {unread}
                     </span>
                   )}
@@ -585,7 +585,7 @@ export default function ApplicantsPage(): React.JSX.Element {
                     type="button"
                     disabled={processing}
                     onClick={() => handleAccept(app)}
-                    className="flex-1 rounded-card bg-success px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                    className="flex-1 rounded-card bg-success px-4 py-2.5 text-sm font-semibold text-on-accent disabled:opacity-50"
                   >
                     {t("applicants.accept")}
                   </button>
@@ -644,7 +644,7 @@ export default function ApplicantsPage(): React.JSX.Element {
                       type="button"
                       disabled={processing || !shiftEndReached}
                       onClick={() => void handleConfirmCompletion(app)}
-                      className="w-full rounded-card bg-success px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                      className="w-full rounded-card bg-success px-4 py-2.5 text-sm font-semibold text-on-accent disabled:opacity-50"
                     >
                       {t("applicants.confirmCompletion")}
                     </button>
@@ -680,7 +680,7 @@ export default function ApplicantsPage(): React.JSX.Element {
                       rateeId: app.baristaId as UserId,
                     })
                   }
-                  className="mt-3 w-full rounded-card border border-[#FCD34D] bg-[#FEF3C7] px-4 py-2.5 text-sm font-medium text-[#92400E]"
+                  className="mt-3 w-full rounded-card border border-warning bg-warning-surface px-4 py-2.5 text-sm font-medium text-on-warning-surface"
                 >
                   {t("reviews.banner.prompt")}
                 </button>
@@ -734,7 +734,7 @@ export default function ApplicantsPage(): React.JSX.Element {
         return (
           <Link
             href={`/shift-alerts?${query.toString()}`}
-            className="mt-2 block rounded-card border border-[#FCD34D] bg-[#FEF3C7] px-4 py-3 text-sm font-medium text-[#92400E]"
+            className="mt-2 block rounded-card border border-warning bg-warning-surface px-4 py-3 text-sm font-medium text-on-warning-surface"
           >
             {jobTitle} · {countdown}
           </Link>

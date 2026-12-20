@@ -6,16 +6,17 @@ import {
   Text,
   TouchableOpacity,
   ActivityIndicator,
-  StyleSheet,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { ConnectivityReportPanel } from '../../components/ConnectivityReportPanel';
 import { useDiagnosticsStore } from '../../stores/diagnosticsStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 export const ConnectionErrorScreen: React.FC = () => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const isLoading = useAuthStore(s => s.isLoading);
   const retryInitialize = useAuthStore(s => s.retryInitialize);
   const runProbe = useDiagnosticsStore(s => s.runProbe);
@@ -38,7 +39,7 @@ export const ConnectionErrorScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('connectionError.retry')}>
           {isLoading ? (
-            <ActivityIndicator size="small" color="#fff" />
+            <ActivityIndicator size="small" color={colors.onPrimary} />
           ) : (
             <Text style={styles.primaryButtonText}>{t('connectionError.retry')}</Text>
           )}
@@ -54,10 +55,10 @@ export const ConnectionErrorScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   content: {
     padding: 24,
@@ -67,18 +68,18 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     textAlign: 'center',
   },
   body: {
     fontSize: 15,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 22,
   },
   primaryButton: {
     marginTop: 8,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
@@ -87,7 +88,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   primaryButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -96,8 +97,8 @@ const styles = StyleSheet.create({
   },
   hint: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginTop: 8,
   },
-});
+}));

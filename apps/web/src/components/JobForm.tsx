@@ -105,8 +105,8 @@ const timeToMinutes = (time: string): number => {
 const chip = (active: boolean): string =>
   `rounded-full border px-3 py-1.5 text-sm font-medium whitespace-nowrap ${
     active
-      ? "border-primary bg-primary text-white"
-      : "border-line bg-white text-ink"
+      ? "border-primary bg-primary text-on-primary"
+      : "border-line bg-surface text-ink"
   }`;
 
 const fieldLabel = "text-sm font-medium text-ink";
@@ -560,7 +560,7 @@ export function JobForm({
         </p>
         <Link
           href="/branches"
-          className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
         >
           {t("branches.add")}
         </Link>
@@ -606,7 +606,7 @@ export function JobForm({
         {t(isEditMode ? "createJob.titleEdit" : "createJob.titleCreate")}
       </h1>
 
-      <div className="flex flex-col gap-5 rounded-card border border-line bg-white p-4 sm:p-6">
+      <div className="flex flex-col gap-5 rounded-card border border-line bg-surface p-4 sm:p-6">
         <div className="flex flex-col gap-1.5">
           <span className={fieldLabel}>{t("createJob.sections.jobType")}</span>
           <div className="flex gap-2">
@@ -1160,7 +1160,7 @@ export function JobForm({
           onClick={() => void handleSave()}
           disabled={isSaving}
           data-tour="createJob.save"
-          className="rounded-card bg-primary px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-card bg-primary px-4 py-3 text-sm font-semibold text-on-primary disabled:opacity-50"
         >
           {isSaving
             ? t("baristaProfileScreen.saving")

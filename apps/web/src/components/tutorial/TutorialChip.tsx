@@ -24,7 +24,7 @@ export const TutorialChip = React.forwardRef<HTMLButtonElement, Props>(
         title={expandLabel}
         style={style}
         data-tour-chip=""
-        className="pointer-events-auto absolute right-4 flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full bg-ink px-3.5 text-sm font-semibold text-white shadow-xl"
+        className="pointer-events-auto absolute right-4 flex min-h-[40px] min-w-[40px] items-center justify-center rounded-full bg-ink px-3.5 text-sm font-semibold text-surface shadow-xl"
       >
         {label}
       </button>

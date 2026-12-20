@@ -1,7 +1,7 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { StyleSheet, Switch, Text, TouchableOpacity, View } from 'react-native';
+import { Switch, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII, SPACING } from '@bystrobarista/core/config/constants';
+import { RADII, SPACING } from '@bystrobarista/core/config/constants';
 import { BaristaProfileService } from '@bystrobarista/core/services/BaristaProfileService';
 import { mapAnyError } from '@bystrobarista/core/utils/errorHandler';
 import {
@@ -11,6 +11,7 @@ import {
 } from '@bystrobarista/core/utils/profileVisibility';
 import type { BaristaProfile } from '@bystrobarista/core/types/baristaProfile';
 import { showErrorToast } from '../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   profile: ProfileVisibilityInput & Pick<BaristaProfile, 'userId'>;
@@ -21,6 +22,8 @@ type Props = {
 export const ProfileVisibilityBanner = React.memo<Props>(
   ({ profile, onEditProfile, onProfileUpdated }) => {
     const { t } = useTranslation();
+    const styles = useStyles();
+    const colors = useThemeColors();
     const [pendingLooking, setPendingLooking] = useState<boolean | null>(null);
     const isSaving = pendingLooking !== null;
     const visibility = useMemo(() => getProfileVisibility(profile), [profile]);
@@ -62,7 +65,7 @@ export const ProfileVisibilityBanner = React.memo<Props>(
               value={isLooking}
               onValueChange={handleLookingChange}
               disabled={isSaving}
-              trackColor={{ true: COLORS.primary, false: COLORS.border }}
+              trackColor={{ true: colors.primary, false: colors.border }}
               accessibilityLabel={toggleLabel}
               accessibilityState={{ checked: isLooking, disabled: isSaving }}
             />
@@ -102,12 +105,10 @@ export const ProfileVisibilityBanner = React.memo<Props>(
 
 ProfileVisibilityBanner.displayName = 'ProfileVisibilityBanner';
 
-const BANNER_TEXT = '#92400E';
-
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
-    backgroundColor: '#FEF3C7',
-    borderColor: '#FCD34D',
+    backgroundColor: colors.warningSurface,
+    borderColor: colors.warning,
     borderWidth: 1,
     borderRadius: RADII.card,
     padding: SPACING.lg,
@@ -118,12 +119,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 16,
     fontWeight: '600',
-    color: BANNER_TEXT,
+    color: colors.onWarningSurface,
   },
   body: {
     fontSize: 14,
     lineHeight: 20,
-    color: BANNER_TEXT,
+    color: colors.onWarningSurface,
   },
   toggleRow: {
     flexDirection: 'row',
@@ -136,11 +137,11 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 15,
     fontWeight: '600',
-    color: BANNER_TEXT,
+    color: colors.onWarningSurface,
   },
   cta: {
     alignSelf: 'flex-start',
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: RADII.pill,
     paddingVertical: SPACING.sm + 2,
     paddingHorizontal: SPACING.lg,
@@ -151,6 +152,6 @@ const styles = StyleSheet.create({
   ctaText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onPrimary,
   },
-});
+}));

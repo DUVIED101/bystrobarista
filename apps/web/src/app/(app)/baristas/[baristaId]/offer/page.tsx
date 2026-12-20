@@ -178,7 +178,7 @@ function OfferJobForm(): React.JSX.Element {
           <p className="text-sm text-ink-secondary">{t("offerJob.empty")}</p>
           <Link
             href="/jobs/new"
-            className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-white"
+            className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
           >
             {t("offerJob.emptyCta")}
           </Link>
@@ -192,7 +192,7 @@ function OfferJobForm(): React.JSX.Element {
               type="button"
               disabled={offered}
               onClick={() => setSelectedJob(job)}
-              className={`mb-3 block w-full rounded-card border border-line bg-white p-4 text-left ${
+              className={`mb-3 block w-full rounded-card border border-line bg-surface p-4 text-left ${
                 offered ? "opacity-60" : "hover:shadow-md"
               }`}
             >
@@ -223,7 +223,7 @@ function OfferJobForm(): React.JSX.Element {
           onClick={closeModal}
         >
           <div
-            className="w-full max-w-md rounded-card bg-white p-6"
+            className="w-full max-w-md rounded-card bg-surface p-6"
             onClick={(e) => e.stopPropagation()}
           >
             <h2 className="text-lg font-semibold">
@@ -262,7 +262,7 @@ function OfferJobForm(): React.JSX.Element {
                 type="button"
                 onClick={() => void handleSend()}
                 disabled={isSending}
-                className="flex-1 rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                className="flex-1 rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-50"
               >
                 {t("offerJob.send")}
               </button>

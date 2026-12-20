@@ -1,14 +1,5 @@
 import React, { useState, useCallback, useMemo } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-  Modal,
-  Platform,
-  Pressable,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Modal, Platform, Pressable } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useTranslation } from 'react-i18next';
 import type {
@@ -25,9 +16,10 @@ import {
 } from '@bystrobarista/core/types/baristaProfile';
 import type { Equipment } from '@bystrobarista/core/types/business';
 import { DEFAULT_CITY, getCityLabel, type CityCode } from '@bystrobarista/core/types/city';
-import { COLORS, EQUIPMENT_TYPES } from '@bystrobarista/core/config/constants';
+import { EQUIPMENT_TYPES } from '@bystrobarista/core/config/constants';
 import { MetroSelector, METRO_ANY } from './MetroSelector';
 import { CityPickerModal } from './CityPicker';
+import { makeStyles, useTheme } from '../theme/ThemeContext';
 
 function toIsoDate(d: Date): string {
   const y = d.getFullYear();
@@ -86,6 +78,8 @@ const dedupe = (values: string[]): string[] => Array.from(new Set(values));
 export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
   ({ onFilterChange, currentFilters, branchMetroStations, branchCities }) => {
     const { t, i18n } = useTranslation();
+    const styles = useStyles();
+    const { theme } = useTheme();
     const [showEquipmentModal, setShowEquipmentModal] = useState(false);
     const [showShiftModal, setShowShiftModal] = useState(false);
     const [showExperienceModal, setShowExperienceModal] = useState(false);
@@ -315,15 +309,10 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
           )}
 
           <TouchableOpacity
-            style={[styles.filterChip, selectedEquipmentCount > 0 && styles.filterChipActive]}
-            onPress={() => setShowEquipmentModal(true)}>
-            <Text
-              style={[
-                styles.filterChipText,
-                selectedEquipmentCount > 0 && styles.filterChipTextActive,
-              ]}>
-              {t('baristaFilterBar.equipment', { defaultValue: 'Оборудование' })}
-              {selectedEquipmentCount > 0 && ` (${selectedEquipmentCount})`}
+            style={[styles.filterChip, hasCity && styles.filterChipActive]}
+            onPress={() => setShowCityModal(true)}>
+            <Text style={[styles.filterChipText, hasCity && styles.filterChipTextActive]}>
+              {cityLabel}
             </Text>
           </TouchableOpacity>
 
@@ -367,10 +356,15 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.filterChip, hasCity && styles.filterChipActive]}
-            onPress={() => setShowCityModal(true)}>
-            <Text style={[styles.filterChipText, hasCity && styles.filterChipTextActive]}>
-              {cityLabel}
+            style={[styles.filterChip, selectedEquipmentCount > 0 && styles.filterChipActive]}
+            onPress={() => setShowEquipmentModal(true)}>
+            <Text
+              style={[
+                styles.filterChipText,
+                selectedEquipmentCount > 0 && styles.filterChipTextActive,
+              ]}>
+              {t('baristaFilterBar.equipment', { defaultValue: 'Оборудование' })}
+              {selectedEquipmentCount > 0 && ` (${selectedEquipmentCount})`}
             </Text>
           </TouchableOpacity>
 
@@ -706,8 +700,7 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
                   value={pendingAvailableFrom}
                   mode="date"
                   display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                  themeVariant="light"
-                  textColor="#000000"
+                  themeVariant={theme}
                   minimumDate={new Date()}
                   onChange={(_event, selected) => {
                     if (selected) setPendingAvailableFrom(selected);
@@ -915,12 +908,12 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
   }
 );
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   scrollContent: {
     paddingHorizontal: 16,
@@ -930,13 +923,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   filterChipActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   filterChipActiveRow: {
     flexDirection: 'row',
@@ -954,16 +947,16 @@ const styles = StyleSheet.create({
   filterChipClearText: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.background,
+    color: colors.onPrimary,
     lineHeight: 12,
   },
   filterChipText: {
     fontSize: 14,
     fontWeight: '500',
-    color: COLORS.text,
+    color: colors.text,
   },
   filterChipTextActive: {
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
   modalOverlay: {
     flex: 1,
@@ -971,7 +964,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     maxHeight: '60%',
@@ -983,16 +976,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   modalTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   closeButton: {
     fontSize: 24,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   optionScroll: {
     flexShrink: 1,
@@ -1006,36 +999,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderRadius: 12,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     marginBottom: 8,
   },
   optionItemSelected: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   optionItemText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   optionItemTextSelected: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   checkmark: {
     fontSize: 18,
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontWeight: 'bold',
   },
   doneButton: {
     margin: 16,
     padding: 16,
     borderRadius: 999,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
   },
   doneButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
   modalButtonsRow: {
     flexDirection: 'row',
@@ -1048,27 +1041,27 @@ const styles = StyleSheet.create({
   },
   clearButton: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     margin: 0,
   },
   clearButtonText: {
-    color: COLORS.text,
+    color: colors.text,
   },
   resetButton: {
     margin: 16,
     padding: 16,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
   },
   resetButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   metroSelectorContainer: {
     minWidth: 120,
@@ -1077,4 +1070,4 @@ const styles = StyleSheet.create({
     padding: 16,
     alignItems: 'center',
   },
-});
+}));

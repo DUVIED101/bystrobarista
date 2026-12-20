@@ -144,7 +144,7 @@ export default function ApplicationDetailsPage(): React.JSX.Element {
     <div className="mx-auto max-w-2xl pb-10">
       <div className="flex flex-col items-center">
         <span
-          className={`rounded-full px-4 py-1.5 text-sm font-semibold text-white ${
+          className={`rounded-full px-4 py-1.5 text-sm font-semibold text-on-accent ${
             employment
               ? EMPLOYMENT_BADGE[employment.status]
               : APPLICATION_BADGE[application.status]
@@ -162,7 +162,7 @@ export default function ApplicationDetailsPage(): React.JSX.Element {
       </div>
 
       {job && (
-        <section className="mt-6 rounded-card border border-line bg-white p-4">
+        <section className="mt-6 rounded-card border border-line bg-surface p-4">
           <h2 className="mb-1 text-sm font-semibold text-ink-secondary">
             {t("applications.details.jobDetails")}
           </h2>
@@ -206,7 +206,7 @@ export default function ApplicationDetailsPage(): React.JSX.Element {
       )}
 
       {application.coverLetter && (
-        <section className="mt-4 rounded-card border border-line bg-white p-4">
+        <section className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className="mb-1 text-sm font-semibold text-ink-secondary">
             {t("applications.details.yourCoverLetter")}
           </h2>
@@ -217,7 +217,7 @@ export default function ApplicationDetailsPage(): React.JSX.Element {
       )}
 
       {employment && (
-        <section className="mt-4 rounded-card border border-line bg-white p-4">
+        <section className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className="mb-1 text-sm font-semibold text-ink-secondary">
             {t("employment.sectionTitle")}
           </h2>
@@ -248,9 +248,9 @@ export default function ApplicationDetailsPage(): React.JSX.Element {
           <div
             className={`mt-4 rounded-card px-4 py-3 text-sm ${
               application.completedByBarista && application.completedByBusiness
-                ? "bg-[#D1FAE5] text-[#065F46]"
+                ? "bg-success-surface text-on-success-surface"
                 : application.completedByBarista
-                  ? "bg-[#FEF3C7] text-[#92400E]"
+                  ? "bg-warning-surface text-on-warning-surface"
                   : "hidden"
             }`}
           >
@@ -273,7 +273,7 @@ export default function ApplicationDetailsPage(): React.JSX.Element {
               type="button"
               onClick={() => void handleMarkComplete()}
               disabled={acting || !shiftEndReached}
-              className="rounded-card bg-success px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+              className="rounded-card bg-success px-4 py-3 text-sm font-semibold text-on-accent disabled:opacity-50"
             >
               {t("applications.details.markCompleteAction")}
             </button>
@@ -310,7 +310,7 @@ export default function ApplicationDetailsPage(): React.JSX.Element {
             <button
               type="button"
               onClick={() => setReviewOpen(true)}
-              className="rounded-card border border-[#FCD34D] bg-[#FEF3C7] px-4 py-3 text-sm font-semibold text-[#92400E]"
+              className="rounded-card border border-warning bg-warning-surface px-4 py-3 text-sm font-semibold text-on-warning-surface"
             >
               {t("reviews.banner.prompt")}
             </button>

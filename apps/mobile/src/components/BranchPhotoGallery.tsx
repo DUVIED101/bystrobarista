@@ -1,18 +1,12 @@
 import React, { memo, useCallback } from 'react';
-import {
-  ActivityIndicator,
-  FlatList,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from 'react-native';
+import { ActivityIndicator, FlatList, Text, TouchableOpacity, View } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { PHOTO_LIMIT } from '@bystrobarista/core/utils/storage';
 import { transformedImageUrl } from '../utils/imageTransform';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type BranchPhotoGalleryProps = {
   photos: string[];
@@ -40,6 +34,8 @@ const Thumbnail = memo(function Thumbnail({
   onPress?: (index: number) => void;
   t: TFunction;
 }) {
+  const styles = useStyles();
+  const colors = useThemeColors();
   const handleRemove = useCallback(() => onRemove?.(uri, index), [onRemove, uri, index]);
   const handlePress = useCallback(() => onPress?.(index), [onPress, index]);
 
@@ -66,7 +62,7 @@ const Thumbnail = memo(function Thumbnail({
           accessibilityRole="button"
           accessibilityLabel={t('branchPhotoGallery.removeA11y', { defaultValue: 'Remove photo' })}>
           {busy ? (
-            <ActivityIndicator color="#fff" size="small" />
+            <ActivityIndicator color={colors.onAccent} size="small" />
           ) : (
             <Text style={styles.removeButtonText}>×</Text>
           )}
@@ -103,6 +99,7 @@ export const BranchPhotoGallery: React.FC<BranchPhotoGalleryProps> = ({
   onPhotoPress,
 }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const canAdd = editable && photos.length < PHOTO_LIMIT;
 
   const renderItem = useCallback(
@@ -162,7 +159,7 @@ export const BranchPhotoGallery: React.FC<BranchPhotoGalleryProps> = ({
 
 const THUMB_SIZE = 96;
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     paddingVertical: 8,
   },
@@ -176,7 +173,7 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
     borderRadius: RADII.card,
     overflow: 'hidden',
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   thumbnail: {
     width: '100%',
@@ -192,7 +189,7 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(0,0,0,0.6)',
   },
   coverBadgeText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 12,
     fontWeight: '700',
   },
@@ -208,7 +205,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   removeButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 16,
     lineHeight: 18,
     fontWeight: '700',
@@ -220,30 +217,30 @@ const styles = StyleSheet.create({
     borderRadius: RADII.card,
     borderWidth: 2,
     borderStyle: 'dashed',
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   addTilePlus: {
     fontSize: 28,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     lineHeight: 30,
   },
   addTileLabel: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   emptyHint: {
     paddingHorizontal: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 13,
   },
   counter: {
     paddingHorizontal: 12,
     paddingTop: 4,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 12,
   },
-});
+}));

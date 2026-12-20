@@ -1,10 +1,12 @@
 import React, { useCallback, useEffect, useRef } from 'react';
-import { Animated, PanResponder, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Animated, PanResponder, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
 import { useErrorToastStore, type ErrorToast as ErrorToastModel } from '../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 const AUTO_DISMISS_MS = 4000;
 const SLIDE_IN_MS = 220;
@@ -17,11 +19,11 @@ const ICON_BY_KIND = {
   info: 'information',
 } as const;
 
-const ACCENT_BY_KIND = {
-  error: COLORS.error ?? '#EF4444',
-  success: COLORS.success ?? '#10B981',
-  info: COLORS.primary ?? '#3B82F6',
-} as const;
+const accentByKind = (colors: ThemeColors) => ({
+  error: colors.error,
+  success: colors.success,
+  info: colors.primary,
+});
 
 type CardProps = {
   toast: ErrorToastModel;
@@ -29,6 +31,8 @@ type CardProps = {
 };
 
 const Card: React.FC<CardProps> = ({ toast, onDismiss }) => {
+  const styles = useStyles();
+  const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const topInset = Math.max(insets.top, 12);
   const translateY = useRef(new Animated.Value(-160)).current;
@@ -73,7 +77,7 @@ const Card: React.FC<CardProps> = ({ toast, onDismiss }) => {
     })
   ).current;
 
-  const accent = ACCENT_BY_KIND[toast.kind];
+  const accent = accentByKind(colors)[toast.kind];
 
   return (
     <Animated.View
@@ -114,7 +118,7 @@ export const ErrorToast: React.FC = () => {
   return <Card key={current.id} toast={current} onDismiss={dismiss} />;
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     position: 'absolute',
     left: 0,
@@ -130,7 +134,7 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     paddingHorizontal: 14,
     maxWidth: '92%',
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.22,
     shadowRadius: 14,
@@ -141,7 +145,7 @@ const styles = StyleSheet.create({
   },
   message: {
     flexShrink: 1,
-    color: '#FFFFFF',
+    color: colors.onAccent,
     fontSize: 14,
     lineHeight: 18,
   },
@@ -150,4 +154,4 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     marginLeft: 12,
   },
-});
+}));

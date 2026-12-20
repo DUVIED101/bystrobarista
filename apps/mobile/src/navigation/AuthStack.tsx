@@ -1,6 +1,6 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { useThemeColors } from '../theme/ThemeContext';
 import type { AccountType } from '@bystrobarista/core/types';
 
 export type AuthStackParamList = {
@@ -18,6 +18,7 @@ export type AuthStackParamList = {
 const Stack = createNativeStackNavigator<AuthStackParamList>();
 
 export const AuthStack: React.FC = () => {
+  const colors = useThemeColors();
   return (
     <Stack.Navigator
       initialRouteName="AccountType"
@@ -56,8 +57,8 @@ export const AuthStack: React.FC = () => {
         getComponent={() => require('../screens/settings/TermsScreen').TermsScreen}
         options={{
           headerShown: true,
-          headerStyle: { backgroundColor: COLORS.background },
-          headerTintColor: COLORS.text,
+          headerStyle: { backgroundColor: colors.background },
+          headerTintColor: colors.text,
           headerShadowVisible: false,
         }}
       />
@@ -66,8 +67,8 @@ export const AuthStack: React.FC = () => {
         getComponent={() => require('../screens/settings/PrivacyPolicyScreen').PrivacyPolicyScreen}
         options={{
           headerShown: true,
-          headerStyle: { backgroundColor: COLORS.background },
-          headerTintColor: COLORS.text,
+          headerStyle: { backgroundColor: colors.background },
+          headerTintColor: colors.text,
           headerShadowVisible: false,
         }}
       />
@@ -76,8 +77,8 @@ export const AuthStack: React.FC = () => {
         getComponent={() => require('../screens/settings/DataConsentScreen').DataConsentScreen}
         options={{
           headerShown: true,
-          headerStyle: { backgroundColor: COLORS.background },
-          headerTintColor: COLORS.text,
+          headerStyle: { backgroundColor: colors.background },
+          headerTintColor: colors.text,
           headerShadowVisible: false,
         }}
       />

@@ -1,11 +1,10 @@
 import React, { useState, useCallback, useEffect, useMemo } from 'react';
-import { View, Text, StyleSheet, FlatList, RefreshControl, TouchableOpacity } from 'react-native';
+import { View, Text, FlatList, RefreshControl, TouchableOpacity } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ChatService } from '@bystrobarista/core/services/ChatService';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { useNotificationFeedStore } from '../../stores/notificationFeedStore';
@@ -17,6 +16,8 @@ import { useBlockedUsersStore } from '@bystrobarista/core/stores/blockedUsersSto
 import { queryKeys } from '../../lib/queryClient';
 import type { Conversation } from '@bystrobarista/core/types/chat';
 import type { ApplicationStatus } from '@bystrobarista/core/types/application';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 const ARCHIVED_STATUSES: ReadonlyArray<ApplicationStatus> = [
   'rejected',
@@ -29,7 +30,7 @@ const isArchived = (status?: ApplicationStatus): boolean =>
 
 const AVATAR_SIZE = 48;
 
-const getStatusColor = (status?: string): string => {
+const getStatusColor = (colors: ThemeColors, status?: string): string => {
   switch (status) {
     case 'accepted':
       return '#10B981';
@@ -42,7 +43,7 @@ const getStatusColor = (status?: string): string => {
     case 'expired':
       return '#6B7280';
     default:
-      return COLORS.textSecondary;
+      return colors.textSecondary;
   }
 };
 
@@ -54,6 +55,8 @@ const ConversationItem = React.memo<{
   fallbackTitle: string;
   t: TFunction;
 }>(({ conversation, onPress, isBarista, currentUserId, fallbackTitle, t }) => {
+  const styles = useStyles();
+  const colors = useThemeColors();
   const unreadCount = isBarista
     ? conversation.unreadCountBarista
     : conversation.unreadCountBusiness;
@@ -65,7 +68,7 @@ const ConversationItem = React.memo<{
   const title = conversation.jobTitle || otherPartyName || fallbackTitle;
   const showSubtitle = !!otherPartyName && title !== otherPartyName;
 
-  const statusColor = getStatusColor(conversation.applicationStatus);
+  const statusColor = getStatusColor(colors, conversation.applicationStatus);
   const handlePress = useCallback(() => onPress(conversation), [onPress, conversation]);
 
   const lastMessageSenderLabel = conversation.lastMessageText
@@ -141,6 +144,8 @@ export function ConversationsListScreen({ navigation }: any) {
   const user = useAuthStore(state => state.user);
   const unreadCount = useNotificationFeedStore(state => state.unreadCount);
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const masterDetail = useMasterDetail();
   const queryClient = useQueryClient();
   const blockedUsers = useBlockedUsersStore(s => s.blocked);
@@ -325,7 +330,7 @@ export function ConversationsListScreen({ navigation }: any) {
           <RefreshControl
             refreshing={conversationsQuery.isFetching && !conversationsQuery.isPending}
             onRefresh={handleRefresh}
-            tintColor={COLORS.primary}
+            tintColor={colors.primary}
           />
         }
       />
@@ -333,10 +338,10 @@ export function ConversationsListScreen({ navigation }: any) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   skeletonList: {
     paddingHorizontal: 16,
@@ -347,7 +352,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
     gap: 12,
   },
   skeletonRowText: {
@@ -359,24 +364,24 @@ const styles = StyleSheet.create({
   header: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   listContent: {
     padding: 16,
   },
   conversationCard: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   conversationHeader: {
     flexDirection: 'row',
@@ -392,20 +397,20 @@ const styles = StyleSheet.create({
   jobTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   otherPartyName: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   lastMessagePreview: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   unreadBadge: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 12,
     minWidth: 24,
     height: 24,
@@ -414,7 +419,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
   },
   unreadText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 12,
     fontWeight: '600',
   },
@@ -430,7 +435,7 @@ const styles = StyleSheet.create({
   },
   lastMessageTime: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   tabRow: {
     flexDirection: 'row',
@@ -443,21 +448,21 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   tabActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   tabText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '600',
   },
   tabTextActive: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   emptyContainer: {
     alignItems: 'center',
@@ -466,13 +471,13 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
-});
+}));

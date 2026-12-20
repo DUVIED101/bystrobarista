@@ -1,11 +1,11 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, SafeAreaView, StatusBar } from 'react-native';
+import { View, Text, TouchableOpacity, SafeAreaView } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ResponsiveContainer } from '../../components/ResponsiveContainer';
 import type { AccountType } from '@bystrobarista/core/types';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type AuthStackParamList = {
   AccountType: undefined;
@@ -20,6 +20,8 @@ type Props = {
 
 export const AccountTypeScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
 
   const handleSelectType = (accountType: AccountType) => {
     navigation.navigate('Signup', { accountType });
@@ -27,8 +29,6 @@ export const AccountTypeScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
-
       <ResponsiveContainer maxWidth={520}>
         <View style={styles.content}>
           {/* Header */}
@@ -48,7 +48,7 @@ export const AccountTypeScreen: React.FC<Props> = ({ navigation }) => {
               style={[styles.button, styles.baristaButton]}
               onPress={() => handleSelectType('barista')}
               activeOpacity={0.8}>
-              <MaterialCommunityIcons name="coffee" size={48} color={COLORS.primary} />
+              <MaterialCommunityIcons name="coffee" size={48} color={colors.primary} />
               <Text style={styles.buttonTitle}>{t('auth.accountType.baristaTitle')}</Text>
               <Text style={styles.buttonDescription}>
                 {t('auth.accountType.baristaDescription')}
@@ -59,7 +59,7 @@ export const AccountTypeScreen: React.FC<Props> = ({ navigation }) => {
               style={[styles.button, styles.businessButton]}
               onPress={() => handleSelectType('business')}
               activeOpacity={0.8}>
-              <MaterialCommunityIcons name="storefront" size={48} color={COLORS.secondary} />
+              <MaterialCommunityIcons name="storefront" size={48} color={colors.secondary} />
               <Text style={styles.buttonTitle}>{t('auth.accountType.businessTitle')}</Text>
               <Text style={styles.buttonDescription}>
                 {t('auth.accountType.businessDescription')}
@@ -80,10 +80,10 @@ export const AccountTypeScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   content: {
     flex: 1,
@@ -97,13 +97,13 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
     textAlign: 'center',
   },
   subtitle: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 24,
   },
@@ -111,12 +111,12 @@ const styles = StyleSheet.create({
     gap: 16,
   },
   button: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 24,
     alignItems: 'center',
     borderWidth: 2,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: {
       width: 0,
       height: 2,
@@ -126,21 +126,21 @@ const styles = StyleSheet.create({
     elevation: 3,
   },
   baristaButton: {
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
   },
   businessButton: {
-    borderColor: COLORS.secondary,
+    borderColor: colors.secondary,
   },
   buttonTitle: {
     fontSize: 20,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginTop: 12,
     marginBottom: 8,
   },
   buttonDescription: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 20,
   },
@@ -152,11 +152,11 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   linkText: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
-});
+}));

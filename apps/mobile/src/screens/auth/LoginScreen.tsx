@@ -4,9 +4,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
   SafeAreaView,
-  StatusBar,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -15,13 +13,13 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { AuthService } from '@bystrobarista/core/services/AuthService';
 import { PasswordInput } from '../../components/PasswordInput';
 import { SocialAuthButtons } from '../../components/SocialAuthButtons';
 import { ResponsiveContainer } from '../../components/ResponsiveContainer';
 import { getEmailError } from '../../utils/validation';
 import { getErrorMessage } from '../../utils/getErrorMessage';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type AuthStackParamList = {
   AccountType: undefined;
@@ -36,6 +34,8 @@ type Props = {
 
 export const LoginScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -129,7 +129,6 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardAvoid}>
@@ -156,7 +155,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                     setEmailError(null);
                   }}
                   placeholder={t('auth.login.emailPlaceholder')}
-                  placeholderTextColor={COLORS.textSecondary}
+                  placeholderTextColor={colors.textSecondary}
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -191,7 +190,7 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
                 disabled={isLoading}
                 activeOpacity={0.8}>
                 {isLoading ? (
-                  <ActivityIndicator color={COLORS.background} />
+                  <ActivityIndicator color={colors.onPrimary} />
                 ) : (
                   <Text style={styles.buttonText}>{t('auth.login.cta')}</Text>
                 )}
@@ -214,10 +213,10 @@ export const LoginScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   keyboardAvoid: {
     flex: 1,
@@ -234,12 +233,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   subtitle: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   form: {
     gap: 20,
@@ -250,24 +249,24 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   input: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   inputError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   errorText: {
     fontSize: 12,
-    color: COLORS.error,
+    color: colors.error,
   },
   forgotPassword: {
     alignSelf: 'flex-end',
@@ -275,11 +274,11 @@ const styles = StyleSheet.create({
   },
   forgotPasswordText: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   button: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingVertical: 14,
     alignItems: 'center',
@@ -291,7 +290,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
   footer: {
     flexDirection: 'row',
@@ -301,11 +300,11 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   linkText: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
-});
+}));

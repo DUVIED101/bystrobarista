@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
-import { Alert, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   certificates: string[];
@@ -19,6 +19,8 @@ export const CertificatesEditor: React.FC<Props> = ({
   onRemove,
 }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [isAdding, setIsAdding] = useState(false);
   const [draft, setDraft] = useState('');
 
@@ -92,7 +94,7 @@ export const CertificatesEditor: React.FC<Props> = ({
             placeholder={t('certificatesEditor.draftPlaceholder', {
               defaultValue: 'Название сертификата',
             })}
-            placeholderTextColor={COLORS.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             maxLength={MAX_NAME_LENGTH}
             editable={!isBusy}
             autoFocus
@@ -123,7 +125,7 @@ export const CertificatesEditor: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -138,24 +140,24 @@ const styles = StyleSheet.create({
   },
   indexText: {
     fontSize: 15,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     minWidth: 22,
   },
   nameText: {
     flex: 1,
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
   },
   removeButton: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     justifyContent: 'center',
     alignItems: 'center',
   },
   removeText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 18,
     fontWeight: '600',
     lineHeight: 20,
@@ -163,25 +165,25 @@ const styles = StyleSheet.create({
   input: {
     flex: 1,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 10,
     paddingVertical: 8,
     fontSize: 15,
-    color: COLORS.text,
-    backgroundColor: '#fff',
+    color: colors.text,
+    backgroundColor: colors.surface,
   },
   saveButton: {
     paddingVertical: 8,
     paddingHorizontal: 12,
     borderRadius: 999,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   saveButtonDisabled: {
     opacity: 0.5,
   },
   saveButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -190,7 +192,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   cancelButtonText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 22,
     lineHeight: 24,
   },
@@ -201,7 +203,7 @@ const styles = StyleSheet.create({
   },
   addButtonText: {
     fontSize: 15,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
-});
+}));

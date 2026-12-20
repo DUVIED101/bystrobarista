@@ -15,7 +15,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import FastImage from 'react-native-fast-image';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { BusinessService } from '@bystrobarista/core/services/BusinessService';
 import { ProgressIndicator } from '../../components/ProgressIndicator';
 import { CityPicker } from '../../components/CityPicker';
@@ -51,6 +50,7 @@ import { showErrorToast } from '../../stores/errorToastStore';
 import { handleApiError } from '../../utils/handleApiError';
 import { isAccountBlocked } from '@bystrobarista/core/utils/errorHandler';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type SetupStackParamList = {
   BusinessProfileSetup: undefined;
@@ -68,6 +68,8 @@ const STEP_KEYS = ['basics', 'brand', 'branch', 'photos'] as const;
 
 export const BusinessProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const user = useAuthStore(s => s.user);
 
   const [currentStep, setCurrentStep] = useState(0);
@@ -506,7 +508,7 @@ export const BusinessProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -584,7 +586,7 @@ export const BusinessProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
                     ? t('auth.employerDetails.nameOrgPlaceholder')
                     : t('auth.employerDetails.nameIpPlaceholder')
                 }
-                placeholderTextColor={COLORS.textSecondary}
+                placeholderTextColor={colors.textSecondary}
                 value={name}
                 onChangeText={setName}
                 maxLength={SHORT_TEXT_MAX_LENGTH}
@@ -595,7 +597,7 @@ export const BusinessProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
               <TextInput
                 style={[styles.input, styles.textArea]}
                 placeholder={t('businessSetup.basics.descriptionPlaceholder')}
-                placeholderTextColor={COLORS.textSecondary}
+                placeholderTextColor={colors.textSecondary}
                 value={description}
                 onChangeText={text =>
                   setDescription(clampToEffectiveLength(text, DESCRIPTION_MAX_LENGTH))
@@ -670,7 +672,7 @@ export const BusinessProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
               <TextInput
                 style={styles.input}
                 placeholder="https://example.com"
-                placeholderTextColor={COLORS.textSecondary}
+                placeholderTextColor={colors.textSecondary}
                 value={website}
                 onChangeText={setWebsite}
                 maxLength={URL_MAX_LENGTH}
@@ -694,7 +696,7 @@ export const BusinessProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
               <TextInput
                 style={styles.input}
                 placeholder={t('branches.form.namePlaceholder')}
-                placeholderTextColor={COLORS.textSecondary}
+                placeholderTextColor={colors.textSecondary}
                 value={branchName}
                 onChangeText={setBranchName}
                 maxLength={SHORT_TEXT_MAX_LENGTH}
@@ -706,7 +708,7 @@ export const BusinessProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
               <TextInput
                 style={styles.input}
                 placeholder={t('branches.form.addressPlaceholder')}
-                placeholderTextColor={COLORS.textSecondary}
+                placeholderTextColor={colors.textSecondary}
                 value={branchAddress}
                 onChangeText={setBranchAddress}
                 maxLength={ADDRESS_MAX_LENGTH}
@@ -802,7 +804,7 @@ export const BusinessProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
             onPress={handleNext}
             disabled={isSubmitting}>
             {isSubmitting ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color={colors.onPrimary} />
             ) : (
               <Text style={styles.primaryButtonText}>
                 {currentStep === STEP_KEYS.length - 1
@@ -817,10 +819,10 @@ export const BusinessProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   loadingContainer: {
     flex: 1,
@@ -828,20 +830,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   header: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   headerTitle: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
   },
   flex: { flex: 1 },
@@ -853,45 +855,45 @@ const styles = StyleSheet.create({
   stepTitle: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   stepSubtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 24,
   },
   label: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
     marginTop: 16,
   },
   required: {
-    color: COLORS.error,
+    color: colors.error,
   },
   input: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
     fontSize: 16,
-    backgroundColor: '#fff',
-    color: COLORS.text,
+    backgroundColor: colors.surface,
+    color: colors.text,
   },
   addressHintMuted: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 12,
     marginTop: 4,
   },
   addressHintFound: {
-    color: COLORS.success,
+    color: colors.success,
     fontSize: 12,
     marginTop: 4,
   },
   addressHintNotFound: {
-    color: COLORS.warning,
+    color: colors.warning,
     fontSize: 12,
     marginTop: 4,
   },
@@ -905,16 +907,16 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     padding: 16,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   radioButton: {
     width: 24,
     height: 24,
     borderRadius: 12,
     borderWidth: 2,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
@@ -924,18 +926,18 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 8,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   radioTextContainer: { flex: 1 },
   radioLabel: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   radioDescription: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   logoRow: {
     flexDirection: 'row',
@@ -946,12 +948,12 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     justifyContent: 'center',
     alignItems: 'center',
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   logoImage: {
     width: '100%',
@@ -959,7 +961,7 @@ const styles = StyleSheet.create({
   },
   logoPlaceholder: {
     fontSize: 11,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 6,
   },
@@ -967,10 +969,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 10,
     borderRadius: 999,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   logoButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   equipmentGrid: {
@@ -984,24 +986,24 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   equipmentChipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   equipmentChipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   equipmentChipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   footer: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
     padding: 16,
   },
   buttonRow: {
@@ -1010,20 +1012,20 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     flex: 1,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     padding: 16,
     borderRadius: 999,
     alignItems: 'center',
   },
   primaryButtonDisabled: { opacity: 0.6 },
-  primaryButtonText: { color: '#fff', fontSize: 16, fontWeight: '600' },
+  primaryButtonText: { color: colors.onPrimary, fontSize: 16, fontWeight: '600' },
   secondaryButton: {
     paddingVertical: 16,
     paddingHorizontal: 24,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
-  secondaryButtonText: { color: COLORS.text, fontSize: 16, fontWeight: '600' },
-});
+  secondaryButtonText: { color: colors.text, fontSize: 16, fontWeight: '600' },
+}));

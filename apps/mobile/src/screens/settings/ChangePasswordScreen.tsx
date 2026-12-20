@@ -2,7 +2,6 @@ import React, { useLayoutEffect, useMemo, useState } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   ScrollView,
   TouchableOpacity,
   ActivityIndicator,
@@ -14,11 +13,11 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { AuthService } from '@bystrobarista/core/services/AuthService';
 import { PasswordInput } from '../../components/PasswordInput';
 import type { SettingsStackParamList } from '../../navigation/SettingsStack';
 import { showErrorToast } from '../../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Navigation = NativeStackNavigationProp<SettingsStackParamList, 'ChangePassword'>;
 
@@ -28,6 +27,8 @@ const MAX_PASSWORD_LENGTH = 72;
 export const ChangePasswordScreen: React.FC = () => {
   const navigation = useNavigation<Navigation>();
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
 
   const [currentPassword, setCurrentPassword] = useState('');
   const [newPassword, setNewPassword] = useState('');
@@ -143,7 +144,7 @@ export const ChangePasswordScreen: React.FC = () => {
             onPress={handleSubmit}
             activeOpacity={0.8}>
             {isSubmitting ? (
-              <ActivityIndicator color={COLORS.background} />
+              <ActivityIndicator color={colors.onPrimary} />
             ) : (
               <Text style={styles.submitButtonText}>{t('settings.password.submit')}</Text>
             )}
@@ -154,10 +155,10 @@ export const ChangePasswordScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   flex: { flex: 1 },
   scrollContent: {
@@ -168,16 +169,16 @@ const styles = StyleSheet.create({
   },
   label: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 6,
   },
   errorText: {
     fontSize: 13,
-    color: COLORS.error,
+    color: colors.error,
     marginTop: 6,
   },
   submitButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingVertical: 14,
     alignItems: 'center',
@@ -187,8 +188,8 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   submitButtonText: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
-});
+}));

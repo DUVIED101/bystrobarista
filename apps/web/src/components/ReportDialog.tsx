@@ -64,7 +64,7 @@ export function ReportDialog({
       aria-modal="true"
       aria-labelledby="report-dialog-title"
     >
-      <div className="w-full max-w-md rounded-card bg-white p-5">
+      <div className="w-full max-w-md rounded-card bg-surface p-5">
         <h2 id="report-dialog-title" className="mb-1 text-lg font-bold">
           {t("report.title")}
         </h2>
@@ -97,8 +97,8 @@ export function ReportDialog({
               aria-pressed={reason === code}
               className={`rounded-chip border px-3 py-1.5 text-sm ${
                 reason === code
-                  ? "border-primary bg-primary text-white"
-                  : "border-line bg-white text-ink"
+                  ? "border-primary bg-primary text-on-primary"
+                  : "border-line bg-surface text-ink"
               }`}
             >
               {t(`report.reason.${code}`)}
@@ -125,7 +125,7 @@ export function ReportDialog({
             type="button"
             onClick={() => void handleSubmit()}
             disabled={!reason || submitting}
-            className="rounded-input bg-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-input bg-primary px-4 py-2 text-sm font-semibold text-on-primary disabled:opacity-50"
           >
             {t("report.submit")}
           </button>

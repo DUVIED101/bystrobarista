@@ -4,7 +4,6 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
   Alert,
   ScrollView,
   ActivityIndicator,
@@ -12,11 +11,11 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { ApplicationService } from '@bystrobarista/core/services/ApplicationService';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import type { ApplicationId } from '@bystrobarista/core/types/ids';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { BusinessStackParamList } from '../../navigation/BusinessStack';
 import { showErrorToast } from '../../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = NativeStackScreenProps<BusinessStackParamList, 'ShiftAlert'>;
 
@@ -31,6 +30,8 @@ const formatRemaining = (ms: number): string => {
 export const ShiftAlertScreen: React.FC<Props> = ({ route, navigation }) => {
   const { applicationId, jobTitle, shiftStartIso } = route.params;
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const user = useAuthStore(s => s.user);
   const [reason, setReason] = useState('');
   const [busy, setBusy] = useState(false);
@@ -88,7 +89,7 @@ export const ShiftAlertScreen: React.FC<Props> = ({ route, navigation }) => {
         value={reason}
         onChangeText={setReason}
         placeholder={t('shifts.noResponseAlert.reasonLabel')}
-        placeholderTextColor={COLORS.textSecondary}
+        placeholderTextColor={colors.textSecondary}
         multiline
         numberOfLines={3}
         maxLength={300}
@@ -97,7 +98,7 @@ export const ShiftAlertScreen: React.FC<Props> = ({ route, navigation }) => {
 
       <View style={styles.actions}>
         {busy ? (
-          <ActivityIndicator color={COLORS.primary} />
+          <ActivityIndicator color={colors.primary} />
         ) : (
           <>
             <TouchableOpacity
@@ -123,43 +124,43 @@ export const ShiftAlertScreen: React.FC<Props> = ({ route, navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flexGrow: 1,
     padding: 24,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   title: {
     fontSize: 22,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   jobTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
     marginBottom: 16,
   },
   body: {
     fontSize: 15,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     lineHeight: 22,
     marginBottom: 24,
   },
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   input: {
     borderWidth: 1,
-    borderColor: COLORS.border ?? '#E0E0E0',
+    borderColor: colors.border,
     borderRadius: 10,
     padding: 12,
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     minHeight: 80,
     textAlignVertical: 'top',
     marginBottom: 32,
@@ -170,13 +171,13 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
   },
-  btnCancel: { backgroundColor: COLORS.error },
+  btnCancel: { backgroundColor: colors.error },
   btnWait: {
     backgroundColor: 'transparent',
     borderWidth: 1.5,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
   },
   btnText: { fontSize: 15, fontWeight: '600' },
-  btnTextCancel: { color: '#fff' },
-  btnTextWait: { color: COLORS.primary },
-});
+  btnTextCancel: { color: colors.onAccent },
+  btnTextWait: { color: colors.primary },
+}));

@@ -66,7 +66,7 @@ export function ReviewModal({
       role="dialog"
       aria-modal="true"
     >
-      <div className="w-full max-w-sm rounded-card bg-white p-6">
+      <div className="w-full max-w-sm rounded-card bg-surface p-6">
         <h2 className="text-lg font-semibold">{t("reviews.modal.title")}</h2>
         <p className="mt-1 text-sm text-ink-secondary">
           {t("reviews.modal.subtitle")}
@@ -110,7 +110,7 @@ export function ReviewModal({
             type="button"
             onClick={handleSubmit}
             disabled={rating === 0 || submitting}
-            className="rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-50"
           >
             {t("reviews.modal.submit")}
           </button>

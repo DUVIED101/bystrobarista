@@ -1,12 +1,13 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { useThemeColors } from '../theme/ThemeContext';
 import { useTranslation } from 'react-i18next';
 import type { ComplaintRef } from '@bystrobarista/core/types';
 
 export type SettingsStackParamList = {
   SettingsHome: undefined;
   Language: undefined;
+  Theme: undefined;
   ChangePassword: undefined;
   Notifications: undefined;
   DeleteAccount: undefined;
@@ -27,13 +28,14 @@ const Stack = createNativeStackNavigator<SettingsStackParamList>();
 
 export const SettingsStack: React.FC = () => {
   const { t } = useTranslation();
+  const colors = useThemeColors();
   return (
     <Stack.Navigator
       screenOptions={{
         headerStyle: {
-          backgroundColor: COLORS.background,
+          backgroundColor: colors.background,
         },
-        headerTintColor: COLORS.text,
+        headerTintColor: colors.text,
         headerShadowVisible: false,
       }}>
       <Stack.Screen
@@ -43,6 +45,10 @@ export const SettingsStack: React.FC = () => {
       <Stack.Screen
         name="Language"
         getComponent={() => require('../screens/settings/LanguageScreen').LanguageScreen}
+      />
+      <Stack.Screen
+        name="Theme"
+        getComponent={() => require('../screens/settings/ThemeScreen').ThemeScreen}
       />
       <Stack.Screen
         name="ChangePassword"

@@ -3,17 +3,16 @@ import {
   Modal,
   Pressable,
   SectionList,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
   View,
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { getCityLabel, type CityCode, type CityEntry } from '@bystrobarista/core/types/city';
 import { listCitiesForPicker, searchCities } from '@bystrobarista/core/utils/cities';
 import { MetroService } from '@bystrobarista/core/utils/metro';
+import { makeStyles } from '../theme/ThemeContext';
 
 type Section = { key: 'pinned' | 'all' | 'search'; data: CityEntry[] };
 
@@ -26,6 +25,7 @@ type CityRowProps = {
 };
 
 const CityRow = React.memo<CityRowProps>(({ city, label, selected, metroBadge, onPress }) => {
+  const styles = useStyles();
   const handlePress = useCallback(() => onPress(city.code), [city.code, onPress]);
   return (
     <TouchableOpacity
@@ -58,6 +58,7 @@ export const CityPickerModal: React.FC<CityPickerModalProps> = ({
   allowAny,
 }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
   const [query, setQuery] = useState('');
 
   const sections = useMemo<Section[]>(() => {
@@ -106,7 +107,7 @@ export const CityPickerModal: React.FC<CityPickerModalProps> = ({
         </View>
       );
     },
-    [t]
+    [t, styles]
   );
 
   return (
@@ -182,6 +183,7 @@ type CityPickerProps = RequiredCityPickerProps | OptionalCityPickerProps;
 export const CityPicker: React.FC<CityPickerProps> = props => {
   const { value, error } = props;
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
   const [isOpen, setIsOpen] = useState(false);
 
   const handleSelect = useCallback(
@@ -219,32 +221,32 @@ export const CityPicker: React.FC<CityPickerProps> = props => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   selector: {
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 999,
     paddingVertical: 8,
     paddingHorizontal: 16,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   selectorError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   selectorText: {
     flex: 1,
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   selectorChevron: {
     fontSize: 18,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginLeft: 8,
   },
   errorText: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 12,
     marginTop: 4,
   },
@@ -254,7 +256,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     height: '80%',
@@ -266,34 +268,36 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.border,
   },
   modalTitle: {
     fontSize: 18,
     fontWeight: '600',
+    color: colors.text,
   },
   closeButton: {
     fontSize: 24,
-    color: '#999',
+    color: colors.textSecondary,
   },
   searchInput: {
     margin: 16,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.border,
     borderRadius: 12,
     fontSize: 16,
+    color: colors.text,
   },
   sectionHeader: {
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 6,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   sectionHeaderText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   row: {
     flexDirection: 'row',
@@ -301,7 +305,7 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     paddingHorizontal: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: colors.border,
   },
   rowSelected: {
     backgroundColor: 'rgba(139, 69, 19, 0.06)',
@@ -309,26 +313,26 @@ const styles = StyleSheet.create({
   rowText: {
     flex: 1,
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   rowTextSelected: {
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   metroBadge: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginLeft: 8,
     paddingHorizontal: 8,
     paddingVertical: 2,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     overflow: 'hidden',
   },
   checkmark: {
     fontSize: 20,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
     marginLeft: 8,
   },
   emptyContainer: {
@@ -337,6 +341,6 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: '#999',
+    color: colors.textSecondary,
   },
-});
+}));

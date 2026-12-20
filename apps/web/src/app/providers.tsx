@@ -13,6 +13,7 @@ import { webPlatform } from "@/platform";
 import { webStorage } from "@/platform/storage";
 import { pickBrowserSupabaseHost } from "@/lib/supabaseHost";
 import { AlertHost } from "@/components/AlertHost";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 declare global {
   interface Window {
@@ -71,9 +72,9 @@ export function Providers({
   }
 
   return (
-    <>
+    <ThemeProvider>
       {children}
       <AlertHost />
-    </>
+    </ThemeProvider>
   );
 }

@@ -32,7 +32,12 @@ tiWithDefaults.defaultProps.maxFontSizeMultiplier = 1.5;
 // RN 0.73 + iOS 18+ leaks pending callbacks from AccessibilityInfo when the
 // app backgrounds (e.g. during OAuth SFSafariViewController). Dev-only noise
 // that covers the screen with a yellow LogBox; harmless in production.
-LogBox.ignoreLogs([/Excessive number of pending callbacks/]);
+LogBox.ignoreLogs([
+  /Excessive number of pending callbacks/,
+  // Theme preference is applied during bootstrap, before any useColorScheme
+  // subscriber exists; the native event has no listener yet. Harmless.
+  /Sending `appearanceChanged` with no listeners registered/,
+]);
 import PushNotificationIOS from '@react-native-community/push-notification-ios';
 import { AppNavigator } from './navigation/AppNavigator';
 import { useNotificationSetup } from './hooks/useNotificationSetup';
@@ -55,6 +60,8 @@ import { pendingOfferActionsQueue } from '@bystrobarista/core/services/pendingOf
 import { useNotificationFeedStore } from './stores/notificationFeedStore';
 import { useDiagnosticsStore } from './stores/diagnosticsStore';
 import { warmSupabaseConnection } from './utils/warmConnection';
+import { ThemeProvider, loadThemePreference } from './theme/ThemeContext';
+import type { ThemePreference } from '@bystrobarista/core/config/theme';
 import {
   JOB_OFFER_ACTION_ACCEPT,
   JOB_OFFER_ACTION_DECLINE,
@@ -187,6 +194,7 @@ const BOOTSTRAP_HARD_TIMEOUT_MS = 5000;
 
 function App(): React.JSX.Element {
   const [bootstrapped, setBootstrapped] = useState(false);
+  const [themePreference, setThemePreference] = useState<ThemePreference>('system');
 
   useEffect(() => {
     // Fire TLS/HTTP-2 warmup IMMEDIATELY, before any storage I/O. This
@@ -211,7 +219,10 @@ function App(): React.JSX.Element {
       // i18n only reads its own storage key, so its round-trip overlaps the
       // session one instead of queueing behind it.
       const i18nReady = initI18n().catch(error => console.warn('i18n init failed', error));
-      await Promise.all([sessionReady, i18nReady]);
+      const themeReady = loadThemePreference().then(preference => {
+        if (mounted) setThemePreference(preference);
+      });
+      await Promise.all([sessionReady, i18nReady, themeReady]);
     };
     const hardTimeout = new Promise<void>(resolve =>
       setTimeout(resolve, BOOTSTRAP_HARD_TIMEOUT_MS)
@@ -237,7 +248,11 @@ function App(): React.JSX.Element {
     return <></>;
   }
 
-  return <AppContent />;
+  return (
+    <ThemeProvider initialPreference={themePreference}>
+      <AppContent />
+    </ThemeProvider>
+  );
 }
 
 export default Sentry.wrap(App);

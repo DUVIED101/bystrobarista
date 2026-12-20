@@ -1,44 +1,47 @@
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { Text, View } from 'react-native';
+import { makeStyles } from '../theme/ThemeContext';
 
 type ProgressIndicatorProps = {
   steps: ReadonlyArray<string>;
   currentStep: number;
 };
 
-export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ steps, currentStep }) => (
-  <View style={styles.container}>
-    {steps.map((step, index) => (
-      <View key={step} style={styles.step}>
-        <View
-          style={[
-            styles.dot,
-            index <= currentStep && styles.dotActive,
-            index < currentStep && styles.dotCompleted,
-          ]}>
-          <Text style={[styles.dotText, index <= currentStep && styles.dotTextActive]}>
-            {index + 1}
-          </Text>
+export const ProgressIndicator: React.FC<ProgressIndicatorProps> = ({ steps, currentStep }) => {
+  const styles = useStyles();
+  return (
+    <View style={styles.container}>
+      {steps.map((step, index) => (
+        <View key={step} style={styles.step}>
+          <View
+            style={[
+              styles.dot,
+              index <= currentStep && styles.dotActive,
+              index < currentStep && styles.dotCompleted,
+            ]}>
+            <Text style={[styles.dotText, index <= currentStep && styles.dotTextActive]}>
+              {index + 1}
+            </Text>
+          </View>
+          {index < steps.length - 1 && (
+            <View style={[styles.line, index < currentStep && styles.lineActive]} />
+          )}
         </View>
-        {index < steps.length - 1 && (
-          <View style={[styles.line, index < currentStep && styles.lineActive]} />
-        )}
-      </View>
-    ))}
-  </View>
-);
+      ))}
+    </View>
+  );
+};
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
     paddingVertical: 20,
     paddingHorizontal: 16,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   step: {
     flexDirection: 'row',
@@ -48,35 +51,35 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 2,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     justifyContent: 'center',
     alignItems: 'center',
   },
   dotActive: {
-    borderColor: COLORS.primary,
-    backgroundColor: COLORS.primary,
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
   },
   dotCompleted: {
-    backgroundColor: COLORS.success,
-    borderColor: COLORS.success,
+    backgroundColor: colors.success,
+    borderColor: colors.success,
   },
   dotText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   dotTextActive: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   line: {
     width: 40,
     height: 2,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     marginHorizontal: 4,
   },
   lineActive: {
-    backgroundColor: COLORS.success,
+    backgroundColor: colors.success,
   },
-});
+}));

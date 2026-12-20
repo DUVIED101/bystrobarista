@@ -1,10 +1,10 @@
 import React, { memo } from 'react';
-import { StyleSheet, Text, TouchableOpacity } from 'react-native';
+import { Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useReportSheet } from '../hooks/useReportSheet';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import type { ReportTargetType } from '@bystrobarista/core/types';
+import { makeStyles } from '../theme/ThemeContext';
 
 type Props = {
   targetType: ReportTargetType;
@@ -15,6 +15,7 @@ type Props = {
 export const ReportButton: React.FC<Props> = memo(
   ({ targetType, targetId, variant = 'inline' }) => {
     const { t } = useTranslation();
+    const styles = useStyles();
     const { open, sheet } = useReportSheet();
     const user = useAuthStore(s => s.user);
 
@@ -42,25 +43,25 @@ export const ReportButton: React.FC<Props> = memo(
 
 ReportButton.displayName = 'ReportButton';
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   inlineButton: {
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 8,
     alignSelf: 'flex-start',
   },
   inlineButtonText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 13,
   },
   iconButton: {
     padding: 8,
   },
   iconButtonText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 13,
     textDecorationLine: 'underline',
   },
-});
+}));

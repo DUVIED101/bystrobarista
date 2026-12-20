@@ -27,7 +27,7 @@ export function WhatsNewDialog(): React.JSX.Element | null {
   }, [userId, consentAcceptedAt]);
 
   useEffect(() => {
-    if (status === "visible") okRef.current?.focus();
+    if (status === "visible") okRef.current?.focus({ preventScroll: true });
   }, [status]);
 
   if (status !== "visible" || !release) return null;
@@ -48,7 +48,7 @@ export function WhatsNewDialog(): React.JSX.Element | null {
         aria-modal="true"
         aria-labelledby="whats-new-title"
         data-testid="whats-new"
-        className="w-full max-w-md rounded-card border border-line bg-white p-6 text-ink shadow-xl"
+        className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-card border border-line bg-surface p-6 text-ink shadow-xl"
       >
         <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-primary">
           {t("whatsNew.eyebrow")}
@@ -76,7 +76,7 @@ export function WhatsNewDialog(): React.JSX.Element | null {
           ref={okRef}
           type="button"
           onClick={dismiss}
-          className="mt-6 min-h-[44px] w-full rounded-input bg-primary text-sm font-semibold text-white"
+          className="mt-6 min-h-[44px] w-full rounded-input bg-primary text-sm font-semibold text-on-primary"
         >
           {t("whatsNew.ok")}
         </button>

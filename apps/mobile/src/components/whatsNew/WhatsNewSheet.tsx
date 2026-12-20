@@ -2,12 +2,14 @@ import React from 'react';
 import { Modal, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { useWhatsNewStore } from '@bystrobarista/core/stores/whatsNewStore';
+import { makeStyles } from '../../theme/ThemeContext';
 
 // One-time sheet after an app update; the store decides whether it is due.
 export const WhatsNewSheet: React.FC = () => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const insets = useSafeAreaInsets();
   const status = useWhatsNewStore(s => s.status);
   const release = useWhatsNewStore(s => s.release);
@@ -56,10 +58,10 @@ export const WhatsNewSheet: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   root: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
   },
   content: {
     padding: 24,
@@ -68,7 +70,7 @@ const styles = StyleSheet.create({
   eyebrow: {
     fontSize: 13,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
     textTransform: 'uppercase',
     letterSpacing: 0.6,
     marginBottom: 8,
@@ -76,7 +78,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 26,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 24,
   },
   item: {
@@ -88,7 +90,7 @@ const styles = StyleSheet.create({
     width: 10,
     height: 10,
     borderRadius: 5,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     marginTop: 7,
     marginRight: 14,
   },
@@ -98,30 +100,30 @@ const styles = StyleSheet.create({
   itemTitle: {
     fontSize: 17,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   itemBody: {
     fontSize: 15,
     lineHeight: 21,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   footer: {
     paddingHorizontal: 24,
     paddingTop: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   button: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: RADII.input,
     minHeight: 50,
     alignItems: 'center',
     justifyContent: 'center',
   },
   buttonText: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontSize: 17,
     fontWeight: '600',
   },
-});
+}));

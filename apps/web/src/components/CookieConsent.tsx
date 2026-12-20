@@ -51,7 +51,7 @@ export function CookieConsent(): React.JSX.Element | null {
     <div
       role="dialog"
       aria-label={t("cookies.title")}
-      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-white p-4 shadow-lg"
+      className="fixed inset-x-0 bottom-0 z-50 border-t border-line bg-surface p-4 shadow-lg"
     >
       <div className="mx-auto flex max-w-2xl flex-col gap-3 text-sm sm:flex-row sm:items-center sm:justify-between">
         <p>
@@ -66,7 +66,7 @@ export function CookieConsent(): React.JSX.Element | null {
             storeConsent();
             setVisible(false);
           }}
-          className="shrink-0 rounded-lg bg-primary px-4 py-2 font-semibold text-white"
+          className="shrink-0 rounded-lg bg-primary px-4 py-2 font-semibold text-on-primary"
         >
           {t("cookies.accept")}
         </button>

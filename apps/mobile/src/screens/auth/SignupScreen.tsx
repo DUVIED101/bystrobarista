@@ -4,9 +4,7 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
   SafeAreaView,
-  StatusBar,
   KeyboardAvoidingView,
   Platform,
   ScrollView,
@@ -16,7 +14,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { AuthService } from '@bystrobarista/core/services/AuthService';
 import { PasswordInput } from '../../components/PasswordInput';
 import { ResponsiveContainer } from '../../components/ResponsiveContainer';
@@ -25,6 +22,7 @@ import { getErrorMessage } from '../../utils/getErrorMessage';
 import { getEmailError, getPasswordError, MAX_PASSWORD_LENGTH } from '../../utils/validation';
 import { stashConsentAccepted } from '@bystrobarista/core/utils/consentStash';
 import type { AuthStackParamList } from '../../navigation/AuthStack';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<AuthStackParamList, 'Signup'>;
@@ -33,6 +31,8 @@ type Props = {
 
 export const SignupScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const { accountType } = route.params;
 
   const translateValidationError = (key: string | null): string | null => {
@@ -136,7 +136,6 @@ export const SignupScreen: React.FC<Props> = ({ navigation, route }) => {
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         style={styles.keyboardAvoid}>
@@ -176,7 +175,7 @@ export const SignupScreen: React.FC<Props> = ({ navigation, route }) => {
                     setEmailError(null);
                   }}
                   placeholder={t('auth.signup.emailPlaceholder')}
-                  placeholderTextColor={COLORS.textSecondary}
+                  placeholderTextColor={colors.textSecondary}
                   keyboardType="email-address"
                   autoCapitalize="none"
                   autoCorrect={false}
@@ -224,7 +223,7 @@ export const SignupScreen: React.FC<Props> = ({ navigation, route }) => {
                 disabled={isLoading}
                 activeOpacity={0.8}>
                 {isLoading ? (
-                  <ActivityIndicator color={COLORS.background} />
+                  <ActivityIndicator color={colors.onPrimary} />
                 ) : (
                   <Text style={styles.buttonText}>
                     {accountType === 'business'
@@ -320,10 +319,10 @@ export const SignupScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   keyboardAvoid: {
     flex: 1,
@@ -343,7 +342,7 @@ const styles = StyleSheet.create({
   backArrow: {
     fontSize: 36,
     lineHeight: 36,
-    color: COLORS.text,
+    color: colors.text,
   },
   header: {
     marginBottom: 20,
@@ -351,12 +350,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   form: {
     gap: 14,
@@ -367,31 +366,31 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   input: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 16,
     paddingVertical: 12,
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   inputError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   errorText: {
     fontSize: 12,
-    color: COLORS.error,
+    color: colors.error,
   },
   hint: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   button: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingVertical: 14,
     alignItems: 'center',
@@ -403,7 +402,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
   footer: {
     flexDirection: 'row',
@@ -413,11 +412,11 @@ const styles = StyleSheet.create({
   },
   footerText: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   linkText: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   consentGroup: {
@@ -426,7 +425,7 @@ const styles = StyleSheet.create({
   },
   consentIntro: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 2,
   },
   consentRow: {
@@ -439,21 +438,21 @@ const styles = StyleSheet.create({
     height: 22,
     borderRadius: 4,
     borderWidth: 1.5,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 1,
   },
   checkboxChecked: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   checkboxError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   checkboxMark: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 16,
@@ -461,11 +460,11 @@ const styles = StyleSheet.create({
   consentLabel: {
     flex: 1,
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 18,
   },
   consentLink: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
-});
+}));

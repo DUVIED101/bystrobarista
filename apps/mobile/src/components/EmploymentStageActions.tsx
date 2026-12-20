@@ -1,7 +1,6 @@
 import React, { useCallback } from 'react';
-import { ActivityIndicator, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ActivityIndicator, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import type { Employment, EmploymentSide } from '@bystrobarista/core/types/employment';
 import type { ApplicationId, JobId } from '@bystrobarista/core/types/ids';
 import {
@@ -12,6 +11,7 @@ import {
   endReasonLabelKey,
 } from '@bystrobarista/core/utils/employment';
 import { employmentEndedByKeys, formatEmploymentDate } from '../utils/employmentPresentation';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type ActionVariant = 'primary' | 'danger' | 'outline';
 
@@ -23,19 +23,26 @@ type ActionButtonProps = {
   busy: boolean;
 };
 
-const ActionButton: React.FC<ActionButtonProps> = ({ label, variant, onPress, disabled, busy }) => (
-  <TouchableOpacity
-    style={[styles.button, styles[variant], disabled && styles.buttonDisabled]}
-    onPress={onPress}
-    disabled={disabled}
-    accessibilityRole="button">
-    {busy ? (
-      <ActivityIndicator size="small" color={variant === 'primary' ? '#fff' : COLORS.primary} />
-    ) : (
-      <Text style={[styles.buttonText, styles[`${variant}Text`]]}>{label}</Text>
-    )}
-  </TouchableOpacity>
-);
+const ActionButton: React.FC<ActionButtonProps> = ({ label, variant, onPress, disabled, busy }) => {
+  const styles = useStyles();
+  const colors = useThemeColors();
+  return (
+    <TouchableOpacity
+      style={[styles.button, styles[variant], disabled && styles.buttonDisabled]}
+      onPress={onPress}
+      disabled={disabled}
+      accessibilityRole="button">
+      {busy ? (
+        <ActivityIndicator
+          size="small"
+          color={variant === 'primary' ? colors.onAccent : colors.primary}
+        />
+      ) : (
+        <Text style={[styles.buttonText, styles[`${variant}Text`]]}>{label}</Text>
+      )}
+    </TouchableOpacity>
+  );
+};
 
 type EmploymentStageActionsProps = {
   employment: Employment;
@@ -62,6 +69,7 @@ export const EmploymentStageActions = React.memo<EmploymentStageActionsProps>(
     onReopenJob,
   }) => {
     const { t, i18n } = useTranslation();
+    const styles = useStyles();
     const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
     const { applicationId, jobId } = employment;
 
@@ -184,23 +192,23 @@ export const EmploymentStageActions = React.memo<EmploymentStageActionsProps>(
 
 EmploymentStageActions.displayName = 'EmploymentStageActions';
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     gap: 8,
   },
   statusText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   detailText: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     lineHeight: 18,
   },
   commentText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
     fontStyle: 'italic',
     lineHeight: 18,
   },
@@ -223,7 +231,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#10B981',
   },
   primaryText: {
-    color: '#fff',
+    color: colors.onAccent,
   },
   danger: {
     borderWidth: 1,
@@ -234,9 +242,9 @@ const styles = StyleSheet.create({
   },
   outline: {
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
   },
   outlineText: {
-    color: COLORS.primary,
+    color: colors.primary,
   },
-});
+}));

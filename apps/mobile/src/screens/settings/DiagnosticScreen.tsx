@@ -1,10 +1,9 @@
 import React, { useLayoutEffect, useMemo } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, TextInput } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ConnectivityReportPanel } from '../../components/ConnectivityReportPanel';
 import { getAppVersionLabel } from '../../config/version';
 import { SUPABASE_URL as ACTIVE_CLIENT_URL } from '../../config/supabase';
@@ -15,6 +14,7 @@ import {
   isRussianTimezone,
   pickSupabaseHostSync,
 } from '../../config/supabaseHost';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 // Standalone diagnostic surface so the Phase 8.6 host-routing state is
 // visible without first reaching ConnectionErrorScreen. Reachable from
@@ -23,13 +23,15 @@ import {
 export const DiagnosticScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
 
   useLayoutEffect(() => {
     navigation.setOptions({
       title: t('diagnostic.title'),
       headerShown: true,
-      headerStyle: { backgroundColor: COLORS.background },
-      headerTintColor: COLORS.text,
+      headerStyle: { backgroundColor: colors.background },
+      headerTintColor: colors.text,
       headerShadowVisible: false,
       headerLeft: () => (
         <TouchableOpacity
@@ -38,11 +40,11 @@ export const DiagnosticScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('common.back')}
           style={styles.headerBackButton}>
-          <MaterialCommunityIcons name="chevron-left" size={28} color={COLORS.primary} />
+          <MaterialCommunityIcons name="chevron-left" size={28} color={colors.primary} />
         </TouchableOpacity>
       ),
     });
-  }, [navigation, t]);
+  }, [navigation, t, colors, styles]);
 
   const tz = useMemo(() => getDeviceTimezone() ?? 'unknown', []);
   const choice = useMemo(() => pickSupabaseHostSync(), []);
@@ -88,10 +90,10 @@ export const DiagnosticScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   scrollContent: {
     padding: 16,
@@ -100,7 +102,7 @@ const styles = StyleSheet.create({
   },
   intro: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     lineHeight: 20,
   },
   summaryBlock: {
@@ -108,14 +110,14 @@ const styles = StyleSheet.create({
   },
   summaryLabel: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   summaryText: {
     fontSize: 12,
-    color: COLORS.text,
-    backgroundColor: COLORS.backgroundSecondary,
+    color: colors.text,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 8,
     padding: 10,
     minHeight: 140,
@@ -125,4 +127,4 @@ const styles = StyleSheet.create({
   headerBackButton: {
     paddingHorizontal: 4,
   },
-});
+}));

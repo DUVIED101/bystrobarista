@@ -14,12 +14,12 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { useHeaderHeight } from '@react-navigation/elements';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ComplaintService } from '@bystrobarista/core/services/ComplaintService';
 import type { ComplaintDetails, ComplaintRef } from '@bystrobarista/core/types';
 import { complaintReasonKeys, complaintTitle } from '@bystrobarista/core/utils/complaints';
 import { showErrorToast, showSuccessToast } from '../../stores/errorToastStore';
 import { COMPLAINT_STATUS_COLOR, formatComplaintDate } from './complaintUi';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 const REPLY_MAX = 2000;
 
@@ -40,6 +40,8 @@ type Props = {
 
 export const ComplaintDetailsView: React.FC<Props> = ({ complaintRef }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const headerHeight = useHeaderHeight();
   const [complaint, setComplaint] = useState<ComplaintDetails | null>(null);
   const [loading, setLoading] = useState(true);
@@ -87,7 +89,7 @@ export const ComplaintDetailsView: React.FC<Props> = ({ complaintRef }) => {
   if (loading) {
     return (
       <SafeAreaView style={styles.container} edges={['bottom']}>
-        <ActivityIndicator style={styles.loader} color={COLORS.primary} />
+        <ActivityIndicator style={styles.loader} color={colors.primary} />
       </SafeAreaView>
     );
   }
@@ -156,7 +158,7 @@ export const ComplaintDetailsView: React.FC<Props> = ({ complaintRef }) => {
                 <View
                   style={[
                     styles.chip,
-                    { borderColor: SEVERITY_COLOR[complaint.severity] ?? COLORS.border },
+                    { borderColor: SEVERITY_COLOR[complaint.severity] ?? colors.border },
                   ]}>
                   <Text style={styles.chipText}>
                     {t(`disputes.severity.${complaint.severity}`)}
@@ -233,7 +235,7 @@ export const ComplaintDetailsView: React.FC<Props> = ({ complaintRef }) => {
               value={reply}
               onChangeText={setReply}
               placeholder={t('complaints.thread.placeholder')}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               multiline
               maxLength={REPLY_MAX}
               accessibilityLabel={t('complaints.thread.placeholder')}
@@ -245,7 +247,7 @@ export const ComplaintDetailsView: React.FC<Props> = ({ complaintRef }) => {
               accessibilityRole="button"
               accessibilityLabel={t('complaints.thread.send')}>
               {sending ? (
-                <ActivityIndicator color="#fff" />
+                <ActivityIndicator color={colors.onPrimary} />
               ) : (
                 <Text style={styles.sendText}>{t('complaints.thread.send')}</Text>
               )}
@@ -257,50 +259,50 @@ export const ComplaintDetailsView: React.FC<Props> = ({ complaintRef }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+const useStyles = makeStyles(colors => ({
+  container: { flex: 1, backgroundColor: colors.background },
   flex: { flex: 1 },
   loader: { flex: 1, justifyContent: 'center' },
-  notFound: { flex: 1, textAlign: 'center', marginTop: 48, color: COLORS.textSecondary },
+  notFound: { flex: 1, textAlign: 'center', marginTop: 48, color: colors.textSecondary },
   content: { padding: 20 },
   headerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   typeChip: {
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
   },
-  typeChipText: { fontSize: 12, fontWeight: '600', color: COLORS.text },
+  typeChipText: { fontSize: 12, fontWeight: '600', color: colors.text },
   statusBadge: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
-  statusText: { fontSize: 12, color: '#fff', fontWeight: '600' },
-  title: { fontSize: 20, fontWeight: '700', color: COLORS.text, marginBottom: 4 },
-  subtitle: { fontSize: 15, color: COLORS.textSecondary, marginBottom: 4 },
-  date: { fontSize: 13, color: COLORS.textSecondary, marginBottom: 16 },
+  statusText: { fontSize: 12, color: colors.onAccent, fontWeight: '600' },
+  title: { fontSize: 20, fontWeight: '700', color: colors.text, marginBottom: 4 },
+  subtitle: { fontSize: 15, color: colors.textSecondary, marginBottom: 4 },
+  date: { fontSize: 13, color: colors.textSecondary, marginBottom: 16 },
   section: { marginBottom: 20 },
-  label: { fontSize: 13, fontWeight: '600', color: COLORS.textSecondary, marginBottom: 8 },
+  label: { fontSize: 13, fontWeight: '600', color: colors.textSecondary, marginBottom: 8 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: {
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1.5,
-    borderColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
-  chipText: { fontSize: 13, color: COLORS.text },
-  bodyText: { fontSize: 15, color: COLORS.text, lineHeight: 22 },
-  outcome: { fontSize: 15, fontWeight: '600', color: COLORS.text, marginBottom: 8 },
-  noteBox: { backgroundColor: '#F3F4F6', borderRadius: 10, padding: 12 },
-  noteLabel: { fontSize: 12, fontWeight: '600', color: COLORS.textSecondary, marginBottom: 4 },
-  infoBox: { backgroundColor: '#EFF6FF', borderRadius: 10, padding: 14, marginBottom: 20 },
-  infoText: { fontSize: 14, color: '#1D4ED8', lineHeight: 20 },
+  chipText: { fontSize: 13, color: colors.text },
+  bodyText: { fontSize: 15, color: colors.text, lineHeight: 22 },
+  outcome: { fontSize: 15, fontWeight: '600', color: colors.text, marginBottom: 8 },
+  noteBox: { backgroundColor: colors.backgroundSecondary, borderRadius: 10, padding: 12 },
+  noteLabel: { fontSize: 12, fontWeight: '600', color: colors.textSecondary, marginBottom: 4 },
+  infoBox: { backgroundColor: colors.infoSurface, borderRadius: 10, padding: 14, marginBottom: 20 },
+  infoText: { fontSize: 14, color: colors.onInfoSurface, lineHeight: 20 },
   bubble: { borderRadius: 12, padding: 12, marginBottom: 8, maxWidth: '88%' },
-  bubbleAdmin: { backgroundColor: '#F3F4F6', alignSelf: 'flex-start' },
-  bubbleMine: { backgroundColor: '#FEF3C7', alignSelf: 'flex-end' },
-  bubbleAuthor: { fontSize: 12, fontWeight: '600', color: COLORS.textSecondary, marginBottom: 2 },
-  bubbleText: { fontSize: 15, color: COLORS.text, lineHeight: 21 },
-  bubbleDate: { fontSize: 11, color: COLORS.textSecondary, marginTop: 4 },
-  threadHint: { fontSize: 13, color: COLORS.textSecondary, marginTop: 4 },
+  bubbleAdmin: { backgroundColor: colors.backgroundSecondary, alignSelf: 'flex-start' },
+  bubbleMine: { backgroundColor: colors.warningSurface, alignSelf: 'flex-end' },
+  bubbleAuthor: { fontSize: 12, fontWeight: '600', color: colors.textSecondary, marginBottom: 2 },
+  bubbleText: { fontSize: 15, color: colors.text, lineHeight: 21 },
+  bubbleDate: { fontSize: 11, color: colors.textSecondary, marginTop: 4 },
+  threadHint: { fontSize: 13, color: colors.textSecondary, marginTop: 4 },
   composer: {
     flexDirection: 'row',
     alignItems: 'flex-end',
@@ -308,31 +310,31 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderTopColor: colors.border,
+    backgroundColor: colors.surface,
   },
   input: {
     flex: 1,
     minHeight: 44,
     maxHeight: 140,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 12,
     paddingTop: 12,
     paddingBottom: 12,
     fontSize: 15,
-    color: COLORS.text,
-    backgroundColor: '#fff',
+    color: colors.text,
+    backgroundColor: colors.surface,
   },
   sendButton: {
     minHeight: 44,
     paddingHorizontal: 16,
     borderRadius: 12,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   sendDisabled: { opacity: 0.5 },
-  sendText: { color: '#fff', fontSize: 15, fontWeight: '600' },
-});
+  sendText: { color: colors.onPrimary, fontSize: 15, fontWeight: '600' },
+}));

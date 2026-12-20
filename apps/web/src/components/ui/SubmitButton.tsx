@@ -25,8 +25,8 @@ export function SubmitButton({
     "rounded-card px-4 py-3 text-sm font-semibold transition-opacity disabled:opacity-50";
   const styles =
     variant === "primary"
-      ? "bg-primary text-white"
-      : "border border-line bg-white text-ink";
+      ? "bg-primary text-on-primary"
+      : "border border-line bg-surface text-ink";
   return (
     <button
       type={type}

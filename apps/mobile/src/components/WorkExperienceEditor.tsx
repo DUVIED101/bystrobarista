@@ -1,10 +1,17 @@
 import React from 'react';
-import { Alert, StyleSheet, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
+import { Alert, Switch, Text, TextInput, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { MonthYearPicker } from './MonthYearPicker';
-import { MAX_WORK_EXPERIENCES, computeDuration, makeEmptyDraft, type WorkExperienceDraft, type WorkExperienceFieldError } from "@bystrobarista/core/types/workExperience";
+import {
+  MAX_WORK_EXPERIENCES,
+  computeDuration,
+  makeEmptyDraft,
+  type WorkExperienceDraft,
+  type WorkExperienceFieldError,
+} from '@bystrobarista/core/types/workExperience';
 import { clampToEffectiveLength } from '../utils/textLength';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   experiences: WorkExperienceDraft[];
@@ -28,6 +35,8 @@ export const WorkExperienceEditor: React.FC<Props> = ({
   errorsByIndex,
 }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
 
   const update = (index: number, patch: Partial<WorkExperienceDraft>): void => {
     onChange(experiences.map((e, i) => (i === index ? { ...e, ...patch } : e)));
@@ -163,7 +172,7 @@ export const WorkExperienceEditor: React.FC<Props> = ({
               placeholder={t('workExperienceEditor.employerPlaceholder', {
                 defaultValue: 'Surf Coffee',
               })}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               maxLength={EMPLOYER_MAX}
               editable={!disabled}
             />
@@ -178,7 +187,7 @@ export const WorkExperienceEditor: React.FC<Props> = ({
               placeholder={t('workExperienceEditor.positionPlaceholder', {
                 defaultValue: 'Бариста',
               })}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               maxLength={POSITION_MAX}
               editable={!disabled}
             />
@@ -200,7 +209,7 @@ export const WorkExperienceEditor: React.FC<Props> = ({
                 update(index, { description: clamped.length > 0 ? clamped : null });
               }}
               placeholder=""
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               multiline
               numberOfLines={3}
               textAlignVertical="top"
@@ -223,23 +232,23 @@ export const WorkExperienceEditor: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   card: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: RADII.card,
     padding: 12,
     marginBottom: 12,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   cardError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   inputError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   errorText: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 12,
     marginTop: 8,
   },
@@ -251,19 +260,19 @@ const styles = StyleSheet.create({
   },
   cardTitle: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '600',
   },
   removeButton: {
     width: 28,
     height: 28,
     borderRadius: 14,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     justifyContent: 'center',
     alignItems: 'center',
   },
   removeText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 20,
     fontWeight: '600',
     lineHeight: 22,
@@ -283,33 +292,33 @@ const styles = StyleSheet.create({
   },
   switchLabel: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   duration: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 6,
     fontStyle: 'italic',
   },
   label: {
     fontSize: 13,
     fontWeight: '500',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 12,
     marginBottom: 4,
   },
   required: {
-    color: COLORS.error,
+    color: colors.error,
   },
   input: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: RADII.input,
     paddingHorizontal: 12,
     paddingVertical: 10,
     fontSize: 15,
-    color: COLORS.text,
-    backgroundColor: '#fff',
+    color: colors.text,
+    backgroundColor: colors.surface,
   },
   textArea: {
     minHeight: 70,
@@ -321,18 +330,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: RADII.card,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     borderStyle: 'dashed',
   },
   addButtonText: {
     fontSize: 15,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   limitText: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     fontStyle: 'italic',
   },
-});
+}));

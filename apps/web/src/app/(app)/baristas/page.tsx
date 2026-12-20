@@ -44,8 +44,8 @@ const HOURLY_CAP_OPTIONS = [300, 500, 800, 1000, 1500];
 const chip = (active: boolean): string =>
   `rounded-full border px-3 py-1.5 text-sm font-medium whitespace-nowrap ${
     active
-      ? "border-primary bg-primary text-white"
-      : "border-line bg-white text-ink"
+      ? "border-primary bg-primary text-on-primary"
+      : "border-line bg-surface text-ink"
   }`;
 
 const filterLabel =
@@ -93,7 +93,7 @@ function BaristaCard({
     <Link
       href={`/baristas/${profile.userId}`}
       data-tour={tourKey}
-      className="mb-3 block rounded-card border border-line bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+      className="mb-3 block rounded-card border border-line bg-surface p-4 shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="flex items-center gap-3">
         {profile.avatarUrl ? (
@@ -103,7 +103,7 @@ function BaristaCard({
             className="h-16 w-16 rounded-full object-cover"
           />
         ) : (
-          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-lg font-bold text-white">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-primary text-lg font-bold text-on-primary">
             {profile.firstName[0]}
             {profile.lastName[0]}
           </div>
@@ -314,33 +314,19 @@ export default function BaristasPage(): React.JSX.Element {
       </div>
 
       {filtersOpen && (
-        <div className="mb-4 flex flex-col gap-4 rounded-card border border-line bg-white p-4">
+        <div className="mb-4 flex flex-col gap-4 rounded-card border border-line bg-surface p-4">
           <div className="flex flex-col gap-1.5">
             <span className={filterLabel}>
-              {t("baristaFilterBar.equipment")}
+              {t("baristaFilterBar.cityPlaceholder")}
             </span>
-            <div className="flex flex-wrap gap-2">
-              {EQUIPMENT_TYPES.map((equipment) => (
-                <button
-                  key={equipment}
-                  type="button"
-                  onClick={() =>
-                    setFilters({
-                      ...filters,
-                      equipment: toggleIn(
-                        filters.equipment,
-                        equipment as Equipment,
-                      ),
-                    })
-                  }
-                  className={chip(
-                    Boolean(filters.equipment?.includes(equipment)),
-                  )}
-                >
-                  {equipment}
-                </button>
-              ))}
-            </div>
+            <CitySelect
+              value={filters.city}
+              onChange={(code) =>
+                setFilters({ ...filters, city: code, metroStations: undefined })
+              }
+              allowAny
+              className={chip(filters.city !== undefined)}
+            />
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -425,16 +411,30 @@ export default function BaristasPage(): React.JSX.Element {
 
           <div className="flex flex-col gap-1.5">
             <span className={filterLabel}>
-              {t("baristaFilterBar.cityPlaceholder")}
+              {t("baristaFilterBar.equipment")}
             </span>
-            <CitySelect
-              value={filters.city}
-              onChange={(code) =>
-                setFilters({ ...filters, city: code, metroStations: undefined })
-              }
-              allowAny
-              className={chip(filters.city !== undefined)}
-            />
+            <div className="flex flex-wrap gap-2">
+              {EQUIPMENT_TYPES.map((equipment) => (
+                <button
+                  key={equipment}
+                  type="button"
+                  onClick={() =>
+                    setFilters({
+                      ...filters,
+                      equipment: toggleIn(
+                        filters.equipment,
+                        equipment as Equipment,
+                      ),
+                    })
+                  }
+                  className={chip(
+                    Boolean(filters.equipment?.includes(equipment)),
+                  )}
+                >
+                  {equipment}
+                </button>
+              ))}
+            </div>
           </div>
 
           <label className="flex flex-col gap-1.5">
@@ -570,7 +570,7 @@ export default function BaristasPage(): React.JSX.Element {
               type="button"
               onClick={() => void baristasQuery.fetchNextPage()}
               disabled={baristasQuery.isFetchingNextPage}
-              className="mt-2 w-full rounded-card border border-line bg-white px-4 py-3 text-sm font-medium text-primary hover:bg-bg-secondary disabled:opacity-50"
+              className="mt-2 w-full rounded-card border border-line bg-surface px-4 py-3 text-sm font-medium text-primary hover:bg-bg-secondary disabled:opacity-50"
             >
               {baristasQuery.isFetchingNextPage ? "…" : t("common.showMore")}
             </button>

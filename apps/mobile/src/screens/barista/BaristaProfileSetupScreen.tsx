@@ -18,7 +18,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { BaristaProfileService } from '@bystrobarista/core/services/BaristaProfileService';
 import { WorkExperienceService } from '@bystrobarista/core/services/WorkExperienceService';
 import { MetroSelector } from '../../components/MetroSelector';
@@ -72,6 +72,7 @@ import {
   type WorkExperienceFieldError,
 } from '@bystrobarista/core/types/workExperience';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
+import { makeStyles, useTheme } from '../../theme/ThemeContext';
 
 type BaristaStackParamList = {
   JobFeed: undefined;
@@ -100,6 +101,8 @@ const SHIFT_TIME_KEYS: { value: ShiftTime; labelKey: string }[] = [
 
 export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const { theme, colors } = useTheme();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
   const user = useAuthStore(state => state.user);
 
@@ -425,7 +428,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
               placeholder={t('baristaSetup.fieldFirstNamePlaceholder', {
                 defaultValue: 'Введите имя',
               })}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               value={firstName}
               onChangeText={text => setFirstName(sanitizeNameInput(text))}
               maxLength={NAME_MAX_LENGTH}
@@ -440,7 +443,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
               placeholder={t('baristaSetup.fieldLastNamePlaceholder', {
                 defaultValue: 'Введите фамилию',
               })}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               value={lastName}
               onChangeText={text => setLastName(sanitizeNameInput(text))}
               maxLength={NAME_MAX_LENGTH}
@@ -481,8 +484,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
                             value={selectedDate}
                             mode="date"
                             display="spinner"
-                            themeVariant="light"
-                            textColor="#000000"
+                            themeVariant={theme}
                             onValueChange={handleDateChange}
                             maximumDate={dobMaxDate()}
                             minimumDate={dobMinDate()}
@@ -535,7 +537,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
               placeholder={t('baristaSetup.fieldBioPlaceholder', {
                 defaultValue: 'Расскажите работодателям о своей страсти к кофе…',
               })}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               value={bio}
               onChangeText={text => setBio(clampToEffectiveLength(text, 500))}
               multiline
@@ -559,7 +561,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
               placeholder={t('baristaSetup.fieldYearsExperiencePlaceholder', {
                 defaultValue: '0-50',
               })}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               value={yearsOfExperience}
               onChangeText={text => setYearsOfExperience(sanitizeYearsInput(text))}
               maxLength={YEARS_MAX_LENGTH}
@@ -636,8 +638,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
                             }
                             mode="date"
                             display="spinner"
-                            themeVariant="light"
-                            textColor="#000000"
+                            themeVariant={theme}
                             onChange={(_, date) => {
                               if (date) setMedicalBookExpiresOn(formatLocalDate(date));
                             }}
@@ -729,7 +730,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
             <TextInput
               style={styles.input}
               placeholder={t('baristaSetup.minPlaceholder', { defaultValue: 'Мин' })}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               value={hourlyRateMin}
               onChangeText={text =>
                 setHourlyRateMin(sanitizeDigitsInput(text, COMPENSATION_MAX_DIGITS))
@@ -743,7 +744,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
             <TouchableOpacity style={styles.input} onPress={() => setShowAvailableFromPicker(true)}>
               <Text
                 style={{
-                  color: availableFromDate ? COLORS.text : COLORS.textSecondary,
+                  color: availableFromDate ? colors.text : colors.textSecondary,
                   paddingVertical: 4,
                 }}>
                 {availableFromDate
@@ -757,7 +758,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
             </TouchableOpacity>
             {availableFromDate ? (
               <TouchableOpacity onPress={() => setAvailableFromDate('')}>
-                <Text style={{ color: COLORS.textSecondary, marginTop: 4 }}>
+                <Text style={{ color: colors.textSecondary, marginTop: 4 }}>
                   {t('common.clear', { defaultValue: 'Очистить' })}
                 </Text>
               </TouchableOpacity>
@@ -767,8 +768,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
                 value={availableFromDate ? new Date(availableFromDate) : new Date()}
                 mode="date"
                 display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                themeVariant="light"
-                textColor="#000000"
+                themeVariant={theme}
                 minimumDate={new Date()}
                 onChange={(_, date) => {
                   setShowAvailableFromPicker(false);
@@ -949,7 +949,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
           <Text style={styles.loadingText}>
             {t('baristaSetup.loadingProfile', { defaultValue: 'Загрузка профиля…' })}
           </Text>
@@ -1016,7 +1016,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
             onPress={handleNext}
             disabled={isSubmitting}>
             {isSubmitting ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color={colors.onPrimary} />
             ) : (
               <Text style={styles.primaryButtonText}>
                 {currentStep === STEP_KEYS.length - 1
@@ -1031,10 +1031,10 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   loadingContainer: {
     flex: 1,
@@ -1044,23 +1044,23 @@ const styles = StyleSheet.create({
   loadingText: {
     marginTop: 12,
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   header: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     paddingHorizontal: 20,
     paddingVertical: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   headerTitle: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   headerSubtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
   },
   flex: {
@@ -1078,46 +1078,46 @@ const styles = StyleSheet.create({
   stepTitle: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   stepSubtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   label: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
     marginTop: 16,
   },
   required: {
-    color: COLORS.error,
+    color: colors.error,
   },
   input: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
     fontSize: 16,
-    color: COLORS.text,
-    backgroundColor: '#fff',
+    color: colors.text,
+    backgroundColor: colors.surface,
   },
   datePickerButton: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   datePickerText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   datePickerPlaceholder: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   datePickerBackdrop: {
     flex: 1,
@@ -1125,7 +1125,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   datePickerSheet: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     paddingHorizontal: 16,
     paddingTop: 8,
     paddingBottom: 32,
@@ -1133,7 +1133,7 @@ const styles = StyleSheet.create({
     borderTopRightRadius: 16,
   },
   datePickerDoneButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 12,
@@ -1143,11 +1143,11 @@ const styles = StyleSheet.create({
   datePickerDoneText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onPrimary,
   },
   medicalBookHelper: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   medicalBookRow: {
@@ -1163,7 +1163,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   medicalBookClearText: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 14,
     fontWeight: '500',
   },
@@ -1173,7 +1173,7 @@ const styles = StyleSheet.create({
   },
   characterCount: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'right',
     marginTop: 4,
   },
@@ -1192,7 +1192,7 @@ const styles = StyleSheet.create({
   schedulePatternSlash: {
     fontSize: 20,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   schedulePatternSpacer: {
     flex: 1,
@@ -1200,11 +1200,11 @@ const styles = StyleSheet.create({
   removeButton: {
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: COLORS.error,
+    backgroundColor: colors.error,
     borderRadius: RADII.input,
   },
   removeButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 14,
   },
   addButton: {
@@ -1212,7 +1212,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   addButtonText: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -1226,20 +1226,20 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   chipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   chipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   chipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   dayRow: {
     flexDirection: 'row',
@@ -1252,21 +1252,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
     paddingVertical: 8,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
   },
   dayChipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   dayChipText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
   },
   dayChipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   row: {
     flexDirection: 'row',
@@ -1278,11 +1278,11 @@ const styles = StyleSheet.create({
   },
   separator: {
     fontSize: 18,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   infoText: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontStyle: 'italic',
     marginTop: 12,
   },
@@ -1291,10 +1291,10 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   buttonRow: {
     flexDirection: 'row',
@@ -1302,7 +1302,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     flex: 1,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 14,
     borderRadius: 999,
     alignItems: 'center',
@@ -1311,7 +1311,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   primaryButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -1320,12 +1320,12 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     alignItems: 'center',
   },
   secondaryButtonText: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 16,
     fontWeight: '600',
   },
-});
+}));

@@ -20,6 +20,7 @@ import {
 } from 'react-native-gesture-handler';
 import { useTranslation } from 'react-i18next';
 import { normaliseStorageUrl } from '../utils/imageTransform';
+import { makeStyles } from '../theme/ThemeContext';
 
 type Props = {
   visible: boolean;
@@ -37,6 +38,7 @@ export const FullscreenImageViewer: React.FC<Props> = ({
   onClose,
 }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const { width: SCREEN_W, height: SCREEN_H } = useWindowDimensions();
   const DISMISS_DISTANCE = SCREEN_H * 0.18;
   const pageStyles = useMemo(
@@ -183,7 +185,7 @@ export const FullscreenImageViewer: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   root: {
     flex: 1,
   },
@@ -207,7 +209,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   closeText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 28,
     lineHeight: 30,
     fontWeight: '300',
@@ -220,11 +222,11 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   counterText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 14,
     backgroundColor: 'rgba(0,0,0,0.5)',
     paddingHorizontal: 12,
     paddingVertical: 4,
     borderRadius: 12,
   },
-});
+}));

@@ -1,13 +1,13 @@
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 import { MasterDetailLayout } from '../../components/MasterDetailLayout';
 import { ApplicationsScreen } from '../barista/ApplicationsScreen';
 import { ApplicationDetailsScreen } from '../barista/ApplicationDetailsScreen';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import type { ApplicationsStackParamList } from '../../navigation/ApplicationsStack';
+import { makeStyles } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<ApplicationsStackParamList, 'ApplicationsList'>;
@@ -15,6 +15,7 @@ type Props = {
 
 export const ApplicationsTabletScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
   return (
     <MasterDetailLayout
       storageKey="tablet:selectedApplicationId"
@@ -40,6 +41,6 @@ export const ApplicationsTabletScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  flex: { flex: 1, backgroundColor: COLORS.background },
-});
+const useStyles = makeStyles(colors => ({
+  flex: { flex: 1, backgroundColor: colors.background },
+}));

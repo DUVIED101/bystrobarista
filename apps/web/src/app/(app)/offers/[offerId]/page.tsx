@@ -114,7 +114,7 @@ function JobOfferView(): React.JSX.Element {
       )}
 
       {offer.job && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <p className="font-semibold">{offer.job.title}</p>
           <p className="text-sm text-ink-secondary">
             {offer.job.businessName}
@@ -130,7 +130,7 @@ function JobOfferView(): React.JSX.Element {
       )}
 
       {!isPending && (
-        <div className="mt-4 rounded-card border border-[#FCD34D] bg-[#FEF3C7] px-4 py-3 text-sm text-[#92400E]">
+        <div className="mt-4 rounded-card border border-warning bg-warning-surface px-4 py-3 text-sm text-on-warning-surface">
           {t(`jobOffer.statusBanner.${offer.status}`)}
         </div>
       )}
@@ -155,7 +155,7 @@ function JobOfferView(): React.JSX.Element {
             type="button"
             onClick={() => void respond("accepted")}
             disabled={responding}
-            className="flex-1 rounded-card bg-success px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+            className="flex-1 rounded-card bg-success px-4 py-3 text-sm font-semibold text-on-accent disabled:opacity-50"
           >
             {t("jobOffer.interested")}
           </button>

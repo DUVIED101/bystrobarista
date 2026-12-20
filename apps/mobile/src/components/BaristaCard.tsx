@@ -1,12 +1,11 @@
 import React, { useCallback } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import { useTranslation } from 'react-i18next';
 import { transformedImageUrl } from '../utils/imageTransform';
 import type { TFunction } from 'i18next';
 import type { BaristaProfile } from '@bystrobarista/core/types/baristaProfile';
 import type { UserReviewAggregate } from '@bystrobarista/core/types/review';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { getInitials } from '../utils/getInitials';
 import { getCityLabel, isCityCode } from '@bystrobarista/core/types/city';
 import {
@@ -14,6 +13,7 @@ import {
   type BaristaCardSchedule,
 } from '@bystrobarista/core/utils/baristaCardSummary';
 import { StarRow } from './StarRow';
+import { makeStyles } from '../theme/ThemeContext';
 
 type BaristaCardProps = {
   profile: BaristaProfile;
@@ -52,6 +52,7 @@ const getScheduleText = (schedule: BaristaCardSchedule, t: TFunction): string =>
 
 export const BaristaCard = React.memo<BaristaCardProps>(({ profile, onPress, reviewAggregate }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
   const {
     userId,
@@ -167,12 +168,12 @@ export const BaristaCard = React.memo<BaristaCardProps>(({ profile, onPress, rev
   );
 });
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -191,14 +192,14 @@ const styles = StyleSheet.create({
     marginRight: 12,
   },
   avatarFallback: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   avatarInitials: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
   headerText: {
     flex: 1,
@@ -206,19 +207,19 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   ratingRow: {
     marginTop: 6,
   },
   noRating: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontStyle: 'italic',
   },
   experienceRow: {
@@ -226,7 +227,7 @@ const styles = StyleSheet.create({
   },
   experienceText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   equipmentRow: {
     flexDirection: 'row',
@@ -234,7 +235,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   equipmentChip: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
@@ -243,7 +244,7 @@ const styles = StyleSheet.create({
   },
   equipmentText: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   rateRow: {
     flexDirection: 'row',
@@ -254,7 +255,7 @@ const styles = StyleSheet.create({
   },
   preferenceChip: {
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 8,
@@ -262,29 +263,29 @@ const styles = StyleSheet.create({
   preferenceText: {
     fontSize: 12,
     fontWeight: '500',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   rateText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   completenessContainer: {
     marginTop: 4,
   },
   completenessTrack: {
     height: 4,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderRadius: 2,
     overflow: 'hidden',
   },
   completenessFill: {
     height: '100%',
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   completenessLabel: {
     marginTop: 4,
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
-});
+}));

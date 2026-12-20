@@ -57,7 +57,7 @@ export default function LanguageSettingsPage(): React.JSX.Element {
       <h1 className="mb-6 text-2xl font-bold">
         {t("settings.language.title")}
       </h1>
-      <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
+      <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
         {OPTIONS.map((option) => (
           <button
             key={option.value}

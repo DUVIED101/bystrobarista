@@ -1,13 +1,14 @@
 import React, { useCallback } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import { useTranslation } from 'react-i18next';
 import { transformedImageUrl } from '../utils/imageTransform';
 import type { TFunction } from 'i18next';
 import type { Job } from '@bystrobarista/core/types/job';
 import type { UserReviewAggregate } from '@bystrobarista/core/types/review';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
 import { StarRow } from './StarRow';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 interface JobCardProps {
   job: Job;
@@ -32,20 +33,20 @@ const formatShiftTime = (startTime: string, endTime: string): string => {
   return `${startTime} - ${endTime}`;
 };
 
-const getStatusColor = (status: Job['status']): string => {
+const getStatusColor = (status: Job['status'], colors: ThemeColors): string => {
   switch (status) {
     case 'open':
-      return COLORS.success;
+      return colors.success;
     case 'in_review':
-      return COLORS.warning;
+      return colors.warning;
     case 'filled':
-      return COLORS.textSecondary;
+      return colors.textSecondary;
     case 'expired':
-      return COLORS.error;
+      return colors.error;
     case 'cancelled':
-      return COLORS.error;
+      return colors.error;
     default:
-      return COLORS.textSecondary;
+      return colors.textSecondary;
   }
 };
 
@@ -83,6 +84,8 @@ const getCompensationText = (job: Job, t: TFunction, locale: string): string => 
 export const JobCard = React.memo<JobCardProps>(
   ({ job, onPress, onLongPress, ownerAggregate, alreadyApplied }) => {
     const { t, i18n } = useTranslation();
+    const styles = useStyles();
+    const colors = useThemeColors();
     const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
     const handlePress = useCallback(() => {
       if (onPress) onPress(job.id);
@@ -91,7 +94,7 @@ export const JobCard = React.memo<JobCardProps>(
       if (onLongPress) onLongPress(job);
     }, [onLongPress, job]);
 
-    const statusColor = getStatusColor(job.status);
+    const statusColor = getStatusColor(job.status, colors);
     const statusText = getStatusText(job.status, t);
     const jobTypeText =
       job.jobType === 'temporary' ? t('filters.jobType.temporary') : t('filters.jobType.permanent');
@@ -253,12 +256,12 @@ export const JobCard = React.memo<JobCardProps>(
   }
 );
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 2 },
     shadowOpacity: 0.1,
     shadowRadius: 4,
@@ -274,7 +277,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
     marginRight: 8,
   },
@@ -298,7 +301,7 @@ const styles = StyleSheet.create({
   appliedBadgeText: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.success,
+    color: colors.success,
   },
   bodyRow: {
     flexDirection: 'row',
@@ -312,19 +315,19 @@ const styles = StyleSheet.create({
     width: 96,
     height: 96,
     borderRadius: 12,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   statusText: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.background,
+    color: colors.onAccent,
   },
   businessInfo: {
     marginBottom: 12,
   },
   businessText: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   detailsRow: {
     flexDirection: 'row',
@@ -332,7 +335,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   badge: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 8,
@@ -341,14 +344,14 @@ const styles = StyleSheet.create({
   },
   badgeText: {
     fontSize: 12,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
   urgentBadge: {
-    backgroundColor: COLORS.error,
+    backgroundColor: colors.error,
   },
   urgentText: {
-    color: COLORS.background,
+    color: colors.onAccent,
   },
   flexibleBadge: {
     backgroundColor: 'rgba(52, 152, 219, 0.14)',
@@ -360,14 +363,14 @@ const styles = StyleSheet.create({
     backgroundColor: 'rgba(39, 174, 96, 0.14)',
   },
   trainingText: {
-    color: COLORS.success,
+    color: colors.success,
   },
   shiftInfo: {
     marginBottom: 8,
   },
   shiftText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   compensationRow: {
     marginBottom: 8,
@@ -375,7 +378,7 @@ const styles = StyleSheet.create({
   compensationText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   metroRow: {
     flexDirection: 'row',
@@ -385,15 +388,15 @@ const styles = StyleSheet.create({
   metroIcon: {
     fontSize: 16,
     marginRight: 4,
-    color: COLORS.primary,
+    color: colors.primary,
   },
   metroText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   addressText: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   equipmentRow: {
@@ -402,7 +405,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   equipmentChip: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 8,
@@ -411,16 +414,16 @@ const styles = StyleSheet.create({
   },
   equipmentText: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   footer: {
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
     paddingTop: 8,
     marginTop: 8,
   },
   applicationCount: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
-});
+}));

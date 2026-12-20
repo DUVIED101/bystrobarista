@@ -209,7 +209,7 @@ export function BusinessProfileForm(): React.JSX.Element {
         {t("businessSetup.subtitle")}
       </p>
 
-      <div className="mt-4 flex flex-col gap-5 rounded-card border border-line bg-white p-4 sm:p-6">
+      <div className="mt-4 flex flex-col gap-5 rounded-card border border-line bg-surface p-4 sm:p-6">
         <h2 className="text-lg font-semibold">
           {t("businessSetup.basics.title")}
         </h2>
@@ -350,7 +350,7 @@ export function BusinessProfileForm(): React.JSX.Element {
                     ),
                   )
                 }
-                className="w-36 rounded-input border border-line bg-white px-2 py-2 text-sm outline-none focus:border-primary"
+                className="w-36 rounded-input border border-line bg-surface px-2 py-2 text-sm outline-none focus:border-primary"
               >
                 {SOCIAL_PLATFORMS.map((platform) => (
                   <option key={platform} value={platform}>
@@ -412,7 +412,7 @@ export function BusinessProfileForm(): React.JSX.Element {
           onClick={() => void handleSave()}
           disabled={isSaving}
           data-tour="business.wizardFooter"
-          className="rounded-card bg-primary px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-card bg-primary px-4 py-3 text-sm font-semibold text-on-primary disabled:opacity-50"
         >
           {isSaving
             ? t("baristaProfileScreen.saving")

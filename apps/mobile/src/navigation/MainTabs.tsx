@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { View, StyleSheet, ActivityIndicator } from 'react-native';
+import { View, ActivityIndicator } from 'react-native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { TutorialTabButton } from '../components/tutorial/TutorialTabButton';
 import { useTranslation } from 'react-i18next';
@@ -35,7 +35,6 @@ const BusinessStackBoundary = wrapWithBoundary(BusinessStack);
 const BusinessSearchStackBoundary = wrapWithBoundary(BusinessSearchStack);
 const ChatsStackPhoneBoundary = wrapWithBoundary(ChatsStack);
 const ChatsStackTabletBoundary = wrapWithBoundary(ChatsStackTablet);
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { BusinessStack, type BusinessStackParamList } from './BusinessStack';
 import { BusinessProfileStack, type BusinessProfileStackParamList } from './BusinessProfileStack';
 import { BusinessSearchStack } from './BusinessSearchStack';
@@ -47,6 +46,7 @@ import { ChatsStackTablet } from './ChatsStack.tablet';
 import { ApplicationsStack } from './ApplicationsStack';
 import { ApplicationsStackTablet } from './ApplicationsStack.tablet';
 import { useIsTablet } from '../hooks/useResponsiveLayout';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 export type MainTabsParamList = {
   Profile: NavigatorScreenParams<BusinessProfileStackParamList> | undefined;
@@ -63,6 +63,8 @@ export const MainTabs: React.FC = () => {
   const user = useAuthStore(s => s.user);
   const isLoading = useAuthStore(s => s.isLoading);
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const chatUnreadCount = useChatUnreadStore(s => s.unreadCount);
   const refreshChatUnread = useChatUnreadStore(s => s.refresh);
   const isTablet = useIsTablet();
@@ -88,7 +90,7 @@ export const MainTabs: React.FC = () => {
   if (isLoading || !user) {
     return (
       <View style={styles.screen}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -97,23 +99,23 @@ export const MainTabs: React.FC = () => {
     <Tab.Navigator
       initialRouteName="Profile"
       screenOptions={{
-        tabBarActiveTintColor: COLORS.primary,
-        tabBarInactiveTintColor: COLORS.textSecondary,
+        tabBarActiveTintColor: colors.primary,
+        tabBarInactiveTintColor: colors.textSecondary,
         tabBarStyle: isTablet
           ? {
-              borderTopColor: COLORS.border,
+              borderTopColor: colors.border,
               maxWidth: 720,
               alignSelf: 'center',
               width: '100%',
             }
           : {
-              borderTopColor: COLORS.border,
+              borderTopColor: colors.border,
             },
         headerShown: true,
         headerStyle: {
-          backgroundColor: COLORS.background,
+          backgroundColor: colors.surface,
         },
-        headerTintColor: COLORS.text,
+        headerTintColor: colors.text,
       }}>
       <Tab.Screen
         name="Profile"
@@ -232,12 +234,12 @@ export const MainTabs: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   screen: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
     padding: 24,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
-});
+}));

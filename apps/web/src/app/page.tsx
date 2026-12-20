@@ -33,7 +33,7 @@ export default async function RootPage(): Promise<React.JSX.Element> {
       <div className="flex gap-4">
         <Link
           href="/auth/signup"
-          className="rounded-card bg-primary px-6 py-3 font-medium text-white"
+          className="rounded-card bg-primary px-6 py-3 font-medium text-on-primary"
         >
           Зарегистрироваться
         </Link>

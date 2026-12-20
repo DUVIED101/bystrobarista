@@ -108,7 +108,7 @@ export function MetroFilterModal({
       onClick={onClose}
     >
       <div
-        className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-t-card bg-white md:rounded-card"
+        className="flex max-h-[85vh] w-full max-w-lg flex-col rounded-t-card bg-surface md:rounded-card"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3">

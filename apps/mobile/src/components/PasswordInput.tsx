@@ -1,8 +1,15 @@
 import React, { useState } from 'react';
-import { View, TextInput, Pressable, StyleSheet, type TextInputProps, type StyleProp, type ViewStyle } from "react-native";
+import {
+  View,
+  TextInput,
+  Pressable,
+  type TextInputProps,
+  type StyleProp,
+  type ViewStyle,
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
 import Icon from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type PasswordInputProps = Omit<TextInputProps, 'secureTextEntry'> & {
   hasError?: boolean;
@@ -17,6 +24,8 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
 }) => {
   const { t } = useTranslation();
   const [isVisible, setIsVisible] = useState(false);
+  const styles = useStyles();
+  const colors = useThemeColors();
 
   return (
     <View style={[styles.wrapper, hasError && styles.wrapperError, containerStyle]}>
@@ -26,7 +35,7 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
         secureTextEntry={!isVisible}
         autoCapitalize="none"
         autoCorrect={false}
-        placeholderTextColor={COLORS.textSecondary}
+        placeholderTextColor={colors.textSecondary}
       />
       <Pressable
         onPress={() => setIsVisible(v => !v)}
@@ -37,34 +46,34 @@ export const PasswordInput: React.FC<PasswordInputProps> = ({
         <Icon
           name={isVisible ? 'eye-off-outline' : 'eye-outline'}
           size={22}
-          color={COLORS.textSecondary}
+          color={colors.textSecondary}
         />
       </Pressable>
     </View>
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   wrapper: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     paddingHorizontal: 16,
   },
   wrapperError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   input: {
     flex: 1,
     paddingVertical: 12,
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   toggle: {
     paddingLeft: 12,
     paddingVertical: 12,
   },
-});
+}));

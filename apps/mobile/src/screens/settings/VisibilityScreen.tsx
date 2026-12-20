@@ -1,17 +1,19 @@
 import React, { useEffect, useLayoutEffect, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Switch, ActivityIndicator } from "react-native";
+import { View, Text, StyleSheet, ScrollView, Switch, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { BaristaProfileService } from '@bystrobarista/core/services/BaristaProfileService';
 import { BusinessService } from '@bystrobarista/core/services/BusinessService';
 import { showErrorToast } from '../../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 export const VisibilityScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const user = useAuthStore(s => s.user);
 
   const [enabled, setEnabled] = useState<boolean | null>(null);
@@ -73,7 +75,7 @@ export const VisibilityScreen: React.FC = () => {
   if (isLoading || enabled === null) {
     return (
       <SafeAreaView style={styles.container} edges={[]}>
-        <ActivityIndicator style={styles.loading} color={COLORS.primary} />
+        <ActivityIndicator style={styles.loading} color={colors.primary} />
       </SafeAreaView>
     );
   }
@@ -95,7 +97,7 @@ export const VisibilityScreen: React.FC = () => {
             <Switch
               value={enabled}
               onValueChange={handleToggle}
-              trackColor={{ false: COLORS.border, true: COLORS.primary }}
+              trackColor={{ false: colors.border, true: colors.primary }}
               thumbColor="#fff"
             />
           </View>
@@ -106,17 +108,17 @@ export const VisibilityScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   loading: { flex: 1 },
   scrollContent: {
     paddingVertical: 16,
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     marginHorizontal: 16,
     borderRadius: 12,
     overflow: 'hidden',
@@ -131,15 +133,15 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
     marginRight: 12,
   },
   hint: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginHorizontal: 24,
     marginTop: 10,
     lineHeight: 18,
   },
-});
+}));

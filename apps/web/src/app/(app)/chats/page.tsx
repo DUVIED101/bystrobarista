@@ -131,7 +131,7 @@ function ConversationsList(): React.JSX.Element {
             onClick={() => setTab(key)}
             className={`rounded-chip px-4 py-1.5 text-sm font-medium ${
               tab === key
-                ? "bg-primary text-white"
+                ? "bg-primary text-on-primary"
                 : "bg-bg-secondary text-ink-secondary"
             }`}
           >
@@ -208,7 +208,7 @@ function ConversationRow({
   return (
     <Link
       href={`/chats/${conversation.id}`}
-      className="mb-2 flex items-center gap-3 rounded-card border border-line bg-white p-3 hover:bg-bg-secondary"
+      className="mb-2 flex items-center gap-3 rounded-card border border-line bg-surface p-3 hover:bg-bg-secondary"
     >
       {avatarUrl ? (
         <img
@@ -217,7 +217,7 @@ function ConversationRow({
           className="h-12 w-12 shrink-0 rounded-full bg-bg-secondary object-cover"
         />
       ) : (
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-white">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-primary text-sm font-semibold text-on-primary">
           {nameInitials(otherPartyName ?? "")}
         </div>
       )}
@@ -259,7 +259,7 @@ function ConversationRow({
         {unreadCount > 0 && (
           <span
             aria-label={t("conversations.unreadA11y", { count: unreadCount })}
-            className="rounded-chip bg-[#EF4444] px-2 py-0.5 text-xs font-semibold text-white"
+            className="rounded-chip bg-[#EF4444] px-2 py-0.5 text-xs font-semibold text-on-accent"
           >
             {unreadCount}
           </span>

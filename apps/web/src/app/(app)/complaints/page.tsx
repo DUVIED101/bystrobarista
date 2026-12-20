@@ -29,14 +29,14 @@ function ComplaintRow({
   return (
     <Link
       href={`/complaints/${item.ref.kind}/${item.ref.id}`}
-      className="mb-2 block rounded-card border border-line bg-white p-3 hover:border-primary/40"
+      className="mb-2 block rounded-card border border-line bg-surface p-3 hover:border-primary/40"
     >
       <div className="mb-1.5 flex items-center gap-2">
         <span className="rounded-chip bg-bg-secondary px-2 py-0.5 text-[11px] font-semibold">
           {t(`complaints.type.${item.ref.kind}`)}
         </span>
         <span
-          className={`rounded-chip px-2 py-0.5 text-[11px] font-semibold text-white ${COMPLAINT_STATUS_BADGE[item.status]}`}
+          className={`rounded-chip px-2 py-0.5 text-[11px] font-semibold text-on-accent ${COMPLAINT_STATUS_BADGE[item.status]}`}
         >
           {t(`complaints.status.${item.status}`)}
         </span>

@@ -1,9 +1,9 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { StarRow } from './StarRow';
 import type { ApplicationReview } from '@bystrobarista/core/types/review';
+import { makeStyles } from '../theme/ThemeContext';
 
 type ReviewListRowProps = {
   review: ApplicationReview;
@@ -11,6 +11,7 @@ type ReviewListRowProps = {
 
 export const ReviewListRow = React.memo<ReviewListRowProps>(({ review }) => {
   const { i18n } = useTranslation();
+  const styles = useStyles();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
   const date = new Date(review.createdAt).toLocaleDateString(locale, {
     day: '2-digit',
@@ -29,14 +30,14 @@ export const ReviewListRow = React.memo<ReviewListRowProps>(({ review }) => {
   );
 });
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   row: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   headerRow: {
     flexDirection: 'row',
@@ -46,11 +47,11 @@ const styles = StyleSheet.create({
   },
   date: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   comment: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 20,
   },
-});
+}));

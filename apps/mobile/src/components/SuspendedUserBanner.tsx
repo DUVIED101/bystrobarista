@@ -1,9 +1,9 @@
 import React, { memo, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Text, View } from 'react-native';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
+import { makeStyles } from '../theme/ThemeContext';
 
 function formatSuspendedUntil(value: string, locale: string): string {
   try {
@@ -23,6 +23,7 @@ type Props = {
 
 export const SuspendedUserBanner: React.FC<Props> = memo(({ children }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
   const user = useAuthStore(s => s.user);
   const insets = useSafeAreaInsets();
   const [now, setNow] = useState(() => Date.now());
@@ -61,16 +62,16 @@ export const SuspendedUserBanner: React.FC<Props> = memo(({ children }) => {
 
 SuspendedUserBanner.displayName = 'SuspendedUserBanner';
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
-    backgroundColor: COLORS.warning,
+    backgroundColor: colors.warning,
     paddingHorizontal: 16,
     paddingBottom: 8,
   },
   text: {
-    color: '#FFFFFF',
+    color: colors.onAccent,
     fontSize: 13,
     textAlign: 'center',
     fontWeight: '600',
   },
-});
+}));

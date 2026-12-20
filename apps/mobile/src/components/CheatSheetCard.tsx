@@ -11,7 +11,6 @@ import {
 } from 'react-native';
 import FastImage from 'react-native-fast-image';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import {
   CheatSheetService,
   isCheatSheetEmpty,
@@ -19,6 +18,7 @@ import {
 import type { ApplicationStatus } from '@bystrobarista/core/types/application';
 import type { BranchCheatSheet } from '@bystrobarista/core/types/cheatSheet';
 import type { BranchId } from '@bystrobarista/core/types/ids';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   branchId: BranchId;
@@ -29,6 +29,8 @@ const LOCKED_TEASER_STATUSES: ReadonlyArray<ApplicationStatus> = ['pending', 'un
 
 export const CheatSheetCard: React.FC<Props> = ({ branchId, status }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const isUnlocked = status === 'accepted';
   const [sheet, setSheet] = useState<BranchCheatSheet | null>(null);
   const [photoUrl, setPhotoUrl] = useState<string | null>(null);
@@ -77,7 +79,7 @@ export const CheatSheetCard: React.FC<Props> = ({ branchId, status }) => {
           <Text style={styles.mutedText}>{t('cheatSheet.lockedHint')}</Text>
         </View>
       ) : isLoading ? (
-        <ActivityIndicator color={COLORS.primary} />
+        <ActivityIndicator color={colors.primary} />
       ) : hasError ? (
         <Text style={styles.mutedText}>{t('cheatSheet.loadFailed')}</Text>
       ) : !sheet || isCheatSheetEmpty(sheet) ? (
@@ -176,19 +178,19 @@ export const CheatSheetCard: React.FC<Props> = ({ branchId, status }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   section: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   title: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   lockedBox: {
@@ -197,7 +199,7 @@ const styles = StyleSheet.create({
     gap: 10,
     padding: 12,
     borderRadius: 10,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   lockedIcon: {
     fontSize: 18,
@@ -206,7 +208,7 @@ const styles = StyleSheet.create({
     flex: 1,
     fontSize: 14,
     lineHeight: 20,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   block: {
     marginBottom: 16,
@@ -214,25 +216,25 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.4,
     marginBottom: 6,
   },
   value: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 2,
   },
   link: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   photo: {
     width: '100%',
     aspectRatio: 4 / 3,
     borderRadius: 10,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   photoOverlay: {
     flex: 1,
@@ -246,16 +248,16 @@ const styles = StyleSheet.create({
   techCardRow: {
     paddingVertical: 8,
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   techCardName: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   techCardDetails: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     marginTop: 2,
   },
-});
+}));

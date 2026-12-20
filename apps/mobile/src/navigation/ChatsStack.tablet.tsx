@@ -1,26 +1,27 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import type { ChatsStackParamList } from './ChatsStack';
+import { useThemeColors } from '../theme/ThemeContext';
 
 const Stack = createNativeStackNavigator<ChatsStackParamList>();
 
 export const ChatsStackTablet: React.FC = () => {
   const { t } = useTranslation();
+  const colors = useThemeColors();
   return (
     <Stack.Navigator
       initialRouteName="ConversationsList"
       screenOptions={{
         headerShown: true,
         headerBackTitleVisible: false,
-        headerStyle: { backgroundColor: COLORS.background },
-        headerTintColor: COLORS.text,
+        headerStyle: { backgroundColor: colors.surface },
+        headerTintColor: colors.text,
       }}>
       <Stack.Screen
         name="ConversationsList"
         getComponent={() => require('../screens/_tablet/ChatsTabletScreen').ChatsTabletScreen}
-        options={{ headerShown: false }}
+        options={{ headerShown: false, title: t('nav.chat') }}
       />
       <Stack.Screen
         name="Chat"

@@ -2,13 +2,12 @@ import React, { useEffect, useRef } from 'react';
 import {
   Animated,
   Easing,
-  StyleSheet,
   View,
   type StyleProp,
   type ViewStyle,
   AccessibilityInfo,
 } from 'react-native';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { makeStyles } from '../theme/ThemeContext';
 
 type Props = {
   width?: number | `${number}%`;
@@ -23,6 +22,7 @@ export const Skeleton: React.FC<Props> = ({
   borderRadius = 6,
   style,
 }) => {
+  const styles = useStyles();
   const opacity = useRef(new Animated.Value(0.6)).current;
   const reducedMotion = useRef<boolean>(false);
 
@@ -78,9 +78,9 @@ export const SkeletonRow: React.FC<{ count?: number; gap?: number }> = ({ count 
   </View>
 );
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   base: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     overflow: 'hidden',
   },
-});
+}));

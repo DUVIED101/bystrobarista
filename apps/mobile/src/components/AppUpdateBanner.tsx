@@ -1,8 +1,9 @@
 import React from 'react';
-import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, Text, TouchableOpacity, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII, SPACING } from '@bystrobarista/core/config/constants';
+import { RADII, SPACING } from '@bystrobarista/core/config/constants';
+import { makeStyles } from '../theme/ThemeContext';
 
 type Props = {
   visible: boolean;
@@ -13,6 +14,7 @@ type Props = {
 export const AppUpdateBanner = React.memo<Props>(({ visible, onUpdate, onDismiss }) => {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
+  const styles = useStyles();
   if (!visible) return null;
 
   return (
@@ -50,7 +52,7 @@ export const AppUpdateBanner = React.memo<Props>(({ visible, onUpdate, onDismiss
 
 AppUpdateBanner.displayName = 'AppUpdateBanner';
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   backdrop: {
     flex: 1,
     justifyContent: 'flex-end',
@@ -58,7 +60,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: SPACING.lg,
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: RADII.card + 4,
     padding: SPACING.xl,
     gap: SPACING.sm,
@@ -66,16 +68,16 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
   },
   body: {
     fontSize: 15,
     lineHeight: 21,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: SPACING.sm,
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: RADII.input,
     minHeight: 50,
     paddingVertical: SPACING.md,
@@ -85,7 +87,7 @@ const styles = StyleSheet.create({
   primaryText: {
     fontSize: 17,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onPrimary,
     textAlign: 'center',
   },
   secondaryButton: {
@@ -97,7 +99,7 @@ const styles = StyleSheet.create({
   secondaryText: {
     fontSize: 16,
     fontWeight: '500',
-    color: COLORS.primary,
+    color: colors.primary,
     textAlign: 'center',
   },
-});
+}));

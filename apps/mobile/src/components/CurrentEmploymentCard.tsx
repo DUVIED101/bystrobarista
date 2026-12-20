@@ -1,10 +1,11 @@
 import React, { useCallback } from 'react';
-import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import type { Employment } from '@bystrobarista/core/types/employment';
 import type { ApplicationId } from '@bystrobarista/core/types/ids';
 import { employmentStageLine } from '../utils/employmentPresentation';
+import { makeStyles } from '../theme/ThemeContext';
 
 type CurrentEmploymentCardProps = {
   employment: Employment;
@@ -15,6 +16,7 @@ type CurrentEmploymentCardProps = {
 export const CurrentEmploymentCard = React.memo<CurrentEmploymentCardProps>(
   ({ employment, onOpen, onChat }) => {
     const { t, i18n } = useTranslation();
+    const styles = useStyles();
     const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
     const job = employment.job;
     const place = [job?.branchName, job?.metroStation].filter(Boolean).join(' · ');
@@ -62,19 +64,19 @@ export const CurrentEmploymentCard = React.memo<CurrentEmploymentCardProps>(
 
 CurrentEmploymentCard.displayName = 'CurrentEmploymentCard';
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: RADII.card,
     padding: 16,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
   },
   overline: {
     fontSize: 12,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: colors.primary,
     textTransform: 'uppercase',
     letterSpacing: 0.5,
     marginBottom: 6,
@@ -82,22 +84,22 @@ const styles = StyleSheet.create({
   businessName: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   jobTitle: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     marginTop: 2,
   },
   place: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   stageLine: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginTop: 10,
   },
   actions: {
@@ -107,7 +109,7 @@ const styles = StyleSheet.create({
   },
   primaryButton: {
     flex: 1,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 10,
     paddingHorizontal: 12,
     borderRadius: RADII.pill,
@@ -118,7 +120,7 @@ const styles = StyleSheet.create({
   primaryButtonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onPrimary,
   },
   secondaryButton: {
     flex: 1,
@@ -126,7 +128,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     borderRadius: RADII.pill,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
     minHeight: 44,
@@ -134,6 +136,6 @@ const styles = StyleSheet.create({
   secondaryButtonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
-});
+}));

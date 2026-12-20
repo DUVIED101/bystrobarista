@@ -12,7 +12,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useFocusEffect, type RouteProp } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { JobService } from '@bystrobarista/core/services/JobService';
 import { ApplicationService } from '@bystrobarista/core/services/ApplicationService';
 import { BaristaProfileService } from '@bystrobarista/core/services/BaristaProfileService';
@@ -27,6 +26,7 @@ import type { UserId } from '@bystrobarista/core/types/ids';
 import type { UserReviewAggregate } from '@bystrobarista/core/types/review';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
 import { MIN_PROFILE_COMPLETENESS } from '@bystrobarista/core/config/profile';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type BaristaStackParamList = {
   JobFeed: undefined;
@@ -42,6 +42,8 @@ type Props = {
 
 export const JobDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
   const { jobId, distance } = route.params;
   const user = useAuthStore(state => state.user);
@@ -162,7 +164,7 @@ export const JobDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
       case 'expired':
         return '#6B7280';
       default:
-        return COLORS.textSecondary;
+        return colors.textSecondary;
     }
   };
 
@@ -191,7 +193,7 @@ export const JobDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -301,10 +303,10 @@ export const JobDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   loadingContainer: {
     flex: 1,
@@ -319,18 +321,18 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
-    color: COLORS.error,
+    color: colors.error,
     textAlign: 'center',
     marginBottom: 16,
   },
   retryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 12,
   },
   retryButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -341,15 +343,15 @@ const styles = StyleSheet.create({
     paddingBottom: 100,
   },
   header: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   businessInfo: {
@@ -358,29 +360,29 @@ const styles = StyleSheet.create({
   businessName: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   branchName: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   section: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   address: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   metroContainer: {
@@ -390,17 +392,17 @@ const styles = StyleSheet.create({
   },
   metroLabel: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginRight: 8,
   },
   metroStation: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   distance: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 8,
   },
   detailRow: {
@@ -410,31 +412,31 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   detailValue: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
   compensationAmount: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: colors.primary,
     marginBottom: 4,
   },
   compensationType: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   description: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 24,
   },
   bulletItem: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
     lineHeight: 24,
   },
@@ -443,17 +445,17 @@ const styles = StyleSheet.create({
     bottom: 0,
     left: 0,
     right: 0,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   applyBlockedHint: {
     fontSize: 13,
-    color: '#92400E',
-    backgroundColor: '#FEF3C7',
+    color: colors.onWarningSurface,
+    backgroundColor: colors.warningSurface,
     borderWidth: 1,
-    borderColor: '#FCD34D',
+    borderColor: colors.warning,
     borderRadius: 16,
     paddingVertical: 12,
     paddingHorizontal: 16,
@@ -463,7 +465,7 @@ const styles = StyleSheet.create({
     lineHeight: 18,
   },
   applyButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 16,
     borderRadius: 999,
     alignItems: 'center',
@@ -472,7 +474,7 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   applyButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 18,
     fontWeight: '600',
   },
@@ -484,7 +486,7 @@ const styles = StyleSheet.create({
   },
   applicationStatusLabel: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '600',
     marginRight: 12,
   },
@@ -494,13 +496,13 @@ const styles = StyleSheet.create({
     borderRadius: 12,
   },
   statusText: {
-    color: '#FFFFFF',
+    color: colors.onAccent,
     fontSize: 14,
     fontWeight: '600',
   },
   applicationDate: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
-});
+}));

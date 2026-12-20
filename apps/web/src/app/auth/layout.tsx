@@ -23,7 +23,7 @@ export default function AuthLayout({
         />
         БыстроБариста
       </Link>
-      <main className="w-full max-w-md rounded-card bg-white p-6 shadow-sm">
+      <main className="w-full max-w-md rounded-card bg-surface p-6 shadow-sm">
         {children}
       </main>
     </div>

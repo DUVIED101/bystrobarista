@@ -1,6 +1,6 @@
 import React from 'react';
-import { View, Text, StyleSheet } from 'react-native';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { View, Text } from 'react-native';
+import { makeStyles } from '../theme/ThemeContext';
 
 type StarRowProps = {
   rating: number;
@@ -13,6 +13,7 @@ const STAR_FILLED = '★';
 const STAR_EMPTY = '☆';
 
 export const StarRow = React.memo<StarRowProps>(({ rating, size = 16, showValue, count }) => {
+  const styles = useStyles();
   const rounded = Math.round(rating);
   const stars = Array.from({ length: 5 }, (_, i) => (i < rounded ? STAR_FILLED : STAR_EMPTY));
 
@@ -32,20 +33,20 @@ export const StarRow = React.memo<StarRowProps>(({ rating, size = 16, showValue,
   );
 });
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   row: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
   },
   stars: {
-    color: COLORS.warning,
+    color: colors.warning,
   },
   value: {
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '600',
   },
   count: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
-});
+}));

@@ -1,23 +1,14 @@
 import React, { useState, useCallback } from 'react';
-import {
-  View,
-  Text,
-  ScrollView,
-  TouchableOpacity,
-  StyleSheet,
-  Modal,
-  Platform,
-  Pressable,
-} from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity, Modal, Platform, Pressable } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useTranslation } from 'react-i18next';
 import type { JobFilters, JobType } from '@bystrobarista/core/types/job';
 import type { GeoPoint } from '@bystrobarista/core/types/business';
 import { getCityLabel, type CityCode } from '@bystrobarista/core/types/city';
 import { MetroService } from '@bystrobarista/core/utils/metro';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { MetroSelector, METRO_ANY } from './MetroSelector';
 import { CityPickerModal } from './CityPicker';
+import { makeStyles, useTheme } from '../theme/ThemeContext';
 
 function toIsoDate(d: Date): string {
   const y = d.getFullYear();
@@ -43,6 +34,8 @@ const DISTANCE_OPTIONS_KM = [5, 10, 25, 50] as const;
 export const FilterBar = React.memo<FilterBarProps>(
   ({ onFilterChange, currentFilters, userLocation }) => {
     const { t, i18n } = useTranslation();
+    const styles = useStyles();
+    const { theme } = useTheme();
     const [showCityModal, setShowCityModal] = useState(false);
     const [showDistanceModal, setShowDistanceModal] = useState(false);
     const [showFromDateModal, setShowFromDateModal] = useState(false);
@@ -318,8 +311,7 @@ export const FilterBar = React.memo<FilterBarProps>(
                   value={pendingFromDate}
                   mode="date"
                   display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                  themeVariant="light"
-                  textColor="#000000"
+                  themeVariant={theme}
                   minimumDate={new Date()}
                   onChange={(_event, selected) => {
                     if (selected) setPendingFromDate(selected);
@@ -344,12 +336,12 @@ export const FilterBar = React.memo<FilterBarProps>(
   }
 );
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   scrollContent: {
     paddingHorizontal: 16,
@@ -359,13 +351,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 8,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   filterChipActive: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   filterChipActiveRow: {
     flexDirection: 'row',
@@ -383,16 +375,16 @@ const styles = StyleSheet.create({
   filterChipClearText: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.background,
+    color: colors.onPrimary,
     lineHeight: 12,
   },
   filterChipText: {
     fontSize: 14,
     fontWeight: '500',
-    color: COLORS.text,
+    color: colors.text,
   },
   filterChipTextActive: {
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
   modalOverlay: {
     flex: 1,
@@ -400,7 +392,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     maxHeight: '60%',
@@ -412,33 +404,33 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   modalTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   closeButton: {
     fontSize: 24,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   checkmark: {
     fontSize: 18,
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontWeight: 'bold',
   },
   doneButton: {
     margin: 16,
     padding: 16,
     borderRadius: 999,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
   },
   doneButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.background,
+    color: colors.onPrimary,
   },
   distanceList: {
     padding: 16,
@@ -449,18 +441,18 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderRadius: 12,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     marginBottom: 8,
   },
   distanceItemSelected: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   distanceItemText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   distanceItemTextSelected: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   metroSelectorContainer: {
@@ -474,14 +466,14 @@ const styles = StyleSheet.create({
     margin: 16,
     padding: 16,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
   },
   resetButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
-});
+}));

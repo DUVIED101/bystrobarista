@@ -1,11 +1,15 @@
 import ImagePicker, { type Image as CroppedImage } from 'react-native-image-crop-picker';
+import i18next from 'i18next';
 import type {
   PhotoPickerAdapter,
   PickedAsset,
   PickResult,
   PhotoRejection,
 } from '@bystrobarista/core/platform/photoPicker';
-import { validateImageAsset, type AssetForValidation } from '@bystrobarista/core/utils/storagePaths';
+import {
+  validateImageAsset,
+  type AssetForValidation,
+} from '@bystrobarista/core/utils/storagePaths';
 
 // See rationale in NotificationService/pickPhotos history: iOS PhotoKit can
 // hand the RN picker `ph://` URIs (or iCloud placeholders that aren't
@@ -39,29 +43,21 @@ export const nativePhotoPicker: PhotoPickerAdapter = {
     const max = Math.max(1, options.selectionLimit ?? 1);
     const quality = options.quality ?? 0.8;
     try {
-      const picked: CroppedImage[] =
-        max > 1
-          ? await ImagePicker.openPicker({
-              multiple: true,
-              maxFiles: max,
-              mediaType: 'photo',
-              compressImageQuality: quality,
-              compressImageMaxWidth: MAX_UPLOAD_DIMENSION,
-              compressImageMaxHeight: MAX_UPLOAD_DIMENSION,
-              forceJpg: true,
-              includeBase64: false,
-            })
-          : [
-              await ImagePicker.openPicker({
-                multiple: false,
-                mediaType: 'photo',
-                compressImageQuality: quality,
-                compressImageMaxWidth: MAX_UPLOAD_DIMENSION,
-                compressImageMaxHeight: MAX_UPLOAD_DIMENSION,
-                forceJpg: true,
-                includeBase64: false,
-              }),
-            ];
+      // Always the multi-select flow, even for one photo: ICP's single-select
+      // path resolves before the picker is actually dismissed on iOS 27, so
+      // the picker stays on screen and a second tap re-invokes the callback
+      // (RCTFatal in debug). The multi flow dismisses correctly.
+      const picked: CroppedImage[] = await ImagePicker.openPicker({
+        multiple: true,
+        maxFiles: max,
+        mediaType: 'photo',
+        compressImageQuality: quality,
+        compressImageMaxWidth: MAX_UPLOAD_DIMENSION,
+        compressImageMaxHeight: MAX_UPLOAD_DIMENSION,
+        forceJpg: true,
+        includeBase64: false,
+        loadingLabelText: i18next.t('common.loading'),
+      });
 
       const accepted: PickedAsset[] = [];
       const rejections: PhotoRejection[] = [];
