@@ -11,6 +11,7 @@ type FilterRow = {
   bio: string | null;
   years_of_experience: number | null;
   equipment_experience: string[] | null;
+  brewing_methods: string[] | null;
   certifications: string[] | null;
   languages: string[] | null;
   preferred_metro_stations: string[] | null;
@@ -54,6 +55,7 @@ const SAMPLE_ROW: FilterRow = {
   bio: 'Specialty coffee enthusiast',
   years_of_experience: 4,
   equipment_experience: ['La Marzocco'],
+  brewing_methods: ['pourover'],
   certifications: ['SCA Barista Skills'],
   languages: ['ru', 'en'],
   preferred_metro_stations: ['Tverskaya'],
@@ -81,6 +83,7 @@ const EXPECTED_MAPPED_ROW: BaristaProfile = {
   bio: 'Specialty coffee enthusiast',
   yearsOfExperience: 4,
   equipmentExperience: ['La Marzocco'],
+  brewingMethods: ['pourover'],
   certifications: ['SCA Barista Skills'],
   languages: ['ru', 'en'],
   preferredMetroStations: ['Tverskaya'],
@@ -238,6 +241,23 @@ describe('searchBaristas', () => {
     await BaristaSearchService.searchBaristas(filters);
 
     expect(builder.overlaps).toHaveBeenCalledWith('workload_types', workloads);
+  });
+
+  it('applies brewing_methods overlaps filter when brewingMethodsAny is set', async () => {
+    const methods: BaristaFilters['brewingMethodsAny'] = ['pourover', 'immersion'];
+    const filters: BaristaFilters = { brewingMethodsAny: methods };
+
+    await BaristaSearchService.searchBaristas(filters);
+
+    expect(builder.overlaps).toHaveBeenCalledWith('brewing_methods', methods);
+  });
+
+  it('maps a null brewing_methods column to an empty array', async () => {
+    mockFrom.mockReturnValue(createQueryBuilderMock([{ ...SAMPLE_ROW, brewing_methods: null }]));
+
+    const result = await BaristaSearchService.searchBaristas({});
+
+    expect(result).toEqual([{ ...EXPECTED_MAPPED_ROW, brewingMethods: [] }]);
   });
 
   it('constrains city and excludes METRO_ANY when branchCitiesAny is set (branch preset)', async () => {

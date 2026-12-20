@@ -9,6 +9,10 @@ import type { UserReviewAggregate } from '@bystrobarista/core/types/review';
 import { COLORS } from '@bystrobarista/core/config/constants';
 import { getInitials } from '../utils/getInitials';
 import { getCityLabel, isCityCode } from '@bystrobarista/core/types/city';
+import {
+  summarizeBaristaPreferences,
+  type BaristaCardSchedule,
+} from '@bystrobarista/core/utils/baristaCardSummary';
 import { StarRow } from './StarRow';
 
 type BaristaCardProps = {
@@ -41,6 +45,11 @@ const getHourlyRateText = (
   return undefined;
 };
 
+const getScheduleText = (schedule: BaristaCardSchedule, t: TFunction): string =>
+  schedule.kind === 'pattern'
+    ? t('barista.schedulePattern', { pattern: schedule.pattern })
+    : t('barista.daysPerWeek', { count: schedule.count });
+
 export const BaristaCard = React.memo<BaristaCardProps>(({ profile, onPress, reviewAggregate }) => {
   const { t, i18n } = useTranslation();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
@@ -60,6 +69,8 @@ export const BaristaCard = React.memo<BaristaCardProps>(({ profile, onPress, rev
   const visibleEquipment = equipmentExperience.slice(0, 3);
   const remainingEquipmentCount = equipmentExperience.length - 3;
   const hourlyRateText = getHourlyRateText(hourlyRateMin, hourlyRateMax, t, locale);
+  const preferences = summarizeBaristaPreferences(profile);
+  const scheduleText = preferences.schedule && getScheduleText(preferences.schedule, t);
   const clampedCompleteness = Math.max(0, Math.min(100, profileCompleteness));
 
   const handlePress = useCallback(() => {
@@ -125,9 +136,22 @@ export const BaristaCard = React.memo<BaristaCardProps>(({ profile, onPress, rev
         </View>
       )}
 
-      {hourlyRateText && (
+      {(hourlyRateText || preferences.workload || scheduleText) && (
         <View style={styles.rateRow}>
-          <Text style={styles.rateText}>{hourlyRateText}</Text>
+          {hourlyRateText && <Text style={styles.rateText}>{hourlyRateText}</Text>}
+          {preferences.workload && (
+            <View style={styles.preferenceChip}>
+              <Text style={styles.preferenceText}>
+                {t(`workloadType.${preferences.workload}`)}
+                {preferences.extraWorkloadCount > 0 && ` +${preferences.extraWorkloadCount}`}
+              </Text>
+            </View>
+          )}
+          {scheduleText && (
+            <View style={styles.preferenceChip}>
+              <Text style={styles.preferenceText}>{scheduleText}</Text>
+            </View>
+          )}
         </View>
       )}
 
@@ -222,7 +246,23 @@ const styles = StyleSheet.create({
     color: COLORS.textSecondary,
   },
   rateRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    gap: 6,
     marginBottom: 8,
+  },
+  preferenceChip: {
+    borderWidth: 1,
+    borderColor: COLORS.primary,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 8,
+  },
+  preferenceText: {
+    fontSize: 12,
+    fontWeight: '500',
+    color: COLORS.primary,
   },
   rateText: {
     fontSize: 16,

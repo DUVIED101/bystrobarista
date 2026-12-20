@@ -26,6 +26,38 @@ CREATE TABLE auth.users (
   created_at TIMESTAMPTZ DEFAULT now()
 );
 
+-- ---------------------------------------------------------------------------
+-- storage stubs (bucket rows + objects under RLS, foldername as in Supabase)
+-- ---------------------------------------------------------------------------
+CREATE SCHEMA IF NOT EXISTS storage;
+
+CREATE TABLE storage.buckets (
+  id TEXT PRIMARY KEY,
+  name TEXT NOT NULL,
+  public BOOLEAN DEFAULT false,
+  file_size_limit BIGINT,
+  allowed_mime_types TEXT[]
+);
+
+CREATE TABLE storage.objects (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  bucket_id TEXT REFERENCES storage.buckets (id),
+  name TEXT NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+ALTER TABLE storage.objects ENABLE ROW LEVEL SECURITY;
+
+CREATE OR REPLACE FUNCTION storage.foldername(name TEXT)
+RETURNS TEXT[]
+LANGUAGE sql
+IMMUTABLE
+AS $$
+  SELECT (string_to_array(name, '/'))[1:array_length(string_to_array(name, '/'), 1) - 1];
+$$;
+
+GRANT USAGE ON SCHEMA storage TO authenticated;
+GRANT SELECT, INSERT, UPDATE, DELETE ON storage.objects TO authenticated;
+
 CREATE TABLE auth.sessions (
   id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
   user_id UUID NOT NULL REFERENCES auth.users (id) ON DELETE CASCADE,

@@ -20,8 +20,10 @@ import type {
   ShiftTime,
   DayOfWeek,
   WorkloadType,
+  BrewingMethod,
 } from "@bystrobarista/core/types/baristaProfile";
 import {
+  BREWING_METHODS,
   DAYS_OF_WEEK,
   WORKLOAD_TYPES,
 } from "@bystrobarista/core/types/baristaProfile";
@@ -33,6 +35,7 @@ import type { UserId } from "@bystrobarista/core/types/ids";
 import type { UserReviewAggregate } from "@bystrobarista/core/types/review";
 import { StarRow } from "@/components/StarRow";
 import { transformedImageUrl } from "@/lib/imageTransform";
+import { summarizeBaristaPreferences } from "@bystrobarista/core/utils/baristaCardSummary";
 
 const SHIFT_TIMES: ShiftTime[] = ["morning", "afternoon", "evening", "night"];
 const EXPERIENCE_OPTIONS = [0, 1, 3, 5, 10];
@@ -47,6 +50,9 @@ const chip = (active: boolean): string =>
 
 const filterLabel =
   "text-xs font-semibold uppercase tracking-wide text-ink-secondary";
+
+const preferenceChip =
+  "rounded-chip border border-primary px-2 py-0.5 text-xs font-medium text-primary";
 
 function BaristaCard({
   profile,
@@ -76,6 +82,12 @@ function BaristaCard({
             amount: `₽${profile.hourlyRateMin.toLocaleString(locale)}`,
           })
         : null;
+  const preferences = summarizeBaristaPreferences(profile);
+  const schedule = preferences.schedule
+    ? preferences.schedule.kind === "pattern"
+      ? t("barista.schedulePattern", { pattern: preferences.schedule.pattern })
+      : t("barista.daysPerWeek", { count: preferences.schedule.count })
+    : null;
 
   return (
     <Link
@@ -128,6 +140,14 @@ function BaristaCard({
           </span>
         )}
         {rate && <span className="font-semibold text-primary">{rate}</span>}
+        {preferences.workload && (
+          <span className={preferenceChip}>
+            {t(`workloadType.${preferences.workload}`)}
+            {preferences.extraWorkloadCount > 0 &&
+              ` +${preferences.extraWorkloadCount}`}
+          </span>
+        )}
+        {schedule && <span className={preferenceChip}>{schedule}</span>}
         <span className="text-xs text-ink-secondary">
           {t("barista.profileCompleteness", {
             percent: Math.min(100, Math.max(0, profile.profileCompleteness)),
@@ -252,6 +272,7 @@ export default function BaristasPage(): React.JSX.Element {
     filters.city,
     filters.availableFromDateMax,
     filters.workloadTypesAny?.length,
+    filters.brewingMethodsAny?.length,
     filters.availableDaysAny?.length,
   ].filter(Boolean).length;
 
@@ -456,6 +477,34 @@ export default function BaristasPage(): React.JSX.Element {
                   )}
                 >
                   {t(`workloadType.${type}`)}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-col gap-1.5">
+            <span className={filterLabel}>
+              {t("baristaFilterBar.chooseBrewing")}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {BREWING_METHODS.map((method: BrewingMethod) => (
+                <button
+                  key={method}
+                  type="button"
+                  onClick={() =>
+                    setFilters({
+                      ...filters,
+                      brewingMethodsAny: toggleIn(
+                        filters.brewingMethodsAny,
+                        method,
+                      ),
+                    })
+                  }
+                  className={chip(
+                    Boolean(filters.brewingMethodsAny?.includes(method)),
+                  )}
+                >
+                  {t(`brewingMethod.${method}`)}
                 </button>
               ))}
             </div>

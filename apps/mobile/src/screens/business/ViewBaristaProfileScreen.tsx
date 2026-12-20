@@ -353,6 +353,19 @@ export const ViewBaristaProfileScreen: React.FC<Props> = ({ navigation, route })
           </View>
         )}
 
+        {profile.brewingMethods.length > 0 && (
+          <View style={styles.section}>
+            <Text style={styles.sectionTitle}>{t('baristaSetup.fieldBrewingMethods')}</Text>
+            <View style={styles.chipsContainer}>
+              {profile.brewingMethods.map(method => (
+                <View key={method} style={styles.chip}>
+                  <Text style={styles.chipText}>{t(`brewingMethod.${method}`)}</Text>
+                </View>
+              ))}
+            </View>
+          </View>
+        )}
+
         {profile.certifications.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>{t('viewBarista.certifications')}</Text>

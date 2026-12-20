@@ -51,8 +51,13 @@ import type {
   BaristaProfile,
   DayOfWeek,
   WorkloadType,
+  BrewingMethod,
 } from '@bystrobarista/core/types/baristaProfile';
-import { DAYS_OF_WEEK, WORKLOAD_TYPES } from '@bystrobarista/core/types/baristaProfile';
+import {
+  BREWING_METHODS,
+  DAYS_OF_WEEK,
+  WORKLOAD_TYPES,
+} from '@bystrobarista/core/types/baristaProfile';
 import {
   SCHEDULE_PATTERN_DRAFT,
   isSchedulePattern,
@@ -113,6 +118,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
   const [bio, setBio] = useState('');
   const [yearsOfExperience, setYearsOfExperience] = useState('');
   const [selectedEquipment, setSelectedEquipment] = useState<string[]>([]);
+  const [brewingMethods, setBrewingMethods] = useState<BrewingMethod[]>([]);
   const [certifications, setCertifications] = useState<string[]>([]);
 
   const [preferredMetroStations, setPreferredMetroStations] = useState<string[]>([]);
@@ -171,6 +177,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
         setBio(profile.bio || '');
         setYearsOfExperience(profile.yearsOfExperience?.toString() || '');
         setSelectedEquipment(profile.equipmentExperience);
+        setBrewingMethods(profile.brewingMethods ?? []);
         setCertifications(profile.certifications);
         setPreferredMetroStations(profile.preferredMetroStations);
         setSelectedShiftTimes(profile.preferredShiftTimes);
@@ -208,6 +215,12 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
   const toggleEquipment = useCallback((equipment: string) => {
     setSelectedEquipment(prev =>
       prev.includes(equipment) ? prev.filter(e => e !== equipment) : [...prev, equipment]
+    );
+  }, []);
+
+  const toggleBrewingMethod = useCallback((method: BrewingMethod) => {
+    setBrewingMethods(prev =>
+      prev.includes(method) ? prev.filter(m => m !== method) : [...prev, method]
     );
   }, []);
 
@@ -330,6 +343,7 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
         bio: bio.trim(),
         yearsOfExperience: yearsOfExperience ? parseFloat(yearsOfExperience) : undefined,
         equipmentExperience: selectedEquipment,
+        brewingMethods,
         certifications,
         languages: ['Russian'],
         preferredMetroStations: normalizePreferredMetroStations(city, preferredMetroStations),
@@ -559,6 +573,26 @@ export const BaristaProfileSetupScreen: React.FC<Props> = ({ navigation }) => {
               })}
             </Text>
             <EquipmentChips selected={selectedEquipment} onToggle={toggleEquipment} />
+
+            <Text style={styles.label}>{t('baristaSetup.fieldBrewingMethods')}</Text>
+            <View style={styles.chipsContainer}>
+              {BREWING_METHODS.map(method => (
+                <TouchableOpacity
+                  key={method}
+                  style={[styles.chip, brewingMethods.includes(method) && styles.chipSelected]}
+                  onPress={() => toggleBrewingMethod(method)}
+                  accessibilityRole="button"
+                  accessibilityState={{ selected: brewingMethods.includes(method) }}>
+                  <Text
+                    style={[
+                      styles.chipText,
+                      brewingMethods.includes(method) && styles.chipTextSelected,
+                    ]}>
+                    {t(`brewingMethod.${method}`)}
+                  </Text>
+                </TouchableOpacity>
+              ))}
+            </View>
 
             <Text style={styles.label}>{t('medicalBook.label')}</Text>
             <Text style={styles.medicalBookHelper}>{t('medicalBook.helper')}</Text>

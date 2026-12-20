@@ -66,6 +66,9 @@ export class BaristaSearchService {
       if (filters.workloadTypesAny?.length) {
         query = query.overlaps('workload_types', filters.workloadTypesAny);
       }
+      if (filters.brewingMethodsAny?.length) {
+        query = query.overlaps('brewing_methods', filters.brewingMethodsAny);
+      }
 
       query = query.gte(
         'profile_completeness',
@@ -101,6 +104,7 @@ export class BaristaSearchService {
       bio: db.bio,
       yearsOfExperience: db.years_of_experience,
       equipmentExperience: db.equipment_experience || [],
+      brewingMethods: db.brewing_methods || [],
       certifications: db.certifications || [],
       languages: db.languages || [],
       preferredMetroStations: db.preferred_metro_stations || [],

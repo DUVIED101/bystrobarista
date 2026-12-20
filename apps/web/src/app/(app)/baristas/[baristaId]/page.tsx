@@ -249,6 +249,21 @@ export default function ViewBaristaProfilePage(): React.JSX.Element {
         </div>
       )}
 
+      {profile.brewingMethods.length > 0 && (
+        <div className="mt-4 rounded-card border border-line bg-white p-4">
+          <h2 className={sectionTitle}>
+            {t("baristaSetup.fieldBrewingMethods")}
+          </h2>
+          <div className="flex flex-wrap gap-1.5">
+            {profile.brewingMethods.map((method) => (
+              <span key={method} className={chipClass}>
+                {t(`brewingMethod.${method}`)}
+              </span>
+            ))}
+          </div>
+        </div>
+      )}
+
       {profile.certifications.length > 0 && (
         <div className="mt-4 rounded-card border border-line bg-white p-4">
           <h2 className={sectionTitle}>{t("viewBarista.certifications")}</h2>

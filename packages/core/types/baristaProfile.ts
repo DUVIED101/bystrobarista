@@ -10,6 +10,10 @@ export type DayOfWeek = 'mon' | 'tue' | 'wed' | 'thu' | 'fri' | 'sat' | 'sun';
 
 export type WorkloadType = 'full_time' | 'part_time' | 'freelance' | 'weekends_only' | 'flexible';
 
+export type BrewingMethod = 'pourover' | 'immersion';
+
+export const BREWING_METHODS: BrewingMethod[] = ['pourover', 'immersion'];
+
 export const DAYS_OF_WEEK: DayOfWeek[] = ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'];
 export const WORKLOAD_TYPES: WorkloadType[] = [
   'full_time',
@@ -34,6 +38,7 @@ export interface BaristaProfile {
   bio?: string;
   yearsOfExperience?: number;
   equipmentExperience: string[];
+  brewingMethods: BrewingMethod[];
   certifications: string[];
   languages: string[];
 
@@ -74,6 +79,7 @@ export interface CreateBaristaProfileData {
   bio?: string;
   yearsOfExperience?: number;
   equipmentExperience?: string[];
+  brewingMethods?: BrewingMethod[];
   certifications?: string[];
   languages?: string[];
   preferredMetroStations?: string[];
@@ -104,6 +110,7 @@ export type BaristaFilters = {
   availableFromDateMax?: string; // ISO date; barista is ready on or before this date
   availableDaysAny?: DayOfWeek[]; // any-of overlap
   workloadTypesAny?: WorkloadType[]; // any-of overlap
+  brewingMethodsAny?: BrewingMethod[]; // any-of overlap
   // "У моих точек" preset. When set, restricts the search to baristas whose
   // city is one of these AND whose preferred stations overlap `metroStations`
   // *without* the METRO_ANY fallback — the preset must be strict, otherwise

@@ -45,6 +45,7 @@ import { useTutorialStore } from '@bystrobarista/core/stores/tutorialStore';
 type BusinessStackParamList = {
   BusinessProfileSetup: undefined;
   BranchManagement: { businessId: string };
+  BranchCheatSheet: { branchId: string; branchName: string };
 };
 
 type Props = {
@@ -58,10 +59,11 @@ type BranchRowProps = {
   onDelete: (branchId: string, branchName: string) => void;
   onAddPhoto: (branchId: string) => void;
   onRemovePhoto: (branchId: string, photoUrl: string) => void;
+  onOpenCheatSheet: (branch: Branch) => void;
 };
 
 const BranchRow = React.memo<BranchRowProps>(
-  ({ branch, onEdit, onDelete, onAddPhoto, onRemovePhoto }) => {
+  ({ branch, onEdit, onDelete, onAddPhoto, onRemovePhoto, onOpenCheatSheet }) => {
     const { t } = useTranslation();
     const handleAdd = useCallback(() => onAddPhoto(branch.id), [branch.id, onAddPhoto]);
     const handleRemove = useCallback(
@@ -104,12 +106,19 @@ const BranchRow = React.memo<BranchRowProps>(
           onAdd={handleAdd}
           onRemove={handleRemove}
         />
+        <TouchableOpacity
+          style={styles.cheatSheetButton}
+          onPress={() => onOpenCheatSheet(branch)}
+          accessibilityRole="button">
+          <Text style={styles.cheatSheetButtonText}>{t('cheatSheet.openEditor')}</Text>
+          <Text style={styles.cheatSheetChevron}>›</Text>
+        </TouchableOpacity>
       </View>
     );
   }
 );
 
-export const BranchManagementScreen: React.FC<Props> = ({ route }) => {
+export const BranchManagementScreen: React.FC<Props> = ({ route, navigation }) => {
   const { businessId } = route.params;
   const { t } = useTranslation();
   const ownerId = useAuthStore(s => s.user?.id);
@@ -453,6 +462,12 @@ export const BranchManagementScreen: React.FC<Props> = ({ route }) => {
     [loadBranches, t]
   );
 
+  const handleOpenCheatSheet = useCallback(
+    (branch: Branch) =>
+      navigation.navigate('BranchCheatSheet', { branchId: branch.id, branchName: branch.name }),
+    [navigation]
+  );
+
   const renderBranch = useCallback(
     ({ item }: { item: Branch }) => (
       <BranchRow
@@ -461,9 +476,10 @@ export const BranchManagementScreen: React.FC<Props> = ({ route }) => {
         onDelete={handleDeleteBranch}
         onAddPhoto={handleAddPhoto}
         onRemovePhoto={handleRemovePhoto}
+        onOpenCheatSheet={handleOpenCheatSheet}
       />
     ),
-    [openEditForm, handleDeleteBranch, handleAddPhoto, handleRemovePhoto]
+    [openEditForm, handleDeleteBranch, handleAddPhoto, handleRemovePhoto, handleOpenCheatSheet]
   );
 
   if (isLoading) {
@@ -860,6 +876,24 @@ const styles = StyleSheet.create({
     fontWeight: '600',
     color: COLORS.text,
     flex: 1,
+  },
+  cheatSheetButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 12,
+    paddingTop: 12,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: COLORS.border,
+  },
+  cheatSheetButtonText: {
+    fontSize: 15,
+    fontWeight: '600',
+    color: COLORS.primary,
+  },
+  cheatSheetChevron: {
+    fontSize: 20,
+    color: COLORS.textSecondary,
   },
   branchActions: {
     flexDirection: 'row',
