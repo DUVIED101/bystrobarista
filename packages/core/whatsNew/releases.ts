@@ -19,12 +19,15 @@ const item = (release: string, key: string): ReleaseNoteItem => ({
 });
 
 export const CURRENT_RELEASE: ReleaseNote = {
-  id: '2026-09-06',
-  releasedAt: '2026-09-06T00:00:00.000Z',
-  titleKey: 'whatsNew.releases.r20260906.title',
+  id: '2026-12-20',
+  releasedAt: '2026-12-20T00:00:00.000Z',
+  titleKey: 'whatsNew.releases.r20261220.title',
   items: [
-    item('r20260906', 'tutorial'),
-    item('r20260906', 'employment'),
-    item('r20260906', 'offers'),
+    item('r20261220', 'darkTheme'),
+    item('r20261220', 'cheatSheet'),
+    item('r20261220', 'registry'),
+    item('r20261220', 'notifications'),
+    item('r20261220', 'complaints'),
+    item('r20261220', 'visibility'),
   ],
 };
