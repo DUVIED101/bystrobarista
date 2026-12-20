@@ -53,7 +53,7 @@ export function NotificationToastHost(): React.JSX.Element | null {
     <div
       role="status"
       aria-live="polite"
-      className="fixed bottom-20 right-4 z-50 flex w-[calc(100%-2rem)] max-w-sm items-start gap-2 rounded-card border border-line bg-white p-3 shadow-lg md:bottom-6"
+      className="fixed bottom-20 right-4 z-50 flex w-[calc(100%-2rem)] max-w-sm items-start gap-2 rounded-card border border-line bg-surface p-3 shadow-lg md:bottom-6"
     >
       <button
         type="button"

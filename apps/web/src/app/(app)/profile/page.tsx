@@ -95,8 +95,8 @@ const input =
 const chip = (active: boolean): string =>
   `rounded-full border px-3 py-1.5 text-sm font-medium whitespace-nowrap ${
     active
-      ? "border-primary bg-primary text-white"
-      : "border-line bg-white text-ink"
+      ? "border-primary bg-primary text-on-primary"
+      : "border-line bg-surface text-ink"
   }`;
 
 const toIso = (d: Date): string => {
@@ -473,7 +473,7 @@ export default function ProfilePage(): React.JSX.Element {
       )}
 
       {isBarista && profileQuery.isSuccess && !profile && (
-        <div className="rounded-card border border-line bg-white p-6 text-center">
+        <div className="rounded-card border border-line bg-surface p-6 text-center">
           <p className="font-semibold">{t("baristaProfile.noProfileTitle")}</p>
           <p className="mt-1 text-sm text-ink-secondary">
             {t("baristaProfile.noProfileSubtitle")}
@@ -481,7 +481,7 @@ export default function ProfilePage(): React.JSX.Element {
           <Link
             href="/profile/edit"
             data-tour="profile.createCta"
-            className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-white"
+            className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
           >
             {t("baristaProfile.createCta")}
           </Link>
@@ -494,7 +494,7 @@ export default function ProfilePage(): React.JSX.Element {
 
       {isBarista && profile && completeness && (
         <>
-          <div className="rounded-card border border-line bg-white p-4">
+          <div className="rounded-card border border-line bg-surface p-4">
             <div className="flex items-start gap-4">
               <div className="flex flex-col items-center gap-2">
                 {profile.avatarUrl ? (
@@ -516,7 +516,7 @@ export default function ProfilePage(): React.JSX.Element {
                     />
                   </button>
                 ) : (
-                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary text-2xl font-bold text-white">
+                  <div className="flex h-20 w-20 items-center justify-center rounded-full bg-primary text-2xl font-bold text-on-primary">
                     {profile.firstName[0]}
                     {profile.lastName[0]}
                   </div>
@@ -596,7 +596,7 @@ export default function ProfilePage(): React.JSX.Element {
             </div>
           </div>
 
-          <div className="mt-4 rounded-card border border-line bg-white p-4">
+          <div className="mt-4 rounded-card border border-line bg-surface p-4">
             {editing && (
               <div className="mb-3 flex items-center justify-between border-b border-line pb-3">
                 <button
@@ -611,7 +611,7 @@ export default function ProfilePage(): React.JSX.Element {
                   type="button"
                   onClick={() => void handleSave()}
                   disabled={isSaving}
-                  className="rounded-input bg-primary px-4 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+                  className="rounded-input bg-primary px-4 py-1.5 text-sm font-semibold text-on-primary disabled:opacity-50"
                 >
                   {isSaving
                     ? t("baristaProfileScreen.saving")
@@ -728,7 +728,7 @@ export default function ProfilePage(): React.JSX.Element {
             )}
           </div>
 
-          <div className="mt-4 rounded-card border border-line bg-white p-4">
+          <div className="mt-4 rounded-card border border-line bg-surface p-4">
             <h2 className={sectionTitle}>
               {t("baristaProfileScreen.professionalInfo")}
             </h2>
@@ -964,7 +964,7 @@ export default function ProfilePage(): React.JSX.Element {
             )}
           </div>
 
-          <div className="mt-4 rounded-card border border-line bg-white p-4">
+          <div className="mt-4 rounded-card border border-line bg-surface p-4">
             {editing ? (
               <>
                 <h2 className={sectionTitle}>
@@ -988,7 +988,7 @@ export default function ProfilePage(): React.JSX.Element {
             )}
           </div>
 
-          <div className="mt-4 rounded-card border border-line bg-white p-4">
+          <div className="mt-4 rounded-card border border-line bg-surface p-4">
             <h2 className={sectionTitle}>
               {t("baristaProfileScreen.workPreferences")}
             </h2>
@@ -1279,7 +1279,7 @@ export default function ProfilePage(): React.JSX.Element {
             )}
           </div>
 
-          <div className="mt-4 rounded-card border border-line bg-white p-4">
+          <div className="mt-4 rounded-card border border-line bg-surface p-4">
             <div className="mb-2 flex items-baseline justify-between">
               <h2 className="text-base font-semibold">
                 {t("baristaProfileScreen.portfolio")}
@@ -1357,7 +1357,7 @@ export default function ProfilePage(): React.JSX.Element {
                 type="button"
                 onClick={() => void handleSave()}
                 disabled={isSaving}
-                className="flex-1 rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+                className="flex-1 rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-50"
               >
                 {isSaving
                   ? t("baristaProfileScreen.saving")

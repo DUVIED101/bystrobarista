@@ -210,7 +210,7 @@ function BaristaJobDetails(): React.JSX.Element {
         <button
           type="button"
           onClick={() => void jobQuery.refetch()}
-          className="rounded-input bg-primary px-4 py-2 text-sm font-medium text-white"
+          className="rounded-input bg-primary px-4 py-2 text-sm font-medium text-on-primary"
         >
           {t("jobDetails.retry")}
         </button>
@@ -402,7 +402,7 @@ function BaristaJobDetails(): React.JSX.Element {
         </section>
       )}
 
-      <div className="fixed inset-x-0 bottom-14 border-t border-line bg-white p-4 md:bottom-0">
+      <div className="fixed inset-x-0 bottom-14 border-t border-line bg-surface p-4 md:bottom-0">
         <div className="mx-auto max-w-2xl">
           {existingApplication ? (
             <div className="flex items-center justify-between">
@@ -410,7 +410,7 @@ function BaristaJobDetails(): React.JSX.Element {
                 {t("jobDetails.applicationStatus")}
               </span>
               <span
-                className={`rounded-chip px-3 py-1 text-sm font-semibold text-white ${
+                className={`rounded-chip px-3 py-1 text-sm font-semibold text-on-accent ${
                   STATUS_BADGE[existingApplication.status] ?? "bg-ink-secondary"
                 }`}
               >
@@ -429,7 +429,7 @@ function BaristaJobDetails(): React.JSX.Element {
               </p>
               <Link
                 href="/profile/edit"
-                className="inline-block rounded-card bg-primary px-6 py-3 text-sm font-semibold text-white"
+                className="inline-block rounded-card bg-primary px-6 py-3 text-sm font-semibold text-on-primary"
               >
                 {t("jobFeed.profileBannerTitle")}
               </Link>
@@ -439,7 +439,7 @@ function BaristaJobDetails(): React.JSX.Element {
               href={`/jobs/${job.id}/apply`}
               data-tour="job.apply"
               aria-disabled={!hasCheckedApplication}
-              className={`block rounded-card bg-primary px-6 py-3 text-center text-sm font-semibold text-white ${
+              className={`block rounded-card bg-primary px-6 py-3 text-center text-sm font-semibold text-on-primary ${
                 hasCheckedApplication ? "" : "pointer-events-none opacity-50"
               }`}
             >

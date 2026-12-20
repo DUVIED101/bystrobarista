@@ -8,6 +8,7 @@ import { useAuthStore } from "@bystrobarista/core/stores/authStore";
 import { useTutorialStore } from "@bystrobarista/core/stores/tutorialStore";
 import { getPlatform } from "@bystrobarista/core/platform";
 import { getCurrentLanguage } from "@bystrobarista/core/i18n";
+import { useTheme } from "@/components/ThemeProvider";
 import { hasPasswordAuth } from "@bystrobarista/core/utils/authProvider";
 import { STABLE_STORAGE_KEY } from "@bystrobarista/core/config/authStorage";
 import { WEB_APP_VERSION } from "@/platform";
@@ -70,7 +71,7 @@ function Section({
       <h2 className="mb-2 text-xs font-semibold uppercase tracking-wide text-ink-secondary">
         {title}
       </h2>
-      <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
+      <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
         {children}
       </div>
     </section>
@@ -84,6 +85,7 @@ export default function SettingsPage(): React.JSX.Element {
   const user = useAuthStore((s) => s.user);
   const session = useAuthStore((s) => s.session);
   const hasEmailLogin = hasPasswordAuth(session);
+  const { preference: themePreference } = useTheme();
 
   const currentLang = getCurrentLanguage();
   const langLabel =
@@ -145,6 +147,11 @@ export default function SettingsPage(): React.JSX.Element {
           label={t("settings.items.language")}
           value={langLabel}
           href="/settings/language"
+        />
+        <Row
+          label={t("settings.items.theme")}
+          value={t(`settings.theme.${themePreference}`)}
+          href="/settings/theme"
         />
         <Row
           label={t("settings.items.notifications")}

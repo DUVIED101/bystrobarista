@@ -5,7 +5,6 @@ import {
   Platform,
   SafeAreaView,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -14,7 +13,6 @@ import {
 import FastImage from 'react-native-fast-image';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { CheatSheetService } from '@bystrobarista/core/services/CheatSheetService';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { pickPhotos, reportRejections } from '@bystrobarista/core/utils/pickPhotos';
@@ -27,6 +25,7 @@ import type { BranchId, UserId } from '@bystrobarista/core/types/ids';
 import type { BusinessProfileStackParamList } from '../../navigation/BusinessProfileStack';
 import { showErrorToast, showSuccessToast } from '../../stores/errorToastStore';
 import { handleApiError } from '../../utils/handleApiError';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = NativeStackScreenProps<BusinessProfileStackParamList, 'BranchCheatSheet'>;
 
@@ -46,6 +45,8 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
   const branchId = route.params.branchId as BranchId;
   const { branchName } = route.params;
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const ownerId = useAuthStore(s => s.user?.id) as UserId | undefined;
 
   const [draft, setDraft] = useState<BranchCheatSheetDraft>(EMPTY_DRAFT);
@@ -154,7 +155,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.centered}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -190,7 +191,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
               disabled={isUploading}
               accessibilityRole="button">
               {isUploading ? (
-                <ActivityIndicator color={COLORS.primary} />
+                <ActivityIndicator color={colors.primary} />
               ) : (
                 <Text style={styles.linkButton}>{t('cheatSheet.addPhoto')}</Text>
               )}
@@ -203,7 +204,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
             value={draft.wifiName ?? ''}
             onChangeText={text => patch({ wifiName: text })}
             placeholder={t('cheatSheet.wifiNamePlaceholder')}
-            placeholderTextColor={COLORS.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             autoCapitalize="none"
             autoCorrect={false}
             maxLength={64}
@@ -213,7 +214,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
             value={draft.wifiPassword ?? ''}
             onChangeText={text => patch({ wifiPassword: text })}
             placeholder={t('cheatSheet.wifiPasswordPlaceholder')}
-            placeholderTextColor={COLORS.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             autoCapitalize="none"
             autoCorrect={false}
             maxLength={128}
@@ -225,7 +226,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
             value={draft.seniorContactName ?? ''}
             onChangeText={text => patch({ seniorContactName: text })}
             placeholder={t('cheatSheet.seniorNamePlaceholder')}
-            placeholderTextColor={COLORS.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             maxLength={100}
           />
           <TextInput
@@ -233,7 +234,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
             value={draft.seniorContactPhone ?? ''}
             onChangeText={text => patch({ seniorContactPhone: text })}
             placeholder={t('cheatSheet.seniorPhonePlaceholder')}
-            placeholderTextColor={COLORS.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             keyboardType="phone-pad"
             maxLength={32}
           />
@@ -248,7 +249,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
                   value={card.name}
                   onChangeText={text => updateTechCard(index, { name: text })}
                   placeholder={t('cheatSheet.techCardNamePlaceholder')}
-                  placeholderTextColor={COLORS.textSecondary}
+                  placeholderTextColor={colors.textSecondary}
                   maxLength={60}
                 />
                 <TouchableOpacity
@@ -264,7 +265,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
                 value={card.details}
                 onChangeText={text => updateTechCard(index, { details: text })}
                 placeholder={t('cheatSheet.techCardDetailsPlaceholder')}
-                placeholderTextColor={COLORS.textSecondary}
+                placeholderTextColor={colors.textSecondary}
                 maxLength={200}
               />
             </View>
@@ -281,7 +282,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
             value={draft.notes ?? ''}
             onChangeText={text => patch({ notes: text })}
             placeholder={t('cheatSheet.notesPlaceholder')}
-            placeholderTextColor={COLORS.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             multiline
             maxLength={2000}
           />
@@ -292,7 +293,7 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
             disabled={isSaving || isUploading}
             accessibilityRole="button">
             {isSaving ? (
-              <ActivityIndicator color={COLORS.background} />
+              <ActivityIndicator color={colors.onPrimary} />
             ) : (
               <Text style={styles.saveButtonText}>{t('common.save')}</Text>
             )}
@@ -303,10 +304,10 @@ export const CheatSheetEditScreen: React.FC<Props> = ({ route, navigation }) => 
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   centered: {
     flex: 1,
@@ -323,36 +324,36 @@ const styles = StyleSheet.create({
   branchName: {
     fontSize: 20,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   hint: {
     fontSize: 14,
     lineHeight: 20,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 6,
   },
   label: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginTop: 24,
     marginBottom: 8,
   },
   fieldHint: {
     fontSize: 13,
     lineHeight: 18,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: -4,
     marginBottom: 8,
   },
   input: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
     fontSize: 16,
-    color: COLORS.text,
-    backgroundColor: COLORS.background,
+    color: colors.text,
+    backgroundColor: colors.surface,
   },
   inputSpaced: {
     marginTop: 8,
@@ -365,7 +366,7 @@ const styles = StyleSheet.create({
     width: '100%',
     aspectRatio: 4 / 3,
     borderRadius: 12,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   photoActions: {
     flexDirection: 'row',
@@ -377,19 +378,19 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     borderWidth: 1,
     borderStyle: 'dashed',
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.backgroundSecondary,
+    borderColor: colors.border,
+    backgroundColor: colors.backgroundSecondary,
     justifyContent: 'center',
     alignItems: 'center',
   },
   linkButton: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 15,
     fontWeight: '600',
     paddingVertical: 4,
   },
   destructiveButton: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 15,
     fontWeight: '600',
     paddingVertical: 4,
@@ -404,10 +405,10 @@ const styles = StyleSheet.create({
   },
   removeIcon: {
     fontSize: 18,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   saveButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     padding: 16,
     borderRadius: 999,
     alignItems: 'center',
@@ -417,8 +418,8 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   saveButtonText: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
-});
+}));

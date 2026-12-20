@@ -1,7 +1,8 @@
 import React, { useCallback } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS, EQUIPMENT_CATEGORIES } from '@bystrobarista/core/config/constants';
+import { EQUIPMENT_CATEGORIES } from '@bystrobarista/core/config/constants';
+import { makeStyles } from '../theme/ThemeContext';
 
 type Props = {
   selected: ReadonlyArray<string>;
@@ -11,6 +12,7 @@ type Props = {
 
 export const EquipmentChips = React.memo<Props>(({ selected, onToggle, disabled }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const handlePress = useCallback(
     (brand: string) => () => {
       if (!disabled) onToggle(brand);
@@ -61,6 +63,7 @@ type DisplayProps = {
  */
 export const EquipmentChipsDisplay = React.memo<DisplayProps>(({ selected }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const categorized = EQUIPMENT_CATEGORIES.map(category => ({
     key: category.key,
     brands: category.brands.filter(b => selected.includes(b)),
@@ -109,14 +112,14 @@ export const EquipmentChipsDisplay = React.memo<DisplayProps>(({ selected }) => 
 });
 EquipmentChipsDisplay.displayName = 'EquipmentChipsDisplay';
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   categoryBlock: {
     marginTop: 12,
   },
   categoryLabel: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.4,
     marginBottom: 8,
@@ -130,19 +133,19 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   chipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   chipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   chipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
-});
+}));

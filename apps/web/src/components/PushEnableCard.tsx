@@ -46,7 +46,7 @@ export function PushEnableCard({
   };
 
   return (
-    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-white px-4 py-3">
+    <div className="mb-4 flex flex-wrap items-center justify-between gap-3 rounded-card border border-line bg-surface px-4 py-3">
       <div className="min-w-0">
         <p className="text-sm font-semibold">{t("push.prompt.title")}</p>
         <p className="text-xs text-ink-secondary">{t("push.prompt.body")}</p>
@@ -55,7 +55,7 @@ export function PushEnableCard({
         type="button"
         onClick={() => void enable()}
         disabled={busy}
-        className="rounded-input bg-primary px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+        className="rounded-input bg-primary px-3 py-1.5 text-sm font-semibold text-on-primary disabled:opacity-50"
       >
         {t("push.prompt.enable")}
       </button>

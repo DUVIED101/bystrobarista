@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   SafeAreaView,
   ScrollView,
   TextInput,
@@ -16,12 +15,12 @@ import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
 import { useHeaderHeight } from '@react-navigation/elements';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ApplicationService } from '@bystrobarista/core/services/ApplicationService';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { getErrorMessage } from '../../utils/getErrorMessage';
 import { clampToEffectiveLength, effectiveTextLength } from '../../utils/textLength';
 import type { Job } from '@bystrobarista/core/types/job';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type BaristaStackParamList = {
   JobFeed: undefined;
@@ -37,6 +36,8 @@ type Props = {
 
 export const ApplyScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const { job } = route.params;
   const user = useAuthStore(state => state.user);
   const headerHeight = useHeaderHeight();
@@ -151,7 +152,7 @@ export const ApplyScreen: React.FC<Props> = ({ navigation, route }) => {
               placeholder={t('apply.coverLetterPlaceholder', {
                 defaultValue: 'Расскажите работодателю, почему вы подходите для этой вакансии…',
               })}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               value={coverLetter}
               onChangeText={text => setCoverLetter(clampToEffectiveLength(text, 1000))}
               multiline
@@ -173,7 +174,7 @@ export const ApplyScreen: React.FC<Props> = ({ navigation, route }) => {
             onPress={handleSubmit}
             disabled={isSubmitting}>
             {isSubmitting ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color={colors.onPrimary} />
             ) : (
               <Text style={styles.submitButtonText}>
                 {t('apply.submitCta', { defaultValue: 'Отправить отклик' })}
@@ -186,10 +187,10 @@ export const ApplyScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   flex: { flex: 1 },
   scrollView: {
@@ -199,40 +200,40 @@ const styles = StyleSheet.create({
     paddingBottom: 24,
   },
   jobSummary: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   section: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   sectionTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   jobTitle: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   businessName: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   branchName: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 12,
   },
   compensationContainer: {
@@ -243,37 +244,37 @@ const styles = StyleSheet.create({
   compensationAmount: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   compensationType: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   textInput: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     minHeight: 120,
     maxHeight: 240,
     textAlignVertical: 'top',
   },
   characterCount: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'right',
     marginTop: 4,
   },
   footer: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   submitButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 16,
     borderRadius: 999,
     alignItems: 'center',
@@ -282,8 +283,8 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   submitButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 18,
     fontWeight: '600',
   },
-});
+}));

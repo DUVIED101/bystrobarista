@@ -5,9 +5,9 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { getCurrentLanguage } from '@bystrobarista/core/i18n';
+import { makeStyles, useTheme, useThemeColors } from '../../theme/ThemeContext';
 import type { SettingsStackParamList } from '../../navigation/SettingsStack';
 import { getAppVersionLabel } from '../../config/version';
 import { hasPasswordAuth } from '../../utils/authProvider';
@@ -25,6 +25,7 @@ type RowProps = {
 };
 
 const SettingsRow: React.FC<RowProps> = ({ label, value, onPress, destructive, showChevron }) => {
+  const styles = useStyles();
   const body = (
     <View style={styles.row}>
       <Text style={[styles.rowLabel, destructive && styles.rowLabelDestructive]}>{label}</Text>
@@ -45,6 +46,8 @@ const SettingsRow: React.FC<RowProps> = ({ label, value, onPress, destructive, s
 export const SettingsScreen: React.FC = () => {
   const navigation = useNavigation<Navigation>();
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const user = useAuthStore(s => s.user);
   const session = useAuthStore(s => s.session);
   const signOut = useAuthStore(s => s.signOut);
@@ -61,12 +64,13 @@ export const SettingsScreen: React.FC = () => {
           accessibilityRole="button"
           accessibilityLabel={t('common.back')}
           style={styles.headerBackButton}>
-          <MaterialCommunityIcons name="chevron-left" size={28} color={COLORS.primary} />
+          <MaterialCommunityIcons name="chevron-left" size={28} color={colors.primary} />
         </TouchableOpacity>
       ),
     });
-  }, [navigation, t]);
+  }, [navigation, t, styles, colors]);
 
+  const { preference: themePreference } = useTheme();
   const currentLang = getCurrentLanguage();
   const langLabel =
     currentLang === 'ru' ? t('settings.language.russian') : t('settings.language.english');
@@ -131,6 +135,13 @@ export const SettingsScreen: React.FC = () => {
             label={t('settings.items.language')}
             value={langLabel}
             onPress={() => navigation.navigate('Language')}
+            showChevron
+          />
+          <View style={styles.separator} />
+          <SettingsRow
+            label={t('settings.items.theme')}
+            value={t(`settings.theme.${themePreference}`)}
+            onPress={() => navigation.navigate('Theme')}
             showChevron
           />
           <View style={styles.separator} />
@@ -205,10 +216,10 @@ export const SettingsScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   headerBackButton: {
     paddingHorizontal: 4,
@@ -221,14 +232,14 @@ const styles = StyleSheet.create({
   },
   sectionHeader: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginHorizontal: 16,
     marginTop: 16,
     marginBottom: 8,
     letterSpacing: 0.5,
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     marginHorizontal: 16,
     borderRadius: 12,
     overflow: 'hidden',
@@ -243,11 +254,11 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
   },
   rowLabelDestructive: {
-    color: COLORS.error,
+    color: colors.error,
   },
   rowTrailing: {
     flexDirection: 'row',
@@ -256,17 +267,17 @@ const styles = StyleSheet.create({
   },
   rowValue: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginRight: 6,
   },
   chevron: {
     fontSize: 18,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginLeft: 4,
   },
   separator: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     marginLeft: 16,
   },
-});
+}));

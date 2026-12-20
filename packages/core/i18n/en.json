@@ -1540,6 +1540,7 @@
       "changePassword": "Change Password",
       "verificationStatus": "Verification Status",
       "language": "Language",
+      "theme": "Appearance",
       "notifications": "Notifications",
       "visibility": "Profile Visibility",
       "blockedUsers": "Blocked Users",
@@ -1561,6 +1562,13 @@
       "title": "Language",
       "russian": "Русский",
       "english": "English"
+    },
+    "theme": {
+      "title": "Appearance",
+      "system": "System",
+      "dark": "Dark",
+      "light": "Light",
+      "systemHint": "“System” follows the theme set in your phone's settings."
     },
     "password": {
       "title": "Change Password",

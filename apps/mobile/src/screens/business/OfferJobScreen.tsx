@@ -7,7 +7,6 @@ import {
   Modal,
   Platform,
   SafeAreaView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -16,7 +15,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { JobService } from '@bystrobarista/core/services/JobService';
 import {
   JobOfferAlreadyAppliedError,
@@ -32,6 +30,7 @@ import { clampToEffectiveLength, effectiveTextLength } from '../../utils/textLen
 import { showErrorToast } from '../../stores/errorToastStore';
 import { handleApiError } from '../../utils/handleApiError';
 import { isAccountBlocked } from '@bystrobarista/core/utils/errorHandler';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<BusinessStackParamList, 'OfferJob'>;
@@ -43,6 +42,8 @@ const MESSAGE_MAX = 280;
 export const OfferJobScreen: React.FC<Props> = ({ navigation, route }) => {
   const { baristaId, jobId: preselectedJobId } = route.params;
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const currentUser = useAuthStore(state => state.user);
 
   const [jobs, setJobs] = useState<Job[]>([]);
@@ -177,14 +178,14 @@ export const OfferJobScreen: React.FC<Props> = ({ navigation, route }) => {
         </TouchableOpacity>
       );
     },
-    [offeredJobIds, t]
+    [offeredJobIds, t, styles]
   );
 
   if (isLoading) {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -235,7 +236,7 @@ export const OfferJobScreen: React.FC<Props> = ({ navigation, route }) => {
               value={message}
               onChangeText={text => setMessage(clampToEffectiveLength(text, MESSAGE_MAX))}
               placeholder={t('offerJob.notePlaceholder')}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               multiline
               editable={!isSending}
             />
@@ -257,7 +258,7 @@ export const OfferJobScreen: React.FC<Props> = ({ navigation, route }) => {
                 onPress={handleSend}
                 disabled={isSending}>
                 {isSending ? (
-                  <ActivityIndicator color="#fff" />
+                  <ActivityIndicator color={colors.onPrimary} />
                 ) : (
                   <Text style={styles.modalSendText}>{t('offerJob.send')}</Text>
                 )}
@@ -270,79 +271,79 @@ export const OfferJobScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+const useStyles = makeStyles(colors => ({
+  container: { flex: 1, backgroundColor: colors.background },
   loadingContainer: { flex: 1, justifyContent: 'center', alignItems: 'center' },
   listContent: { paddingBottom: 24 },
   header: {
     padding: 16,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
-  title: { fontSize: 22, fontWeight: 'bold', color: COLORS.text },
-  subtitle: { fontSize: 14, color: COLORS.textSecondary, marginTop: 4 },
+  title: { fontSize: 22, fontWeight: 'bold', color: colors.text },
+  subtitle: { fontSize: 14, color: colors.textSecondary, marginTop: 4 },
   jobCard: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     marginHorizontal: 16,
     marginTop: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
-  jobCardDisabled: { backgroundColor: '#F3F4F6', borderColor: '#E5E7EB' },
+  jobCardDisabled: { backgroundColor: colors.backgroundSecondary, borderColor: colors.border },
   jobCardHeader: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
   },
-  jobTitle: { fontSize: 16, fontWeight: '600', color: COLORS.text, flexShrink: 1 },
-  jobTextDisabled: { color: '#9CA3AF' },
-  jobBranch: { fontSize: 14, color: COLORS.textSecondary, marginTop: 4 },
-  jobMeta: { fontSize: 13, color: COLORS.textSecondary, marginTop: 4 },
+  jobTitle: { fontSize: 16, fontWeight: '600', color: colors.text, flexShrink: 1 },
+  jobTextDisabled: { color: colors.textSecondary },
+  jobBranch: { fontSize: 14, color: colors.textSecondary, marginTop: 4 },
+  jobMeta: { fontSize: 13, color: colors.textSecondary, marginTop: 4 },
   offeredBadge: {
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: '#E5E7EB',
+    backgroundColor: colors.border,
   },
-  offeredBadgeText: { fontSize: 11, fontWeight: '600', color: '#4B5563' },
+  offeredBadgeText: { fontSize: 11, fontWeight: '600', color: colors.textSecondary },
   emptyContainer: { alignItems: 'center', paddingVertical: 60, paddingHorizontal: 24 },
-  emptyText: { fontSize: 16, color: COLORS.textSecondary, textAlign: 'center', marginBottom: 16 },
+  emptyText: { fontSize: 16, color: colors.textSecondary, textAlign: 'center', marginBottom: 16 },
   emptyCtaButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 999,
   },
-  emptyCtaText: { color: '#fff', fontSize: 14, fontWeight: '600' },
+  emptyCtaText: { color: colors.onPrimary, fontSize: 14, fontWeight: '600' },
   modalRoot: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(0,0,0,0.4)' },
   modalSheet: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     padding: 20,
   },
-  modalTitle: { fontSize: 16, fontWeight: '600', color: COLORS.text, marginBottom: 16 },
-  modalLabel: { fontSize: 14, color: COLORS.textSecondary, marginBottom: 8 },
+  modalTitle: { fontSize: 16, fontWeight: '600', color: colors.text, marginBottom: 16 },
+  modalLabel: { fontSize: 14, color: colors.textSecondary, marginBottom: 8 },
   modalInput: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
     minHeight: 96,
     maxHeight: 160,
-    color: COLORS.text,
+    color: colors.text,
     textAlignVertical: 'top',
   },
-  modalCounter: { textAlign: 'right', fontSize: 12, color: COLORS.textSecondary, marginTop: 4 },
+  modalCounter: { textAlign: 'right', fontSize: 12, color: colors.textSecondary, marginTop: 4 },
   modalActions: { flexDirection: 'row', gap: 12, marginTop: 16 },
   modalButton: { flex: 1, paddingVertical: 14, borderRadius: 999, alignItems: 'center' },
-  modalCancel: { borderWidth: 1, borderColor: COLORS.border },
-  modalCancelText: { color: COLORS.text, fontSize: 15, fontWeight: '600' },
-  modalSend: { backgroundColor: COLORS.primary },
-  modalSendText: { color: '#fff', fontSize: 15, fontWeight: '600' },
+  modalCancel: { borderWidth: 1, borderColor: colors.border },
+  modalCancelText: { color: colors.text, fontSize: 15, fontWeight: '600' },
+  modalSend: { backgroundColor: colors.primary },
+  modalSendText: { color: colors.onPrimary, fontSize: 15, fontWeight: '600' },
   modalDisabled: { opacity: 0.6 },
-});
+}));

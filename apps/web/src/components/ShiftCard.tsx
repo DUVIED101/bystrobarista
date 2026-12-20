@@ -17,11 +17,11 @@ export type ShiftEntry = {
 };
 
 const LIFECYCLE_CLASSES: Record<ShiftLifecycleStatus, string> = {
-  open: "bg-success",
-  under_review: "bg-warning",
-  accepted: "bg-primary",
-  in_progress: "bg-[#3498DB]",
-  completed: "bg-ink-secondary",
+  open: "bg-success text-on-accent",
+  under_review: "bg-warning text-on-accent",
+  accepted: "bg-primary text-on-primary",
+  in_progress: "bg-[#3498DB] text-on-accent",
+  completed: "bg-ink-secondary text-surface",
 };
 
 const MAX_PENDING_AVATARS = 3;
@@ -68,7 +68,7 @@ export function ShiftCard({ entry }: { entry: ShiftEntry }): React.JSX.Element {
   return (
     <Link
       href={`/jobs/${job.id}/applicants`}
-      className="mb-3 block rounded-card border border-line bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+      className="mb-3 block rounded-card border border-line bg-surface p-4 shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0 flex-1">
@@ -89,7 +89,7 @@ export function ShiftCard({ entry }: { entry: ShiftEntry }): React.JSX.Element {
           )}
         </div>
         <span
-          className={`shrink-0 rounded-chip px-2 py-1 text-xs font-semibold uppercase text-white ${LIFECYCLE_CLASSES[lifecycle]}`}
+          className={`shrink-0 rounded-chip px-2 py-1 text-xs font-semibold uppercase ${LIFECYCLE_CLASSES[lifecycle]}`}
         >
           {t(`shifts.status.${lifecycle}`)}
         </span>
@@ -108,7 +108,7 @@ export function ShiftCard({ entry }: { entry: ShiftEntry }): React.JSX.Element {
                 className="h-11 w-11 rounded-full object-cover"
               />
             ) : (
-              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+              <div className="flex h-11 w-11 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">
                 {initials(acceptedApp.baristaProfile)}
               </div>
             )}
@@ -142,17 +142,17 @@ export function ShiftCard({ entry }: { entry: ShiftEntry }): React.JSX.Element {
                         64,
                       )}
                       alt=""
-                      className="h-8 w-8 rounded-full border-2 border-white object-cover"
+                      className="h-8 w-8 rounded-full border-2 border-surface object-cover"
                     />
                   ) : (
-                    <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-primary text-xs font-bold text-white">
+                    <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-surface bg-primary text-xs font-bold text-on-primary">
                       {initials(app.baristaProfile)}
                     </div>
                   )}
                 </div>
               ))}
               {pendingApps.length > MAX_PENDING_AVATARS && (
-                <div className="-ml-2.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-bg-secondary text-xs font-semibold">
+                <div className="-ml-2.5 flex h-8 w-8 items-center justify-center rounded-full border-2 border-surface bg-bg-secondary text-xs font-semibold">
                   +{pendingApps.length - MAX_PENDING_AVATARS}
                 </div>
               )}

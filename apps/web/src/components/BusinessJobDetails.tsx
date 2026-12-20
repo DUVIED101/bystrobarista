@@ -147,7 +147,7 @@ export function BusinessJobDetails({
 
   return (
     <div className="mx-auto max-w-2xl pb-16">
-      <div className="rounded-card border border-line bg-white p-4">
+      <div className="rounded-card border border-line bg-surface p-4">
         <h1 className="text-2xl font-bold">{job.title}</h1>
         <p className="mt-1 font-semibold">{job.businessName}</p>
         {job.branchName && (
@@ -160,7 +160,7 @@ export function BusinessJobDetails({
                 key={tag}
                 className={`rounded-chip px-2.5 py-1 text-xs font-medium ${
                   tag === "urgent"
-                    ? "bg-error text-white"
+                    ? "bg-error text-on-accent"
                     : "bg-bg-secondary text-ink"
                 }`}
               >
@@ -207,7 +207,7 @@ export function BusinessJobDetails({
         />
       )}
 
-      <div className="mt-4 rounded-card border border-line bg-white p-4">
+      <div className="mt-4 rounded-card border border-line bg-surface p-4">
         <h2 className={sectionTitle}>{t("businessJobDetails.location")}</h2>
         <p className="text-sm">{job.location.address}</p>
         {job.metroStation && (
@@ -219,7 +219,7 @@ export function BusinessJobDetails({
         )}
       </div>
 
-      <div className="mt-4 rounded-card border border-line bg-white p-4">
+      <div className="mt-4 rounded-card border border-line bg-surface p-4">
         <h2 className={sectionTitle}>{t("businessJobDetails.shiftDetails")}</h2>
         {shift.kind === "permanent" ? (
           <>
@@ -302,7 +302,7 @@ export function BusinessJobDetails({
           )}
       </div>
 
-      <div className="mt-4 rounded-card border border-line bg-white p-4">
+      <div className="mt-4 rounded-card border border-line bg-surface p-4">
         <h2 className={sectionTitle}>{t("businessJobDetails.compensation")}</h2>
         <p className="text-3xl font-bold text-primary">
           {job.compensation.amount.toLocaleString(locale)} ₽
@@ -319,7 +319,7 @@ export function BusinessJobDetails({
       </div>
 
       {job.description && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("businessJobDetails.description")}
           </h2>
@@ -330,7 +330,7 @@ export function BusinessJobDetails({
       )}
 
       {job.requirements && job.requirements.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("businessJobDetails.requirements")}
           </h2>
@@ -343,7 +343,7 @@ export function BusinessJobDetails({
       )}
 
       {job.requiredEquipmentExperience.length > 0 && (
-        <div className="mt-4 rounded-card border border-line bg-white p-4">
+        <div className="mt-4 rounded-card border border-line bg-surface p-4">
           <h2 className={sectionTitle}>
             {t("businessJobDetails.requiredEquipment")}
           </h2>
@@ -355,7 +355,7 @@ export function BusinessJobDetails({
         </div>
       )}
 
-      <div className="mt-4 rounded-card border border-line bg-white p-4">
+      <div className="mt-4 rounded-card border border-line bg-surface p-4">
         <Row
           label={t("businessJobDetails.jobType")}
           value={
@@ -388,7 +388,7 @@ export function BusinessJobDetails({
         {canViewApplicants && (
           <Link
             href={`/jobs/${job.id}/applicants`}
-            className="rounded-card bg-primary px-4 py-2.5 text-center text-sm font-semibold text-white"
+            className="rounded-card bg-primary px-4 py-2.5 text-center text-sm font-semibold text-on-primary"
           >
             {(job.applicationCount ?? 0) > 0
               ? t("businessJobDetails.viewApplicants", {

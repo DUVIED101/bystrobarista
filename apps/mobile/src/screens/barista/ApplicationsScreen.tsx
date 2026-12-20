@@ -1,18 +1,9 @@
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import {
-  View,
-  Text,
-  StyleSheet,
-  SafeAreaView,
-  FlatList,
-  RefreshControl,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, SafeAreaView, FlatList, RefreshControl, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { TFunction } from 'i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ApplicationService } from '@bystrobarista/core/services/ApplicationService';
 import { ChatService } from '@bystrobarista/core/services/ChatService';
 import { EmploymentService } from '@bystrobarista/core/services/EmploymentService';
@@ -24,6 +15,8 @@ import type { Application, ApplicationStatus } from '@bystrobarista/core/types/a
 import type { ConversationId } from '@bystrobarista/core/types/chat';
 import type { Employment } from '@bystrobarista/core/types/employment';
 import type { UserId } from '@bystrobarista/core/types/ids';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type BaristaStackParamList = {
   JobFeed: undefined;
@@ -38,7 +31,7 @@ type Props = {
   navigation: NativeStackNavigationProp<BaristaStackParamList, 'Applications'>;
 };
 
-const getStatusColor = (status: ApplicationStatus): string => {
+const getStatusColor = (status: ApplicationStatus, colors: ThemeColors): string => {
   switch (status) {
     case 'accepted':
       return '#10B981';
@@ -51,7 +44,7 @@ const getStatusColor = (status: ApplicationStatus): string => {
     case 'expired':
       return '#6B7280';
     default:
-      return COLORS.textSecondary;
+      return colors.textSecondary;
   }
 };
 
@@ -84,8 +77,10 @@ const ApplicationItem = React.memo<{
   canBaristaWrite: boolean;
 }>(({ application, onPress, onChatPress, unreadCount, canBaristaWrite }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
-  const statusColor = getStatusColor(application.status);
+  const statusColor = getStatusColor(application.status, colors);
   const statusText = getStatusText(application.status, t);
 
   const handlePress = useCallback(() => onPress(application), [onPress, application]);
@@ -154,6 +149,8 @@ const ApplicationItem = React.memo<{
 
 export const ApplicationsScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const user = useAuthStore(state => state.user);
   const masterDetail = useMasterDetail();
 
@@ -328,7 +325,7 @@ export const ApplicationsScreen: React.FC<Props> = ({ navigation }) => {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor={COLORS.primary}
+            tintColor={colors.primary}
           />
         }
       />
@@ -336,19 +333,19 @@ export const ApplicationsScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   skeletonList: {
     padding: 16,
   },
   skeletonRow: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     padding: 16,
     marginBottom: 12,
   },
@@ -358,24 +355,24 @@ const styles = StyleSheet.create({
   header: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   listContent: {
     padding: 16,
   },
   applicationCard: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   applicationHeader: {
     flexDirection: 'row',
@@ -387,7 +384,7 @@ const styles = StyleSheet.create({
   jobTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
   },
   statusBadge: {
@@ -398,27 +395,27 @@ const styles = StyleSheet.create({
   statusText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onAccent,
   },
   businessName: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   branchName: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 4,
   },
   compensation: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
     marginBottom: 8,
   },
   appliedDate: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   emptyContainer: {
     alignItems: 'center',
@@ -427,12 +424,12 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
@@ -445,24 +442,24 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
   },
   chatButtonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   chatButtonDisabled: {
-    borderColor: '#D1D5DB',
-    backgroundColor: '#F3F4F6',
+    borderColor: colors.border,
+    backgroundColor: colors.backgroundSecondary,
   },
   chatButtonTextDisabled: {
-    color: '#9CA3AF',
+    color: colors.textSecondary,
   },
   waitForBusinessHint: {
     marginTop: 6,
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
   unreadBadge: {
@@ -477,8 +474,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   unreadBadgeText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 12,
     fontWeight: '600',
   },
-});
+}));

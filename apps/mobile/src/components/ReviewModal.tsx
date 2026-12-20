@@ -5,13 +5,11 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
   ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
-} from "react-native";
+} from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ReviewService } from '@bystrobarista/core/services/ReviewService';
 import type { ApplicationId, UserId } from '@bystrobarista/core/types/ids';
 import type { ApplicationReview, RaterRole, StarRating } from '@bystrobarista/core/types/review';
@@ -19,6 +17,7 @@ import { clampToEffectiveLength, effectiveTextLength } from '../utils/textLength
 import { handleApiError } from '../utils/handleApiError';
 import { isAccountBlocked } from '@bystrobarista/core/utils/errorHandler';
 import { showErrorToast } from '../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 const MAX_COMMENT_LENGTH = 500;
 
@@ -40,6 +39,8 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
   onSkip,
 }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [rating, setRating] = useState<StarRating | 0>(0);
   const [comment, setComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -120,7 +121,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
             value={comment}
             onChangeText={text => setComment(clampToEffectiveLength(text, MAX_COMMENT_LENGTH))}
             placeholder={t('reviews.modal.commentPlaceholder')}
-            placeholderTextColor={COLORS.textSecondary}
+            placeholderTextColor={colors.textSecondary}
             style={styles.input}
             multiline
             textAlignVertical="top"
@@ -135,7 +136,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
             onPress={handleSubmit}
             disabled={rating === 0 || isSubmitting}>
             {isSubmitting ? (
-              <ActivityIndicator color="#fff" />
+              <ActivityIndicator color={colors.onPrimary} />
             ) : (
               <Text style={styles.submitText}>{t('reviews.modal.submit')}</Text>
             )}
@@ -150,14 +151,14 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.4)',
     justifyContent: 'flex-end',
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     padding: 20,
@@ -166,12 +167,12 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 6,
   },
   subtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 16,
   },
   starsRow: {
@@ -185,31 +186,31 @@ const styles = StyleSheet.create({
   },
   star: {
     fontSize: 36,
-    color: COLORS.border,
+    color: colors.border,
   },
   starFilled: {
-    color: COLORS.warning,
+    color: colors.warning,
   },
   input: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     minHeight: 80,
     maxHeight: 180,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
   },
   counter: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'right',
     marginTop: 6,
     marginBottom: 16,
   },
   submitButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 14,
     borderRadius: 999,
     alignItems: 'center',
@@ -218,7 +219,7 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   submitText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -229,6 +230,6 @@ const styles = StyleSheet.create({
   },
   skipText: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
-});
+}));

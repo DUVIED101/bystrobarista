@@ -1,17 +1,8 @@
 import React, { useState, useCallback } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
-import {
-  View,
-  Text,
-  StyleSheet,
-  SafeAreaView,
-  FlatList,
-  RefreshControl,
-  TouchableOpacity,
-} from 'react-native';
+import { View, Text, SafeAreaView, FlatList, RefreshControl, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import {
   ApplicationService,
   type CompletedShiftEntry,
@@ -22,6 +13,7 @@ import { StarRow } from '../../components/StarRow';
 import { ReviewModal } from '../../components/ReviewModal';
 import { Skeleton } from '../../components/Skeleton';
 import type { ApplicationId, UserId } from '@bystrobarista/core/types/ids';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type ShiftHistoryStackParamList = {
   ShiftHistory: undefined;
@@ -51,6 +43,7 @@ const ShiftHistoryCard = React.memo<{
   onRateBusiness: (entry: CompletedShiftEntry) => void;
 }>(({ entry, onPress, onRateBusiness }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
   const handlePress = useCallback(() => onPress(entry), [onPress, entry]);
   const handleRate = useCallback(() => onRateBusiness(entry), [onRateBusiness, entry]);
@@ -124,6 +117,8 @@ const ShiftHistoryCard = React.memo<{
 
 export const ShiftHistoryScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const userId = useAuthStore(s => s.user?.id) as UserId | undefined;
   const [entries, setEntries] = useState<CompletedShiftEntry[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -221,7 +216,7 @@ export const ShiftHistoryScreen: React.FC<Props> = ({ navigation }) => {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor={COLORS.primary}
+            tintColor={colors.primary}
           />
         }
       />
@@ -243,19 +238,19 @@ export const ShiftHistoryScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   skeletonList: {
     padding: 16,
   },
   skeletonCard: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     padding: 16,
     marginBottom: 12,
   },
@@ -266,12 +261,12 @@ const styles = StyleSheet.create({
     padding: 16,
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   headerRow: {
     flexDirection: 'row',
@@ -282,23 +277,23 @@ const styles = StyleSheet.create({
   businessName: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
     marginRight: 8,
   },
   hours: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   subtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 4,
   },
   range: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   reviewRow: {
@@ -307,7 +302,7 @@ const styles = StyleSheet.create({
   },
   noReview: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontStyle: 'italic',
   },
   ownReviewRow: {
@@ -318,7 +313,7 @@ const styles = StyleSheet.create({
   },
   ownReviewLabel: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   rateButton: {
     marginTop: 10,
@@ -326,13 +321,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     alignItems: 'center',
   },
   rateButtonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   emptyContainer: {
     alignItems: 'center',
@@ -340,8 +335,8 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
-});
+}));

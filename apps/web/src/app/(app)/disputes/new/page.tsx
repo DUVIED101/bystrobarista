@@ -33,9 +33,9 @@ const BUSINESS_CATEGORIES = [
 const SEVERITIES = ["warning", "serious", "critical"] as const;
 
 const SEVERITY_SELECTED: Record<string, string> = {
-  warning: "border-[#F59E0B] bg-[#F59E0B] text-white",
-  serious: "border-[#FF8C00] bg-[#FF8C00] text-white",
-  critical: "border-[#EF4444] bg-[#EF4444] text-white",
+  warning: "border-[#F59E0B] bg-[#F59E0B] text-on-accent",
+  serious: "border-[#FF8C00] bg-[#FF8C00] text-on-accent",
+  critical: "border-[#EF4444] bg-[#EF4444] text-on-accent",
 };
 
 function DisputeForm(): React.JSX.Element {
@@ -125,8 +125,8 @@ function DisputeForm(): React.JSX.Element {
               aria-pressed={selected.includes(code)}
               className={`rounded-chip border px-3 py-1.5 text-sm ${
                 selected.includes(code)
-                  ? "border-primary bg-primary text-white"
-                  : "border-line bg-white text-ink"
+                  ? "border-primary bg-primary text-on-primary"
+                  : "border-line bg-surface text-ink"
               }`}
             >
               {t(`disputes.category.${code}`)}
@@ -149,7 +149,7 @@ function DisputeForm(): React.JSX.Element {
               className={`rounded-chip border px-3 py-1.5 text-sm ${
                 severity === code
                   ? SEVERITY_SELECTED[code]
-                  : "border-line bg-white text-ink"
+                  : "border-line bg-surface text-ink"
               }`}
             >
               {t(`disputes.severity.${code}`)}
@@ -185,7 +185,7 @@ function DisputeForm(): React.JSX.Element {
         type="button"
         onClick={() => void handleSubmit()}
         disabled={!canSubmit}
-        className="w-full rounded-card bg-primary px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+        className="w-full rounded-card bg-primary px-4 py-3 text-sm font-semibold text-on-primary disabled:opacity-50"
       >
         {t("disputes.submit")}
       </button>

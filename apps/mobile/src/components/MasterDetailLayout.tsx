@@ -3,7 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useResponsiveLayout } from '../hooks/useResponsiveLayout';
 import { MasterDetailContext, type MasterDetailContextValue } from './MasterDetailContext';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { makeStyles } from '../theme/ThemeContext';
 
 type RenderArg = { selectedId: string | null; select: (id: string | null) => void };
 
@@ -39,6 +39,7 @@ export const MasterDetailLayout: React.FC<Props> = ({
   minMasterWidth = DEFAULT_MIN,
   maxMasterWidth = DEFAULT_MAX,
 }) => {
+  const styles = useStyles();
   const { width, isTablet } = useResponsiveLayout();
   const [selectedId, setSelectedId] = useState<string | null>(null);
 
@@ -104,15 +105,15 @@ export const MasterDetailLayout: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   flex: { flex: 1 },
-  row: { flex: 1, flexDirection: 'row', backgroundColor: COLORS.background },
+  row: { flex: 1, flexDirection: 'row', backgroundColor: colors.background },
   master: {
     borderRightWidth: StyleSheet.hairlineWidth,
-    borderRightColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderRightColor: colors.border,
+    backgroundColor: colors.background,
   },
-  detail: { flex: 1, backgroundColor: COLORS.background },
+  detail: { flex: 1, backgroundColor: colors.background },
   placeholderWrap: {
     flex: 1,
     alignItems: 'center',
@@ -120,8 +121,8 @@ const styles = StyleSheet.create({
     padding: 24,
   },
   placeholderText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 16,
     textAlign: 'center',
   },
-});
+}));

@@ -60,7 +60,7 @@ function MonthYearSelect({
           onChange={(e) =>
             onChange(e.target.value ? Number(e.target.value) : null, year)
           }
-          className={`flex-1 rounded-input border ${border} bg-white px-2 py-2 text-sm outline-none focus:border-primary`}
+          className={`flex-1 rounded-input border ${border} bg-surface px-2 py-2 text-sm outline-none focus:border-primary`}
         >
           <option value="" />
           {Array.from({ length: 12 }, (_, i) => i + 1).map((m) => (
@@ -74,7 +74,7 @@ function MonthYearSelect({
           onChange={(e) =>
             onChange(month, e.target.value ? Number(e.target.value) : null)
           }
-          className={`w-24 rounded-input border ${border} bg-white px-2 py-2 text-sm outline-none focus:border-primary`}
+          className={`w-24 rounded-input border ${border} bg-surface px-2 py-2 text-sm outline-none focus:border-primary`}
         >
           <option value="" />
           {years.map((y) => (
@@ -133,7 +133,7 @@ export function WorkExperienceEditor({
             key={draft.id ?? `draft-${index}`}
             className={`rounded-card border ${
               entryErrors.length > 0 ? "border-error" : "border-line"
-            } bg-white p-4`}
+            } bg-surface p-4`}
           >
             <div className="flex flex-col gap-3">
               <label className="flex flex-col gap-1">

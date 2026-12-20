@@ -341,7 +341,7 @@ export function SocialAuthButtons({
             disabled={locked || gsi === "loading"}
             aria-label={t("auth.social.googleLabel")}
             title={t("auth.social.googleLabel")}
-            className={`${buttonBase} border border-line bg-white text-ink`}
+            className={`${buttonBase} border border-line bg-surface text-ink`}
           >
             {busy === "google" ? (
               <Spinner light={false} />

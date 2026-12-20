@@ -1,13 +1,13 @@
-import React, { useEffect } from 'react';
-import { NavigationContainer } from '@react-navigation/native';
-import { View, ActivityIndicator, StyleSheet } from 'react-native';
+import React, { useEffect, useMemo } from 'react';
+import { DarkTheme, DefaultTheme, NavigationContainer } from '@react-navigation/native';
+import { View, ActivityIndicator } from 'react-native';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { AuthStack } from './AuthStack';
 import { MainTabs } from './MainTabs';
 import { flushPendingPushPayload, navigationRef } from './navigationRef';
 import { BootstrapStack } from './BootstrapStack';
 import { ConnectionErrorScreen } from '../screens/auth/ConnectionErrorScreen';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { makeStyles, useTheme } from '../theme/ThemeContext';
 import { ErrorBoundary } from '../components/ErrorBoundary';
 import { ErrorToast } from '../components/ErrorToast';
 import { AppUpdateBanner } from '../components/AppUpdateBanner';
@@ -24,6 +24,22 @@ export const AppNavigator: React.FC = () => {
   const isSignedIn = isAuthenticated && Boolean(user?.consentAcceptedAt);
   const appUpdate = useAppUpdatePrompt(isSignedIn);
   const isWhatsNewShowing = useWhatsNewStore(s => s.status === 'visible');
+  const { theme, colors } = useTheme();
+  const styles = useStyles();
+  const navigationTheme = useMemo(() => {
+    const base = theme === 'dark' ? DarkTheme : DefaultTheme;
+    return {
+      ...base,
+      colors: {
+        ...base.colors,
+        primary: colors.primary,
+        background: colors.background,
+        card: colors.background,
+        text: colors.text,
+        border: colors.border,
+      },
+    };
+  }, [theme, colors]);
 
   useEffect(() => {
     initialize();
@@ -32,7 +48,7 @@ export const AppNavigator: React.FC = () => {
   if (isLoading) {
     return (
       <View style={styles.loadingContainer}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
+        <ActivityIndicator size="large" color={colors.primary} />
       </View>
     );
   }
@@ -60,7 +76,10 @@ export const AppNavigator: React.FC = () => {
   };
 
   return (
-    <NavigationContainer ref={navigationRef} onReady={flushPendingPushPayload}>
+    <NavigationContainer
+      ref={navigationRef}
+      theme={navigationTheme}
+      onReady={flushPendingPushPayload}>
       <ErrorBoundary>{renderRoot()}</ErrorBoundary>
       <ErrorToast />
       <AppUpdateBanner
@@ -72,11 +91,11 @@ export const AppNavigator: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   loadingContainer: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
-});
+}));

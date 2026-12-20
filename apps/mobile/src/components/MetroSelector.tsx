@@ -5,7 +5,6 @@ import {
   TextInput,
   SectionList,
   TouchableOpacity,
-  StyleSheet,
   Modal,
   Pressable,
 } from 'react-native';
@@ -13,7 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { MetroService, type MetroStation } from '@bystrobarista/core/utils/metro';
 import { getCityLabel, type CityCode } from '@bystrobarista/core/types/city';
 import type { GeoPoint } from '@bystrobarista/core/types/business';
-import { COLORS } from '@bystrobarista/core/config/constants';
+import { makeStyles } from '../theme/ThemeContext';
 
 const NEARBY_LIMIT = 5;
 
@@ -50,6 +49,7 @@ type MetroSelectorProps = SingleMetroSelectorProps | MultiMetroSelectorProps;
 
 export const MetroSelector: React.FC<MetroSelectorProps> = props => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
   const {
     placeholder = t('metro.placeholderSingle'),
     error,
@@ -309,30 +309,30 @@ export const MetroSelector: React.FC<MetroSelectorProps> = props => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     position: 'relative',
   },
   selector: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 999,
     paddingVertical: 8,
     paddingHorizontal: 16,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   selectorError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   selectorDisabled: {
     opacity: 0.6,
   },
   selectorText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   placeholder: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   clearButton: {
     position: 'absolute',
@@ -345,10 +345,10 @@ const styles = StyleSheet.create({
   },
   clearButtonText: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   errorText: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 12,
     marginTop: 4,
   },
@@ -358,7 +358,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   modalContent: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 20,
     borderTopRightRadius: 20,
     height: '80%',
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#eee',
+    borderBottomColor: colors.backgroundSecondary,
   },
   modalTitleBlock: {
     flex: 1,
@@ -378,23 +378,25 @@ const styles = StyleSheet.create({
   modalTitle: {
     fontSize: 18,
     fontWeight: '600',
+    color: colors.text,
   },
   modalSubtitle: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   closeButton: {
     fontSize: 24,
-    color: '#999',
+    color: colors.textSecondary,
   },
   searchInput: {
     margin: 16,
     padding: 12,
     borderWidth: 1,
-    borderColor: '#ddd',
+    borderColor: colors.border,
     borderRadius: 12,
     fontSize: 16,
+    color: colors.text,
   },
   stationList: {
     flex: 1,
@@ -404,7 +406,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: '#f0f0f0',
+    borderBottomColor: colors.backgroundSecondary,
   },
   anyOptionRow: {
     flexDirection: 'row',
@@ -414,17 +416,17 @@ const styles = StyleSheet.create({
     marginHorizontal: 16,
     marginBottom: 8,
     borderRadius: 12,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   anyOptionRowSelected: {
     backgroundColor: 'rgba(139, 69, 19, 0.08)',
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
   },
   anyOptionIcon: {
     fontSize: 18,
-    color: COLORS.primary,
+    color: colors.primary,
     marginRight: 12,
   },
   anyOptionTextWrap: {
@@ -433,11 +435,11 @@ const styles = StyleSheet.create({
   anyOptionTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   anyOptionSubtitle: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   lineIndicator: {
@@ -452,11 +454,12 @@ const styles = StyleSheet.create({
   stationName: {
     fontSize: 16,
     fontWeight: '500',
+    color: colors.text,
     marginBottom: 4,
   },
   stationLine: {
     fontSize: 14,
-    color: '#666',
+    color: colors.textSecondary,
   },
   stationMetaRow: {
     flexDirection: 'row',
@@ -465,19 +468,19 @@ const styles = StyleSheet.create({
   },
   stationDistance: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginLeft: 8,
   },
   sectionHeader: {
     paddingHorizontal: 16,
     paddingTop: 16,
     paddingBottom: 8,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   sectionHeaderText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   emptyContainer: {
     padding: 40,
@@ -485,29 +488,29 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: '#999',
+    color: colors.textSecondary,
   },
   checkmark: {
     fontSize: 20,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
     marginLeft: 8,
   },
   doneButtonContainer: {
     padding: 16,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderTopColor: colors.border,
+    backgroundColor: colors.surface,
   },
   doneButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     padding: 16,
     borderRadius: 999,
     alignItems: 'center',
   },
   doneButtonText: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
-});
+}));

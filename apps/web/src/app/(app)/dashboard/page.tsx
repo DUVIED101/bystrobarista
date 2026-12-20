@@ -47,13 +47,15 @@ const LIFECYCLE_TABS: Array<ShiftLifecycleStatus | "all"> = [
 const pill = (active: boolean): string =>
   `flex items-center gap-1.5 whitespace-nowrap rounded-full border px-3 py-1.5 text-sm font-medium ${
     active
-      ? "border-primary bg-primary text-white"
-      : "border-line bg-white text-ink"
+      ? "border-primary bg-primary text-on-primary"
+      : "border-line bg-surface text-ink"
   }`;
 
 const countBadge = (active: boolean): string =>
   `rounded-full px-1.5 text-xs font-semibold ${
-    active ? "bg-white/25 text-white" : "bg-bg-secondary text-ink-secondary"
+    active
+      ? "bg-on-primary/25 text-on-primary"
+      : "bg-bg-secondary text-ink-secondary"
   }`;
 
 // Web port of mobile's BusinessHomeScreen: jobs tab (status pills + archive
@@ -216,7 +218,7 @@ export default function DashboardPage(): React.JSX.Element {
         <Link
           href="/profile"
           data-tour="business.createCta"
-          className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-white"
+          className="mt-4 inline-block rounded-card bg-primary px-5 py-2.5 text-sm font-semibold text-on-primary"
         >
           {t("businessGate.cta")}
         </Link>
@@ -237,7 +239,7 @@ export default function DashboardPage(): React.JSX.Element {
         <Link
           href="/jobs/new"
           data-tour="business.addJob"
-          className="rounded-card bg-primary px-4 py-2 text-sm font-semibold text-white"
+          className="rounded-card bg-primary px-4 py-2 text-sm font-semibold text-on-primary"
         >
           {t("manageJobs.create")}
         </Link>
@@ -245,7 +247,7 @@ export default function DashboardPage(): React.JSX.Element {
 
       <div
         data-tour="business.tabs"
-        className="mb-4 flex rounded-card border border-line bg-white p-1"
+        className="mb-4 flex rounded-card border border-line bg-surface p-1"
       >
         {(["jobs", "shifts", "staff"] as const).map((tab) => (
           <button
@@ -253,7 +255,9 @@ export default function DashboardPage(): React.JSX.Element {
             type="button"
             onClick={() => setActiveTab(tab)}
             className={`flex-1 rounded-input py-2 text-sm font-semibold ${
-              activeTab === tab ? "bg-primary text-white" : "text-ink-secondary"
+              activeTab === tab
+                ? "bg-primary text-on-primary"
+                : "text-ink-secondary"
             }`}
           >
             {t(`business.tabs.${tab}`)}

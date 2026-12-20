@@ -1,18 +1,12 @@
 import React, { useCallback, useEffect, useRef } from 'react';
-import {
-  Animated,
-  PanResponder,
-  StyleSheet,
-  Text,
-  TouchableWithoutFeedback,
-  View,
-} from 'react-native';
+import { Animated, PanResponder, Text, TouchableWithoutFeedback, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { useToastStore } from '../stores/toastStore';
 import { dispatchPayload } from '../navigation/navigationRef';
 import type { Notification, NotificationKind } from '@bystrobarista/core/types/notification';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 const AUTO_DISMISS_MS = 4000;
 const SLIDE_IN_MS = 220;
@@ -67,6 +61,8 @@ type ToastCardProps = {
 };
 
 const ToastCard = React.memo<ToastCardProps>(({ notification, onDismiss }) => {
+  const styles = useStyles();
+  const colors = useThemeColors();
   const insets = useSafeAreaInsets();
   const topInset = Math.max(insets.top, 12);
   const translateY = useRef(new Animated.Value(-160)).current;
@@ -131,7 +127,7 @@ const ToastCard = React.memo<ToastCardProps>(({ notification, onDismiss }) => {
             <MaterialCommunityIcons
               name={ICON_BY_KIND[notification.kind]}
               size={22}
-              color={COLORS.primary}
+              color={colors.primary}
             />
           </View>
           <View style={styles.body}>
@@ -161,7 +157,7 @@ export const InAppToast: React.FC = () => {
   return <ToastCard key={current.id} notification={current} onDismiss={dismiss} />;
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   absolute: {
     position: 'absolute',
     left: 0,
@@ -171,15 +167,15 @@ const styles = StyleSheet.create({
   },
   card: {
     marginHorizontal: 12,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: RADII.card,
     paddingVertical: 12,
     paddingHorizontal: 14,
     flexDirection: 'row',
     alignItems: 'center',
     borderWidth: 1,
-    borderColor: COLORS.primary,
-    shadowColor: '#000',
+    borderColor: colors.primary,
+    shadowColor: colors.shadow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.16,
     shadowRadius: 12,
@@ -188,7 +184,7 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
@@ -199,11 +195,11 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 15,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 2,
   },
   bodyText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
   },
-});
+}));

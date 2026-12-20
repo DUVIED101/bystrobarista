@@ -4,7 +4,6 @@ import {
   Text,
   TextInput,
   TouchableOpacity,
-  StyleSheet,
   Alert,
   ScrollView,
   ActivityIndicator,
@@ -14,12 +13,13 @@ import {
 import { useTranslation } from 'react-i18next';
 import { useHeaderHeight } from '@react-navigation/elements';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ApplicationService } from '@bystrobarista/core/services/ApplicationService';
 import type { ApplicationId } from '@bystrobarista/core/types/ids';
 import { showErrorToast } from '../../stores/errorToastStore';
 import { handleApiError } from '../../utils/handleApiError';
 import { isAccountBlocked } from '@bystrobarista/core/utils/errorHandler';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type DisputeCategory =
   | 'no_show'
@@ -63,6 +63,8 @@ export const DisputeFormScreen: React.FC<Props> = ({ route, navigation }) => {
   const applicationId = route.params.applicationId as ApplicationId;
   const role = route.params.role;
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const headerHeight = useHeaderHeight();
   const [categories, setCategories] = useState<DisputeCategory[]>([]);
   const [severity, setSeverity] = useState<DisputeSeverity | null>(null);
@@ -141,7 +143,7 @@ export const DisputeFormScreen: React.FC<Props> = ({ route, navigation }) => {
           {SEVERITIES.map(s => (
             <TouchableOpacity
               key={s}
-              style={[styles.chip, severity === s && styles.chipSelected, severityStyle(s)]}
+              style={[styles.chip, severity === s && styles.chipSelected, severityStyle(s, colors)]}
               onPress={() => setSeverity(s)}
               accessibilityLabel={t(`disputes.severity.${s}`)}>
               <Text style={[styles.chipText, severity === s && styles.chipTextSelected]}>
@@ -157,7 +159,7 @@ export const DisputeFormScreen: React.FC<Props> = ({ route, navigation }) => {
           value={description}
           onChangeText={setDescription}
           placeholder={t('disputes.descriptionPlaceholder')}
-          placeholderTextColor={COLORS.textSecondary}
+          placeholderTextColor={colors.textSecondary}
           multiline
           numberOfLines={6}
           maxLength={2000}
@@ -167,7 +169,7 @@ export const DisputeFormScreen: React.FC<Props> = ({ route, navigation }) => {
         <Text style={styles.charCount}>{description.length}/2000</Text>
 
         {busy ? (
-          <ActivityIndicator color={COLORS.primary} style={styles.spinner} />
+          <ActivityIndicator color={colors.primary} style={styles.spinner} />
         ) : (
           <TouchableOpacity
             style={[styles.submitBtn, !canSubmit && styles.submitBtnDisabled]}
@@ -182,48 +184,48 @@ export const DisputeFormScreen: React.FC<Props> = ({ route, navigation }) => {
   );
 };
 
-const severityStyle = (s: DisputeSeverity) => {
-  if (s === 'critical') return { borderColor: COLORS.error };
+const severityStyle = (s: DisputeSeverity, colors: ThemeColors) => {
+  if (s === 'critical') return { borderColor: colors.error };
   if (s === 'serious') return { borderColor: '#FF8C00' };
   return {};
 };
 
-const styles = StyleSheet.create({
-  flex: { flex: 1, backgroundColor: COLORS.background },
-  container: { flexGrow: 1, padding: 24, backgroundColor: COLORS.background },
-  title: { fontSize: 22, fontWeight: '700', color: COLORS.text, marginBottom: 8 },
-  intro: { fontSize: 14, color: COLORS.textSecondary, lineHeight: 20, marginBottom: 24 },
-  label: { fontSize: 14, fontWeight: '600', color: COLORS.text, marginBottom: 8 },
+const useStyles = makeStyles(colors => ({
+  flex: { flex: 1, backgroundColor: colors.background },
+  container: { flexGrow: 1, padding: 24, backgroundColor: colors.background },
+  title: { fontSize: 22, fontWeight: '700', color: colors.text, marginBottom: 8 },
+  intro: { fontSize: 14, color: colors.textSecondary, lineHeight: 20, marginBottom: 24 },
+  label: { fontSize: 14, fontWeight: '600', color: colors.text, marginBottom: 8 },
   chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 20 },
   chip: {
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: 20,
     borderWidth: 1.5,
-    borderColor: COLORS.border ?? '#E0E0E0',
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
-  chipSelected: { backgroundColor: COLORS.primary, borderColor: COLORS.primary },
-  chipText: { fontSize: 13, color: COLORS.text },
-  chipTextSelected: { color: '#fff', fontWeight: '600' },
+  chipSelected: { backgroundColor: colors.primary, borderColor: colors.primary },
+  chipText: { fontSize: 13, color: colors.text },
+  chipTextSelected: { color: colors.onPrimary, fontWeight: '600' },
   textArea: {
     borderWidth: 1,
-    borderColor: COLORS.border ?? '#E0E0E0',
+    borderColor: colors.border,
     borderRadius: 10,
     padding: 12,
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     minHeight: 120,
     marginBottom: 4,
   },
-  charCount: { fontSize: 12, color: COLORS.textSecondary, alignSelf: 'flex-end', marginBottom: 24 },
+  charCount: { fontSize: 12, color: colors.textSecondary, alignSelf: 'flex-end', marginBottom: 24 },
   spinner: { marginVertical: 16 },
   submitBtn: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 14,
     borderRadius: 12,
     alignItems: 'center',
   },
   submitBtnDisabled: { opacity: 0.5 },
-  submitBtnText: { color: '#fff', fontSize: 15, fontWeight: '700' },
-});
+  submitBtnText: { color: colors.onPrimary, fontSize: 15, fontWeight: '700' },
+}));

@@ -116,7 +116,7 @@ export default function ApplicationsPage(): React.JSX.Element {
           return (
             <div
               key={application.id}
-              className="mb-3 rounded-card border border-line bg-white p-4"
+              className="mb-3 rounded-card border border-line bg-surface p-4"
             >
               <div className="mb-1 flex items-start justify-between gap-2">
                 <Link
@@ -126,7 +126,7 @@ export default function ApplicationsPage(): React.JSX.Element {
                   {application.job?.title ?? t("applications.fallbackJob")}
                 </Link>
                 <span
-                  className={`shrink-0 rounded-chip px-2 py-1 text-xs font-semibold text-white ${
+                  className={`shrink-0 rounded-chip px-2 py-1 text-xs font-semibold text-on-accent ${
                     application.employment
                       ? EMPLOYMENT_BADGE[application.employment.status]
                       : APPLICATION_BADGE[application.status]
@@ -169,7 +169,7 @@ export default function ApplicationsPage(): React.JSX.Element {
                   >
                     {t("applications.messageBusiness")}
                     {unread > 0 && (
-                      <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1 text-xs font-bold text-white">
+                      <span className="absolute -right-2 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-error px-1 text-xs font-bold text-on-accent">
                         {unread}
                       </span>
                     )}

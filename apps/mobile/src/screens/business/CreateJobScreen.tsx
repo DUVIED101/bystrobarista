@@ -17,12 +17,7 @@ import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { BottomTabNavigationProp } from '@react-navigation/bottom-tabs';
 import type { RouteProp } from '@react-navigation/native';
-import {
-  COLORS,
-  EQUIPMENT_TYPES,
-  RADII,
-  SHOW_PLATFORM_FEE,
-} from '@bystrobarista/core/config/constants';
+import { EQUIPMENT_TYPES, RADII, SHOW_PLATFORM_FEE } from '@bystrobarista/core/config/constants';
 import { parseSchedulePattern } from '@bystrobarista/core/config/schedulePatterns';
 import { JobService } from '@bystrobarista/core/services/JobService';
 import { BusinessService } from '@bystrobarista/core/services/BusinessService';
@@ -50,6 +45,7 @@ import { clampToEffectiveLength } from '../../utils/textLength';
 import { jobMinDate, jobMaxDate, clampDate } from '../../utils/dateRanges';
 import { computeShiftHours } from '@bystrobarista/core/utils/shiftHours';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
+import { makeStyles, useTheme } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<BusinessStackParamList, 'CreateJob' | 'EditJob'>;
@@ -113,6 +109,8 @@ const sanitizePercentInput = (input: string): string => {
 
 export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const { theme, colors } = useTheme();
   const scrollRef = useRef<ScrollView>(null);
   const user = useAuthStore(s => s.user);
 
@@ -676,7 +674,7 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -887,8 +885,7 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
                 value={clampDate(startDate ?? new Date(), jobMinDate(), jobMaxDate())}
                 mode="date"
                 display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                themeVariant="light"
-                textColor="#000000"
+                themeVariant={theme}
                 minimumDate={jobMinDate()}
                 maximumDate={jobMaxDate()}
                 onChange={(_event, selectedDate) => {
@@ -980,8 +977,7 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
                         mode="time"
                         is24Hour={true}
                         display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-                        themeVariant="light"
-                        textColor="#000000"
+                        themeVariant={theme}
                         onChange={(_event, selectedTime) => {
                           if (!selectedTime) return;
                           setScheduleStartTime(selectedTime);
@@ -1026,8 +1022,7 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
                         mode="time"
                         is24Hour={true}
                         display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-                        themeVariant="light"
-                        textColor="#000000"
+                        themeVariant={theme}
                         onChange={(_event, selectedTime) => {
                           if (!selectedTime) return;
                           setScheduleEndTime(selectedTime);
@@ -1070,8 +1065,7 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
                     )}
                     mode="date"
                     display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                    themeVariant="light"
-                    textColor="#000000"
+                    themeVariant={theme}
                     minimumDate={startDate ?? new Date()}
                     maximumDate={jobMaxDate()}
                     onChange={(_event, selectedDate) => {
@@ -1105,8 +1099,7 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
                         mode="time"
                         is24Hour={true}
                         display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-                        themeVariant="light"
-                        textColor="#000000"
+                        themeVariant={theme}
                         onChange={(_event, selectedTime) => {
                           if (!selectedTime) return;
                           setStartTime(selectedTime);
@@ -1157,8 +1150,7 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
                         mode="time"
                         is24Hour={true}
                         display={Platform.OS === 'ios' ? 'spinner' : 'default'}
-                        themeVariant="light"
-                        textColor="#000000"
+                        themeVariant={theme}
                         onChange={(_event, selectedTime) => {
                           if (!selectedTime) return;
                           const isSingleDay =
@@ -1198,7 +1190,7 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
                 <Switch
                   value={isRecurring}
                   onValueChange={setIsRecurring}
-                  trackColor={{ false: COLORS.border, true: COLORS.primary }}
+                  trackColor={{ false: colors.border, true: colors.primary }}
                 />
               </View>
 
@@ -1410,7 +1402,7 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
             pointerEvents="none"
           />
           {isSaving ? (
-            <ActivityIndicator color="#fff" />
+            <ActivityIndicator color={colors.onPrimary} />
           ) : (
             <Text style={styles.saveButtonText}>
               {isEditMode ? t('createJob.actionSave') : t('createJob.actionCreate')}
@@ -1422,10 +1414,10 @@ export const CreateJobScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   loadingContainer: {
     flex: 1,
@@ -1441,24 +1433,24 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: 24,
   },
   emptyCta: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 14,
     borderRadius: RADII.card,
     alignItems: 'center',
   },
   emptyCtaText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -1468,34 +1460,35 @@ const styles = StyleSheet.create({
   section: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 16,
   },
   label: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   required: {
-    color: COLORS.error,
+    color: colors.error,
   },
   input: {
+    color: colors.text,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: RADII.input,
     padding: 12,
     fontSize: 16,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     marginBottom: 8,
   },
   inputError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   textArea: {
     minHeight: 100,
@@ -1503,12 +1496,12 @@ const styles = StyleSheet.create({
     textAlignVertical: 'top',
   },
   errorText: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 12,
     marginTop: 4,
   },
   helperText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 12,
     marginTop: -4,
     marginBottom: 8,
@@ -1518,24 +1511,24 @@ const styles = StyleSheet.create({
     borderRadius: RADII.pill,
     overflow: 'hidden',
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.backgroundSecondary,
+    borderColor: colors.border,
+    backgroundColor: colors.backgroundSecondary,
   },
   segmentButton: {
     flex: 1,
     paddingVertical: 12,
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   segmentButtonActive: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   segmentButtonText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   segmentButtonTextActive: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   branchList: {
@@ -1545,19 +1538,19 @@ const styles = StyleSheet.create({
     padding: 12,
     borderRadius: RADII.input,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   branchOptionSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   branchOptionText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   branchOptionTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   requirementRow: {
@@ -1585,7 +1578,7 @@ const styles = StyleSheet.create({
   schedulePatternSlash: {
     fontSize: 20,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   schedulePatternSpacer: {
     flex: 1,
@@ -1593,11 +1586,11 @@ const styles = StyleSheet.create({
   removeButton: {
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: COLORS.error,
+    backgroundColor: colors.error,
     borderRadius: RADII.input,
   },
   removeButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 14,
   },
   addButton: {
@@ -1605,7 +1598,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   addButtonText: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -1619,19 +1612,19 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: RADII.pill,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   equipmentChipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   equipmentChipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   equipmentChipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   timeRow: {
     flexDirection: 'row',
@@ -1642,10 +1635,10 @@ const styles = StyleSheet.create({
   },
   dateButton: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: RADII.input,
     padding: 12,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     marginBottom: 8,
   },
   startDateRow: {
@@ -1663,21 +1656,21 @@ const styles = StyleSheet.create({
   },
   clearDateButton: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: RADII.input,
     paddingHorizontal: 14,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   clearDateButtonText: {
     fontSize: 20,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     lineHeight: 20,
   },
   dateButtonText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   pickerDoneButton: {
     alignSelf: 'flex-end',
@@ -1686,7 +1679,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   pickerDoneText: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -1707,20 +1700,20 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: RADII.pill,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     alignItems: 'center',
   },
   dayChipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   dayChipText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
   },
   dayChipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   compensationTypes: {
     flexDirection: 'row',
@@ -1733,40 +1726,40 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     borderRadius: RADII.pill,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   compensationChipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   compensationChipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   compensationChipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   paymentSummary: {
     marginTop: 16,
     padding: 16,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderRadius: RADII.card,
   },
   paymentLine: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   paymentLineTotal: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginTop: 8,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   tagsGrid: {
     flexDirection: 'row',
@@ -1778,23 +1771,23 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: RADII.pill,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   tagChipSelected: {
-    backgroundColor: COLORS.accent,
-    borderColor: COLORS.accent,
+    backgroundColor: colors.accent,
+    borderColor: colors.accent,
   },
   tagChipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   tagChipTextSelected: {
-    color: '#fff',
+    color: colors.onAccent,
   },
   saveButton: {
     margin: 16,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 16,
     paddingHorizontal: 24,
     borderRadius: RADII.pill,
@@ -1804,8 +1797,8 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   saveButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
-});
+}));

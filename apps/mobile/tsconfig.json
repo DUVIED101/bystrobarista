@@ -9,5 +9,5 @@
     }
   },
   "include": ["src/**/*", "index.js"],
-  "exclude": ["**/*.spec.ts", "**/*.test.ts"]
+  "exclude": ["**/*.spec.ts", "**/*.spec.tsx", "**/*.test.ts"]
 }

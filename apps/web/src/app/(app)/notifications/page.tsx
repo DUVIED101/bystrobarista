@@ -151,7 +151,7 @@ function NotificationCard({
       type="button"
       onClick={() => onPress(notification)}
       className={`relative flex w-full items-start gap-3 rounded-card border border-line p-3 text-left ${
-        unread ? "bg-white" : "bg-bg-secondary/60"
+        unread ? "bg-surface" : "bg-bg-secondary/60"
       } ${compact ? "mb-1.5" : "mb-2"} hover:border-primary/40`}
     >
       <span className="mt-0.5 shrink-0 text-primary">
@@ -285,7 +285,7 @@ export default function NotificationsPage(): React.JSX.Element {
           onClick={() => setUnreadOnly(false)}
           className={`rounded-chip px-4 py-1.5 text-sm font-medium ${
             !unreadOnly
-              ? "bg-primary text-white"
+              ? "bg-primary text-on-primary"
               : "bg-bg-secondary text-ink-secondary"
           }`}
         >
@@ -296,7 +296,7 @@ export default function NotificationsPage(): React.JSX.Element {
           onClick={() => setUnreadOnly(true)}
           className={`rounded-chip px-4 py-1.5 text-sm font-medium ${
             unreadOnly
-              ? "bg-primary text-white"
+              ? "bg-primary text-on-primary"
               : "bg-bg-secondary text-ink-secondary"
           }`}
         >
@@ -342,7 +342,7 @@ export default function NotificationsPage(): React.JSX.Element {
           return (
             <div
               key={groupKey}
-              className="mb-2 rounded-card border border-line bg-white"
+              className="mb-2 rounded-card border border-line bg-surface"
             >
               <div className="flex items-start">
                 <button

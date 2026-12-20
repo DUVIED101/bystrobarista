@@ -1,9 +1,10 @@
 import React from 'react';
-import { ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS, RADII, SPACING } from '@bystrobarista/core/config/constants';
+import { RADII, SPACING } from '@bystrobarista/core/config/constants';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   onUpdate: () => void;
@@ -11,11 +12,13 @@ type Props = {
 
 export const AppUpdateRequiredScreen: React.FC<Props> = ({ onUpdate }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   return (
     <SafeAreaView style={styles.container} testID="appUpdate.required">
       <ScrollView contentContainerStyle={styles.content}>
         <View style={styles.iconWrap} importantForAccessibility="no-hide-descendants">
-          <MaterialCommunityIcons name="cellphone-arrow-down" size={56} color={COLORS.primary} />
+          <MaterialCommunityIcons name="cellphone-arrow-down" size={56} color={colors.primary} />
         </View>
         <Text style={styles.title} accessibilityRole="header">
           {t('appUpdate.blocked.title')}
@@ -36,10 +39,10 @@ export const AppUpdateRequiredScreen: React.FC<Props> = ({ onUpdate }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   content: {
     flexGrow: 1,
@@ -53,14 +56,14 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 24,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     textAlign: 'center',
     marginBottom: SPACING.md,
   },
   body: {
     fontSize: 16,
     lineHeight: 22,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
   footer: {
@@ -68,7 +71,7 @@ const styles = StyleSheet.create({
     paddingBottom: SPACING.lg,
   },
   button: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: RADII.input,
     minHeight: 50,
     paddingVertical: SPACING.md,
@@ -78,7 +81,7 @@ const styles = StyleSheet.create({
   buttonText: {
     fontSize: 17,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onPrimary,
     textAlign: 'center',
   },
-});
+}));

@@ -144,7 +144,7 @@ export default function ChangePasswordPage(): React.JSX.Element {
         <button
           type="submit"
           disabled={!canSubmit}
-          className="rounded-card bg-primary px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-card bg-primary px-4 py-3 text-sm font-semibold text-on-primary disabled:opacity-50"
         >
           {t("settings.password.submit")}
         </button>

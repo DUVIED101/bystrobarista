@@ -1,17 +1,10 @@
 import React, { useState } from 'react';
-import {
-  Modal,
-  View,
-  Text,
-  TouchableOpacity,
-  StyleSheet,
-  ActivityIndicator,
-} from "react-native";
+import { Modal, View, Text, TouchableOpacity, ActivityIndicator } from 'react-native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ApplicationService } from '@bystrobarista/core/services/ApplicationService';
 import type { ApplicationId } from '@bystrobarista/core/types/ids';
 import { showErrorToast } from '../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   applicationId: ApplicationId;
@@ -23,6 +16,8 @@ type Props = {
 export const ShiftConfirmationModal = React.memo(
   ({ applicationId, jobTitle, onConfirmed, onDeclined }: Props) => {
     const { t } = useTranslation();
+    const styles = useStyles();
+    const colors = useThemeColors();
     const [busy, setBusy] = useState(false);
 
     const handleResponse = async (response: 'confirmed' | 'declined') => {
@@ -50,7 +45,7 @@ export const ShiftConfirmationModal = React.memo(
             <Text style={styles.body}>{t('shifts.confirmation.modalBody')}</Text>
 
             {busy ? (
-              <ActivityIndicator color={COLORS.primary} style={styles.spinner} />
+              <ActivityIndicator color={colors.primary} style={styles.spinner} />
             ) : (
               <View style={styles.actions}>
                 <TouchableOpacity
@@ -78,7 +73,7 @@ export const ShiftConfirmationModal = React.memo(
   }
 );
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.55)',
@@ -87,13 +82,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
   },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 16,
     padding: 24,
     width: '100%',
     alignItems: 'center',
     elevation: 8,
-    shadowColor: '#000',
+    shadowColor: colors.shadow,
     shadowOpacity: 0.15,
     shadowRadius: 12,
     shadowOffset: { width: 0, height: 4 },
@@ -101,20 +96,20 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     textAlign: 'center',
     marginBottom: 8,
   },
   jobTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
     textAlign: 'center',
     marginBottom: 12,
   },
   body: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     lineHeight: 20,
     marginBottom: 24,
@@ -131,13 +126,13 @@ const styles = StyleSheet.create({
     borderRadius: 12,
     alignItems: 'center',
   },
-  btnConfirm: { backgroundColor: COLORS.primary },
+  btnConfirm: { backgroundColor: colors.primary },
   btnDecline: {
     backgroundColor: 'transparent',
     borderWidth: 1.5,
-    borderColor: COLORS.error ?? '#D32F2F',
+    borderColor: colors.error,
   },
   btnText: { fontSize: 15, fontWeight: '600' },
-  btnTextConfirm: { color: '#fff' },
-  btnTextDecline: { color: COLORS.error ?? '#D32F2F' },
-});
+  btnTextConfirm: { color: colors.onPrimary },
+  btnTextDecline: { color: colors.error },
+}));

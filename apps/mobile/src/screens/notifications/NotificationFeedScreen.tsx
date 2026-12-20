@@ -12,7 +12,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ScreenHeaderWithActions } from '../../components/ScreenHeaderWithActions';
 import { Skeleton } from '../../components/Skeleton';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
@@ -21,6 +20,7 @@ import { dispatchPayload } from '../../navigation/navigationRef';
 import type { Notification, NotificationKind } from '@bystrobarista/core/types/notification';
 import type { UserId } from '@bystrobarista/core/types/ids';
 import type { ConversationId } from '@bystrobarista/core/types/chat';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type FeedItem =
   | { type: 'single'; notification: Notification }
@@ -117,6 +117,8 @@ type NotificationCardProps = {
 };
 
 const NotificationCard = React.memo<NotificationCardProps>(({ notification, onPress }) => {
+  const styles = useStyles();
+  const colors = useThemeColors();
   const handlePress = useCallback(() => onPress(notification), [onPress, notification]);
   const isUnread = !notification.readAt;
 
@@ -129,7 +131,7 @@ const NotificationCard = React.memo<NotificationCardProps>(({ notification, onPr
         <MaterialCommunityIcons
           name={ICON_BY_KIND[notification.kind]}
           size={22}
-          color={COLORS.primary}
+          color={colors.primary}
         />
         {isUnread && <View style={styles.unreadDot} />}
       </View>
@@ -161,6 +163,8 @@ type GroupCardProps = {
 const GroupCard = React.memo<GroupCardProps>(
   ({ items, expanded, onToggle, onPress, onChildPress }) => {
     const { t } = useTranslation();
+    const styles = useStyles();
+    const colors = useThemeColors();
     const latest = items[0];
     const hasUnread = items.some(n => !n.readAt);
     const handlePress = useCallback(() => onPress(items), [onPress, items]);
@@ -176,7 +180,7 @@ const GroupCard = React.memo<GroupCardProps>(
               <MaterialCommunityIcons
                 name="message-text-outline"
                 size={22}
-                color={COLORS.primary}
+                color={colors.primary}
               />
               {hasUnread && <View style={styles.unreadDot} />}
             </View>
@@ -208,7 +212,7 @@ const GroupCard = React.memo<GroupCardProps>(
             <MaterialCommunityIcons
               name={expanded ? 'chevron-up' : 'chevron-down'}
               size={24}
-              color={COLORS.textSecondary}
+              color={colors.textSecondary}
             />
           </TouchableOpacity>
         </View>
@@ -248,6 +252,8 @@ const GroupCard = React.memo<GroupCardProps>(
 
 export const NotificationFeedScreen: React.FC<{ navigation: any }> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const userId = useAuthStore(state => state.user?.id) as UserId | undefined;
   const notifications = useNotificationFeedStore(state => state.notifications);
   const isLoading = useNotificationFeedStore(state => state.isLoading);
@@ -378,7 +384,7 @@ export const NotificationFeedScreen: React.FC<{ navigation: any }> = ({ navigati
 
   const renderEmpty = () => (
     <View style={styles.emptyContainer}>
-      <MaterialCommunityIcons name="bell-off-outline" size={48} color={COLORS.textSecondary} />
+      <MaterialCommunityIcons name="bell-off-outline" size={48} color={colors.textSecondary} />
       <Text style={styles.emptyText}>
         {t(unreadOnly ? 'notifications.feed.emptyUnread' : 'notifications.feed.empty')}
       </Text>
@@ -450,7 +456,7 @@ export const NotificationFeedScreen: React.FC<{ navigation: any }> = ({ navigati
             <RefreshControl
               refreshing={isRefreshing}
               onRefresh={handleRefresh}
-              tintColor={COLORS.primary}
+              tintColor={colors.primary}
             />
           }
         />
@@ -459,10 +465,10 @@ export const NotificationFeedScreen: React.FC<{ navigation: any }> = ({ navigati
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   skeletonList: {
     paddingHorizontal: 16,
@@ -473,7 +479,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 14,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
     gap: 12,
   },
   skeletonRowText: {
@@ -492,22 +498,22 @@ const styles = StyleSheet.create({
   },
   card: {
     flexDirection: 'row',
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderRadius: 12,
     padding: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   cardUnread: {
-    backgroundColor: COLORS.background,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.surface,
+    borderColor: colors.primary,
   },
   iconContainer: {
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     alignItems: 'center',
     justifyContent: 'center',
     marginRight: 12,
@@ -521,7 +527,7 @@ const styles = StyleSheet.create({
     borderRadius: 5,
     backgroundColor: '#E53935',
     borderWidth: 2,
-    borderColor: COLORS.background,
+    borderColor: colors.surface,
   },
   body: {
     flex: 1,
@@ -529,7 +535,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   titleUnread: {
@@ -537,12 +543,12 @@ const styles = StyleSheet.create({
   },
   bodyText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 6,
   },
   timestamp: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   emptyContainer: {
     alignItems: 'center',
@@ -551,15 +557,15 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 15,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   groupCardOuter: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderRadius: 12,
     padding: 14,
     marginBottom: 10,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   groupHeaderRow: {
     flexDirection: 'row',
@@ -578,7 +584,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 8,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   groupChildRow: {
     flexDirection: 'row',
@@ -599,7 +605,7 @@ const styles = StyleSheet.create({
   },
   groupChildText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   filterRow: {
@@ -614,19 +620,19 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   filterChipActive: {
-    borderColor: COLORS.primary,
-    backgroundColor: COLORS.primary,
+    borderColor: colors.primary,
+    backgroundColor: colors.primary,
   },
   filterChipText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
   filterChipTextActive: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
-});
+}));

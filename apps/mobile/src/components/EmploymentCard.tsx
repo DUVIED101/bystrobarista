@@ -2,19 +2,21 @@ import React, { useCallback } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import type { Employment, EmploymentStatus } from '@bystrobarista/core/types/employment';
 import type { ApplicationId, JobId } from '@bystrobarista/core/types/ids';
 import { Avatar } from './Avatar';
 import { EmploymentStageActions } from './EmploymentStageActions';
 import { employmentStageLine } from '../utils/employmentPresentation';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
-const STATUS_COLORS: Record<EmploymentStatus, string> = {
+const getStatusColors = (colors: ThemeColors): Record<EmploymentStatus, string> => ({
   pending_start: '#F59E0B',
   active: '#10B981',
-  ending: COLORS.accent,
+  ending: colors.accent,
   ended: '#6B7280',
-};
+});
 
 type EmploymentCardProps = {
   employment: Employment;
@@ -41,6 +43,8 @@ export const EmploymentCard = React.memo<EmploymentCardProps>(
     onReopenJob,
   }) => {
     const { t, i18n } = useTranslation();
+    const styles = useStyles();
+    const colors = useThemeColors();
     const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
     const { applicationId, jobId, baristaProfile, job } = employment;
 
@@ -69,7 +73,11 @@ export const EmploymentCard = React.memo<EmploymentCardProps>(
               </Text>
             )}
           </View>
-          <View style={[styles.statusPill, { backgroundColor: STATUS_COLORS[employment.status] }]}>
+          <View
+            style={[
+              styles.statusPill,
+              { backgroundColor: getStatusColors(colors)[employment.status] },
+            ]}>
             <Text style={styles.statusText}>{t(`employment.stageShort.${employment.status}`)}</Text>
           </View>
         </View>
@@ -90,7 +98,7 @@ export const EmploymentCard = React.memo<EmploymentCardProps>(
             onPress={handleChat}
             accessibilityRole="button"
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-            <MaterialCommunityIcons name="message-text-outline" size={18} color={COLORS.primary} />
+            <MaterialCommunityIcons name="message-text-outline" size={18} color={colors.primary} />
             <Text style={styles.linkText}>{t('applicants.chat')}</Text>
           </TouchableOpacity>
           <TouchableOpacity
@@ -98,7 +106,7 @@ export const EmploymentCard = React.memo<EmploymentCardProps>(
             onPress={handleOpenApplicants}
             accessibilityRole="button"
             hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}>
-            <MaterialCommunityIcons name="account-group-outline" size={18} color={COLORS.primary} />
+            <MaterialCommunityIcons name="account-group-outline" size={18} color={colors.primary} />
             <Text style={styles.linkText}>{t('employment.staff.openApplicants')}</Text>
           </TouchableOpacity>
         </View>
@@ -121,14 +129,14 @@ export const EmploymentCard = React.memo<EmploymentCardProps>(
 
 EmploymentCard.displayName = 'EmploymentCard';
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: RADII.card,
     padding: 14,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   headerRow: {
     flexDirection: 'row',
@@ -143,11 +151,11 @@ const styles = StyleSheet.create({
   baristaName: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   experienceText: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   statusPill: {
@@ -158,23 +166,23 @@ const styles = StyleSheet.create({
   statusText: {
     fontSize: 11,
     fontWeight: '700',
-    color: COLORS.background,
+    color: colors.onAccent,
     textTransform: 'uppercase',
     letterSpacing: 0.3,
   },
   jobTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   place: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   stageLine: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     marginTop: 8,
   },
   linkRow: {
@@ -184,7 +192,7 @@ const styles = StyleSheet.create({
     marginTop: 4,
     marginBottom: 4,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   linkButton: {
     flexDirection: 'row',
@@ -195,6 +203,6 @@ const styles = StyleSheet.create({
   linkText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
-});
+}));

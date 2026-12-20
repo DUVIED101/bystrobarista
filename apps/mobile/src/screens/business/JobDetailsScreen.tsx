@@ -2,7 +2,6 @@ import React, { useCallback, useState } from 'react';
 import {
   View,
   Text,
-  StyleSheet,
   SafeAreaView,
   ScrollView,
   ActivityIndicator,
@@ -12,7 +11,7 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useFocusEffect, type RouteProp } from '@react-navigation/native';
-import { COLORS, SHOW_PLATFORM_FEE } from '@bystrobarista/core/config/constants';
+import { SHOW_PLATFORM_FEE } from '@bystrobarista/core/config/constants';
 import { JobService } from '@bystrobarista/core/services/JobService';
 import { JobOfferService } from '@bystrobarista/core/services/JobOfferService';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
@@ -22,6 +21,7 @@ import type { Job, JobStatus } from '@bystrobarista/core/types/job';
 import type { JobId } from '@bystrobarista/core/types/ids';
 import type { BusinessStackParamList } from '../../navigation/BusinessStack';
 import { showErrorToast } from '../../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<BusinessStackParamList, 'JobDetails'>;
@@ -31,6 +31,8 @@ type Props = {
 export const JobDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const { jobId } = route.params;
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const user = useAuthStore(s => s.user);
 
   const [job, setJob] = useState<Job | null>(null);
@@ -165,7 +167,7 @@ export const JobDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -486,10 +488,10 @@ export const JobDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   scrollView: {
     flex: 1,
@@ -510,33 +512,33 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
-    color: COLORS.error,
+    color: colors.error,
     textAlign: 'center',
     marginBottom: 20,
   },
   retryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: 12,
   },
   retryButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   header: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   title: {
     fontSize: 24,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   businessInfo: {
@@ -545,49 +547,49 @@ const styles = StyleSheet.create({
   businessName: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   branchName: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
   },
   statsSection: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
   },
   statLabel: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   statValue: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   section: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   address: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   metroContainer: {
@@ -597,12 +599,12 @@ const styles = StyleSheet.create({
   },
   metroLabel: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginRight: 8,
   },
   metroStation: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   detailRow: {
@@ -612,43 +614,43 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   detailValue: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
   compensationAmount: {
     fontSize: 32,
     fontWeight: '700',
-    color: COLORS.primary,
+    color: colors.primary,
     marginBottom: 4,
   },
   compensationType: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 16,
   },
   paymentDetails: {
     marginTop: 12,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   totalCost: {
     fontWeight: '700',
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 16,
   },
   description: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 22,
   },
   bulletItem: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
     paddingLeft: 8,
   },
@@ -662,21 +664,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 10,
     paddingVertical: 4,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   tagBadgeUrgent: {
-    backgroundColor: COLORS.error,
-    borderColor: COLORS.error,
+    backgroundColor: colors.error,
+    borderColor: colors.error,
   },
   tagBadgeText: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   tagBadgeTextUrgent: {
-    color: '#fff',
+    color: colors.onAccent,
   },
   scheduleChipsBlock: {
     marginTop: 8,
@@ -691,29 +693,29 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   scheduleChipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
   },
   footer: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   viewApplicantsButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 16,
     borderRadius: 999,
     alignItems: 'center',
   },
   viewApplicantsButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 18,
     fontWeight: '600',
   },
@@ -724,29 +726,29 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   primaryAction: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   primaryActionText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   destructiveAction: {
-    backgroundColor: COLORS.error,
+    backgroundColor: colors.error,
   },
   destructiveActionText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 16,
     fontWeight: '600',
   },
   outlineAction: {
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     backgroundColor: 'transparent',
   },
   outlineActionText: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 16,
     fontWeight: '600',
   },
-});
+}));

@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { useNowMinute } from '../hooks/useNowMinute';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 type Props = {
   shiftStart: Date;
@@ -35,6 +36,8 @@ const formatRemaining = (
 export const ShiftCountdownBanner: React.FC<Props> = ({ shiftStart, jobTitle, onPress }) => {
   const { t } = useTranslation();
   const now = useNowMinute();
+  const styles = useStyles();
+  const colors = useThemeColors();
 
   const remainingMs = shiftStart.getTime() - now;
   // Hide once the shift's start is more than a day past — by then the banner is
@@ -43,7 +46,7 @@ export const ShiftCountdownBanner: React.FC<Props> = ({ shiftStart, jobTitle, on
   if (remainingMs < -24 * 60 * MS_PER_MINUTE) return null;
 
   const { label, urgent } = formatRemaining(remainingMs, t);
-  const accent = urgent ? COLORS.background : COLORS.primary;
+  const accent = urgent ? colors.onAccent : colors.primary;
 
   const inner = (
     <>
@@ -60,7 +63,7 @@ export const ShiftCountdownBanner: React.FC<Props> = ({ shiftStart, jobTitle, on
         <MaterialCommunityIcons
           name="chevron-right"
           size={22}
-          color={urgent ? COLORS.background : COLORS.textSecondary}
+          color={urgent ? colors.onAccent : colors.textSecondary}
         />
       ) : null}
     </>
@@ -82,7 +85,7 @@ export const ShiftCountdownBanner: React.FC<Props> = ({ shiftStart, jobTitle, on
   return <View style={style}>{inner}</View>;
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   banner: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -93,12 +96,12 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   bannerCalm: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   bannerUrgent: {
-    backgroundColor: COLORS.warning ?? '#F59E0B',
+    backgroundColor: colors.warning,
   },
   text: {
     flex: 1,
@@ -106,17 +109,17 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   titleUrgent: {
-    color: COLORS.background,
+    color: colors.onAccent,
   },
   label: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   labelUrgent: {
-    color: COLORS.background,
+    color: colors.onAccent,
   },
-});
+}));

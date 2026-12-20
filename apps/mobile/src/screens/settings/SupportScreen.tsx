@@ -3,12 +3,13 @@ import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Linking } from 'r
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { getAppVersionLabel } from '../../config/version';
+import { makeStyles } from '../../theme/ThemeContext';
 
 export const SupportScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
+  const styles = useStyles();
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: t('settings.legal.supportTitle') });
@@ -56,21 +57,21 @@ export const SupportScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   scrollContent: {
     padding: 16,
   },
   hint: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 12,
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     overflow: 'hidden',
   },
@@ -84,16 +85,16 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     fontSize: 16,
-    color: COLORS.primary,
+    color: colors.primary,
   },
   separator: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     marginLeft: 16,
   },
   chevron: {
     fontSize: 18,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   versionRow: {
     flexDirection: 'row',
@@ -103,10 +104,10 @@ const styles = StyleSheet.create({
   },
   versionLabel: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   versionValue: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
-});
+}));

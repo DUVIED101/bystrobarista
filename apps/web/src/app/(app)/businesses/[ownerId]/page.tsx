@@ -118,7 +118,7 @@ export default function BusinessPublicProfilePage(): React.JSX.Element {
         )}
         <Link
           href={`/businesses/${ownerId}/jobs`}
-          className="mt-4 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-white"
+          className="mt-4 rounded-full bg-primary px-6 py-2.5 text-sm font-semibold text-on-primary"
         >
           {t("businessPublicProfile.viewJobs")}
         </Link>
@@ -140,7 +140,7 @@ export default function BusinessPublicProfilePage(): React.JSX.Element {
           <h2 className="mb-2 text-base font-semibold">
             {t("businessProfile.brandSection")}
           </h2>
-          <div className="rounded-card border border-line bg-white">
+          <div className="rounded-card border border-line bg-surface">
             {safeExternalUrl(business.website) && (
               <a
                 href={safeExternalUrl(business.website) as string}
@@ -174,7 +174,7 @@ export default function BusinessPublicProfilePage(): React.JSX.Element {
           <h2 className="mb-2 text-base font-semibold">
             {t("businessPublicProfile.branchesSection")}
           </h2>
-          <div className="rounded-card border border-line bg-white">
+          <div className="rounded-card border border-line bg-surface">
             {branches.map((branch) => (
               <div
                 key={branch.id}

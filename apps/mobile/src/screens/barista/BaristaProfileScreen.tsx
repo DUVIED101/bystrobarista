@@ -19,7 +19,7 @@ import DateTimePicker from '@react-native-community/datetimepicker';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import { useFocusEffect } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { EquipmentChips, EquipmentChipsDisplay } from '../../components/EquipmentChips';
 import {
   BaristaProfileService,
@@ -105,6 +105,8 @@ import { computeMedicalBookStatus, type MedicalBookStatus } from '../../utils/me
 import { showErrorToast } from '../../stores/errorToastStore';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
 import { ProfileVisibilityBanner } from '../../components/ProfileVisibilityBanner';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
+import { makeStyles, useTheme } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<ProfileStackParamList, 'BaristaProfile'>;
@@ -135,13 +137,13 @@ const SHIFT_TIME_KEYS: { value: ShiftTime; labelKey: string }[] = [
   { value: 'night', labelKey: 'shiftTimes.night' },
 ];
 
-const getCompletenessColor = (completeness: number): string => {
-  if (completeness < 50) return COLORS.error;
-  if (completeness < 80) return COLORS.warning;
-  return COLORS.success;
+const getCompletenessColor = (completeness: number, colors: ThemeColors): string => {
+  if (completeness < 50) return colors.error;
+  if (completeness < 80) return colors.warning;
+  return colors.success;
 };
 
-const medicalBookBadgeStyle = (status: MedicalBookStatus) => {
+const medicalBookBadgeStyle = (status: MedicalBookStatus, colors: ThemeColors) => {
   switch (status) {
     case 'valid':
       return { backgroundColor: 'rgba(39, 174, 96, 0.12)' };
@@ -150,20 +152,20 @@ const medicalBookBadgeStyle = (status: MedicalBookStatus) => {
     case 'expired':
       return { backgroundColor: 'rgba(231, 76, 60, 0.14)' };
     default:
-      return { backgroundColor: COLORS.backgroundSecondary };
+      return { backgroundColor: colors.backgroundSecondary };
   }
 };
 
-const medicalBookBadgeTextStyle = (status: MedicalBookStatus) => {
+const medicalBookBadgeTextStyle = (status: MedicalBookStatus, colors: ThemeColors) => {
   switch (status) {
     case 'valid':
-      return { color: COLORS.success };
+      return { color: colors.success };
     case 'expiringSoon':
-      return { color: COLORS.warning };
+      return { color: colors.warning };
     case 'expired':
-      return { color: COLORS.error };
+      return { color: colors.error };
     default:
-      return { color: COLORS.textSecondary };
+      return { color: colors.textSecondary };
   }
 };
 
@@ -176,6 +178,7 @@ const formatMonthYear = (year: number, month: number, locale: string): string =>
 const WorkExperienceList: React.FC<{ experiences: WorkExperience[] }> = React.memo(
   ({ experiences }) => {
     const { t, i18n } = useTranslation();
+    const styles = useStyles();
     const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
 
     if (experiences.length === 0) {
@@ -227,6 +230,8 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
   const user = useAuthStore(state => state.user);
   const unreadCount = useNotificationFeedStore(state => state.unreadCount);
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const { theme, colors } = useTheme();
 
   const [profile, setProfile] = useState<BaristaProfile | null>(null);
   const [reliability, setReliability] = useState<ReliabilityScore | null>(null);
@@ -783,7 +788,7 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
           ]}
         />
         <View style={styles.emptyContainer}>
-          <MaterialCommunityIcons name="coffee-outline" size={56} color={COLORS.textSecondary} />
+          <MaterialCommunityIcons name="coffee-outline" size={56} color={colors.textSecondary} />
           <Text style={styles.emptyTitle}>
             {t('baristaProfile.noProfileTitle', { defaultValue: 'Профиль ещё не создан' })}
           </Text>
@@ -812,7 +817,7 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
   }
 
   const completeness = computeProfileCompleteness(profile);
-  const completenessColor = getCompletenessColor(completeness.percent);
+  const completenessColor = getCompletenessColor(completeness.percent, colors);
   const missingItems = completeness.items.filter(item => !item.satisfied);
 
   return (
@@ -847,7 +852,7 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
             <RefreshControl
               refreshing={isRefreshing}
               onRefresh={handleRefresh}
-              tintColor={COLORS.primary}
+              tintColor={colors.primary}
             />
           }>
           {!isEditing && (
@@ -867,7 +872,7 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
                 accessibilityLabel={t('baristaProfileScreen.edit', {
                   defaultValue: 'Изменить',
                 })}>
-                <MaterialCommunityIcons name="pencil-outline" size={20} color={COLORS.primary} />
+                <MaterialCommunityIcons name="pencil-outline" size={20} color={colors.primary} />
               </TouchableOpacity>
             )}
             <View style={styles.avatarContainer}>
@@ -1026,8 +1031,7 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
                       value={selectedDate}
                       mode="date"
                       display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                      themeVariant="light"
-                      textColor="#000000"
+                      themeVariant={theme}
                       onChange={handleDateChange}
                       maximumDate={dobMaxDate()}
                       minimumDate={dobMinDate()}
@@ -1220,8 +1224,7 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
                       value={medicalBookExpiresOn ? new Date(medicalBookExpiresOn) : new Date()}
                       mode="date"
                       display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                      themeVariant="light"
-                      textColor="#000000"
+                      themeVariant={theme}
                       onChange={(_, date) => {
                         if (date) setMedicalBookExpiresOn(formatLocalDate(date));
                         if (Platform.OS !== 'ios') setShowMedicalBookPicker(false);
@@ -1301,11 +1304,12 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
                     )}
                     <View style={styles.medicalBookDisplay}>
                       <Text style={styles.label}>{t('medicalBook.label')}</Text>
-                      <View style={[styles.medicalBookBadge, medicalBookBadgeStyle(medStatus)]}>
+                      <View
+                        style={[styles.medicalBookBadge, medicalBookBadgeStyle(medStatus, colors)]}>
                         <Text
                           style={[
                             styles.medicalBookBadgeText,
-                            medicalBookBadgeTextStyle(medStatus),
+                            medicalBookBadgeTextStyle(medStatus, colors),
                           ]}>
                           {t(`medicalBook.status.${medStatus}`, {
                             date: profile.medicalBookExpiresOn
@@ -1430,7 +1434,7 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
                   onPress={() => setShowAvailableFromPicker(true)}>
                   <Text
                     style={{
-                      color: availableFromDate ? COLORS.text : COLORS.textSecondary,
+                      color: availableFromDate ? colors.text : colors.textSecondary,
                       paddingVertical: 4,
                     }}>
                     {availableFromDate
@@ -1443,7 +1447,7 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
                 </TouchableOpacity>
                 {availableFromDate ? (
                   <TouchableOpacity onPress={() => setAvailableFromDate('')}>
-                    <Text style={{ color: COLORS.textSecondary, marginTop: 4 }}>
+                    <Text style={{ color: colors.textSecondary, marginTop: 4 }}>
                       {t('common.clear', { defaultValue: 'Очистить' })}
                     </Text>
                   </TouchableOpacity>
@@ -1453,8 +1457,7 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
                     value={availableFromDate ? new Date(availableFromDate) : new Date()}
                     mode="date"
                     display={Platform.OS === 'ios' ? 'inline' : 'default'}
-                    themeVariant="light"
-                    textColor="#000000"
+                    themeVariant={theme}
                     minimumDate={new Date()}
                     onChange={(_, date) => {
                       setShowAvailableFromPicker(false);
@@ -1781,10 +1784,10 @@ export const BaristaProfileScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   loadingContainer: {
     flex: 1,
@@ -1817,24 +1820,24 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     textAlign: 'center',
     marginTop: 8,
   },
   emptySubtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: 12,
   },
   emptyCta: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 14,
     borderRadius: RADII.pill,
   },
   emptyCtaText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -1850,9 +1853,9 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   avatarContainer: {
     marginRight: 16,
@@ -1867,26 +1870,26 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
   },
   avatarInitials: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#fff',
+    color: colors.onPrimary,
   },
   avatarUploadButton: {
     marginTop: 8,
     paddingVertical: 4,
     paddingHorizontal: 12,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 4,
   },
   avatarUploadButtonText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onPrimary,
   },
   headerInfo: {
     flex: 1,
@@ -1895,11 +1898,11 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 20,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   city: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
   },
   completenessContainer: {
@@ -1907,7 +1910,7 @@ const styles = StyleSheet.create({
   },
   completenessBar: {
     height: 8,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderRadius: 4,
     overflow: 'hidden',
   },
@@ -1925,21 +1928,21 @@ const styles = StyleSheet.create({
   missingTitle: {
     fontSize: 13,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   missingItem: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     lineHeight: 18,
   },
   section: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   sectionHeader: {
     flexDirection: 'row',
@@ -1950,11 +1953,11 @@ const styles = StyleSheet.create({
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   editButton: {
     fontSize: 16,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   editActions: {
@@ -1978,28 +1981,28 @@ const styles = StyleSheet.create({
   },
   cancelButton: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   saveButton: {
     fontSize: 16,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   label: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
     marginTop: 12,
   },
   input: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
     fontSize: 16,
-    color: COLORS.text,
-    backgroundColor: '#fff',
+    color: colors.text,
+    backgroundColor: colors.surface,
   },
   textArea: {
     minHeight: 100,
@@ -2007,23 +2010,23 @@ const styles = StyleSheet.create({
   },
   bioText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 24,
   },
   infoText: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 8,
   },
   emptySection: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontStyle: 'italic',
     marginTop: 8,
   },
   certificationItem: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     paddingVertical: 4,
   },
   schedulePatternRow: {
@@ -2041,7 +2044,7 @@ const styles = StyleSheet.create({
   schedulePatternSlash: {
     fontSize: 20,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   schedulePatternSpacer: {
     flex: 1,
@@ -2049,11 +2052,11 @@ const styles = StyleSheet.create({
   removeButton: {
     paddingHorizontal: 12,
     paddingVertical: 8,
-    backgroundColor: COLORS.error,
+    backgroundColor: colors.error,
     borderRadius: RADII.input,
   },
   removeButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 14,
   },
   addButton: {
@@ -2061,7 +2064,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
   },
   addButtonText: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -2075,20 +2078,20 @@ const styles = StyleSheet.create({
     paddingVertical: 6,
     paddingHorizontal: 12,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   chipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   chipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   chipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   dayRow: {
     flexDirection: 'row',
@@ -2101,21 +2104,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
   },
   dayChipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   dayChipText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
   },
   dayChipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   row: {
     flexDirection: 'row',
@@ -2127,7 +2130,7 @@ const styles = StyleSheet.create({
   },
   separator: {
     fontSize: 18,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   portfolioGrid: {
     flexDirection: 'row',
@@ -2155,14 +2158,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   portfolioRemoveButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 18,
     lineHeight: 20,
     fontWeight: '700',
   },
   emptyText: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontStyle: 'italic',
     marginTop: 8,
   },
@@ -2176,27 +2179,27 @@ const styles = StyleSheet.create({
   },
   workExpTotal: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '500',
   },
   workExpRow: {
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   workExpTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   workExpRange: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   workExpDescription: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     marginTop: 4,
   },
   toggleButton: {
@@ -2207,45 +2210,45 @@ const styles = StyleSheet.create({
   },
   toggleLabel: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '600',
   },
   toggleSwitch: {
     width: 50,
     height: 30,
     borderRadius: 15,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     padding: 2,
     justifyContent: 'center',
   },
   toggleSwitchActive: {
-    backgroundColor: COLORS.success,
+    backgroundColor: colors.success,
   },
   toggleThumb: {
     width: 26,
     height: 26,
     borderRadius: 13,
-    backgroundColor: '#fff',
+    backgroundColor: colors.onAccent,
   },
   toggleThumbActive: {
     marginLeft: 20,
   },
   datePickerButton: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   datePickerText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   datePickerPlaceholder: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   datePickerDoneButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: 12,
@@ -2255,11 +2258,11 @@ const styles = StyleSheet.create({
   datePickerDoneText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onPrimary,
   },
   medicalBookHelper: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   medicalBookRow: {
@@ -2275,7 +2278,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
   },
   medicalBookClearText: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 14,
     fontWeight: '500',
   },
@@ -2294,12 +2297,12 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   uploadButton: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     paddingVertical: 12,
     paddingHorizontal: 16,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
     marginTop: 12,
   },
@@ -2309,7 +2312,7 @@ const styles = StyleSheet.create({
   uploadButtonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   portfolioHeader: {
     flexDirection: 'row',
@@ -2318,7 +2321,7 @@ const styles = StyleSheet.create({
   },
   portfolioCounter: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '500',
   },
   historyRow: {
@@ -2330,7 +2333,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
     paddingTop: 16,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   subsectionRow: {
     flexDirection: 'row',
@@ -2344,16 +2347,16 @@ const styles = StyleSheet.create({
   historyRowTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 6,
   },
   historyRowSubtitle: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   historyRowChevron: {
     fontSize: 26,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginLeft: 12,
   },
-});
+}));

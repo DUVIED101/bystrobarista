@@ -6,7 +6,6 @@ import {
   AppState,
   View,
   Text,
-  StyleSheet,
   TextInput,
   TouchableOpacity,
   ActivityIndicator,
@@ -20,7 +19,6 @@ import type { RouteProp } from '@react-navigation/native';
 import { useHeaderHeight } from '@react-navigation/elements';
 import type { RealtimeChannel } from '@supabase/supabase-js';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ChatService } from '@bystrobarista/core/services/ChatService';
 import {
   ScreenHeaderWithActions,
@@ -37,6 +35,7 @@ import { formatEmploymentDate } from '../../utils/employmentPresentation';
 import { useReportSheet } from '../../hooks/useReportSheet';
 import { handleApiError } from '../../utils/handleApiError';
 import { useBlockedUsersStore } from '@bystrobarista/core/stores/blockedUsersStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 const MESSAGE_MAX_LENGTH = 500;
 
@@ -80,6 +79,7 @@ const renderMessageWithLinks = (text: string, linkTextStyle: object): React.Reac
 };
 
 const DateHeader = React.memo<{ date: string }>(({ date }) => {
+  const styles = useStyles();
   return (
     <View style={styles.dateHeaderContainer}>
       <View style={styles.dateHeaderLine} />
@@ -94,6 +94,7 @@ const MessageBubble = React.memo<{
   isOwnMessage: boolean;
   onLongPress?: () => void;
 }>(({ message, isOwnMessage, onLongPress }) => {
+  const styles = useStyles();
   const linkTextStyle = isOwnMessage ? styles.ownMessageLink : styles.otherMessageLink;
   return (
     <TouchableOpacity
@@ -136,6 +137,8 @@ export function ChatScreen({ navigation, route }: any) {
   const markConversationNotificationsRead = useNotificationFeedStore(s => s.markConversationAsRead);
   const headerHeight = useHeaderHeight();
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
 
   const [conversation, setConversation] = useState<Conversation | null>(null);
@@ -453,7 +456,7 @@ export function ChatScreen({ navigation, route }: any) {
     return (
       <View style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </View>
     );
@@ -550,7 +553,7 @@ export function ChatScreen({ navigation, route }: any) {
                 setMessageText(clampToEffectiveLength(text, MESSAGE_MAX_LENGTH))
               }
               placeholder={t('chat.inputPlaceholder', { defaultValue: 'Type a message...' })}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               multiline
               blurOnSubmit={false}
               autoCorrect={false}
@@ -566,7 +569,7 @@ export function ChatScreen({ navigation, route }: any) {
               onPress={handleSendMessage}
               disabled={!messageText.trim() || isSending}>
               {isSending ? (
-                <ActivityIndicator size="small" color="#fff" />
+                <ActivityIndicator size="small" color={colors.onPrimary} />
               ) : (
                 <Text style={styles.sendButtonText}>
                   {t('chat.send', { defaultValue: 'Send' })}
@@ -581,10 +584,10 @@ export function ChatScreen({ navigation, route }: any) {
   );
 }
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   keyboardAvoidingView: {
     flex: 1,
@@ -602,24 +605,24 @@ const styles = StyleSheet.create({
   },
   errorText: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
   header: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
   },
   title: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   messagesContainer: {
     flex: 1,
@@ -636,11 +639,11 @@ const styles = StyleSheet.create({
   dateHeaderLine: {
     flex: 1,
     height: 1,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
   },
   dateHeaderText: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginHorizontal: 12,
     fontWeight: '500',
   },
@@ -653,12 +656,12 @@ const styles = StyleSheet.create({
   },
   ownMessageBubble: {
     alignSelf: 'flex-end',
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderBottomRightRadius: 4,
   },
   otherMessageBubble: {
     alignSelf: 'flex-start',
-    backgroundColor: '#E5E7EB',
+    backgroundColor: colors.border,
     borderBottomLeftRadius: 4,
   },
   messageText: {
@@ -670,28 +673,29 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   ownMessageText: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   otherMessageText: {
-    color: COLORS.text,
+    color: colors.text,
   },
   ownMessageLink: {
-    color: '#fff',
+    color: colors.onPrimary,
     textDecorationLine: 'underline',
   },
   otherMessageLink: {
-    color: COLORS.primary,
+    color: colors.primary,
     textDecorationLine: 'underline',
   },
   messageTime: {
     fontSize: 11,
   },
   ownMessageTime: {
-    color: 'rgba(255, 255, 255, 0.8)',
+    color: colors.onPrimary,
+    opacity: 0.8,
     textAlign: 'right',
   },
   otherMessageTime: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'left',
   },
   emptyContainer: {
@@ -702,25 +706,25 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
   filePreviewContainer: {
     padding: 12,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   filePreview: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     padding: 12,
     borderRadius: 12,
   },
@@ -730,13 +734,13 @@ const styles = StyleSheet.create({
   filePreviewName: {
     flex: 1,
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   fileRemoveButton: {
     width: 24,
     height: 24,
     borderRadius: 12,
-    backgroundColor: COLORS.textSecondary,
+    backgroundColor: colors.textSecondary,
     justifyContent: 'center',
     alignItems: 'center',
     marginLeft: 8,
@@ -744,9 +748,9 @@ const styles = StyleSheet.create({
   inputContainer: {
     flexDirection: 'row',
     padding: 12,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
     alignItems: 'flex-end',
   },
   attachButton: {
@@ -756,21 +760,21 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 8,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
   },
   textInput: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 999,
     paddingHorizontal: 16,
     paddingVertical: 8,
     marginRight: 8,
     maxHeight: 100,
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   sendButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingHorizontal: 20,
     paddingVertical: 10,
@@ -779,18 +783,18 @@ const styles = StyleSheet.create({
     minWidth: 60,
   },
   sendButtonDisabled: {
-    backgroundColor: COLORS.textSecondary,
+    backgroundColor: colors.textSecondary,
     opacity: 0.5,
   },
   sendButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   closedBanner: {
-    backgroundColor: '#FEF2F2',
+    backgroundColor: colors.errorSurface,
     borderTopWidth: 1,
-    borderTopColor: '#FECACA',
+    borderTopColor: colors.errorSurface,
     paddingVertical: 16,
     paddingHorizontal: 20,
     alignItems: 'center',
@@ -798,20 +802,20 @@ const styles = StyleSheet.create({
   closedBannerTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#991B1B',
+    color: colors.onErrorSurface,
     marginBottom: 4,
   },
   closedBannerSubtitle: {
     fontSize: 13,
-    color: '#7F1D1D',
+    color: colors.onErrorSurface,
     textAlign: 'center',
   },
   endedBanner: {
-    backgroundColor: COLORS.backgroundSecondary,
-    borderTopColor: COLORS.border,
+    backgroundColor: colors.backgroundSecondary,
+    borderTopColor: colors.border,
     paddingVertical: 10,
   },
   endedBannerText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
-});
+}));

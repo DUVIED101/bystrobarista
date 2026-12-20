@@ -111,7 +111,7 @@ export default function ComplaintDetailsPage(): React.JSX.Element {
           {t(`complaints.type.${complaint.ref.kind}`)}
         </span>
         <span
-          className={`rounded-chip px-2.5 py-1 text-xs font-semibold text-white ${COMPLAINT_STATUS_BADGE[complaint.status]}`}
+          className={`rounded-chip px-2.5 py-1 text-xs font-semibold text-on-accent ${COMPLAINT_STATUS_BADGE[complaint.status]}`}
         >
           {t(`complaints.status.${complaint.status}`)}
         </span>
@@ -125,7 +125,7 @@ export default function ComplaintDetailsPage(): React.JSX.Element {
       </p>
 
       {isTarget && (
-        <p className="mb-5 rounded-card bg-[#EFF6FF] p-3.5 text-sm text-[#1D4ED8]">
+        <p className="mb-5 rounded-card bg-info-surface p-3.5 text-sm text-on-info-surface">
           {t("complaints.anonymous")}
         </p>
       )}
@@ -183,7 +183,7 @@ export default function ComplaintDetailsPage(): React.JSX.Element {
         </section>
       ) : (
         isOpen && (
-          <p className="mb-6 rounded-card bg-[#EFF6FF] p-3.5 text-sm text-[#1D4ED8]">
+          <p className="mb-6 rounded-card bg-info-surface p-3.5 text-sm text-on-info-surface">
             {t("disputes.pendingNote")}
           </p>
         )
@@ -202,7 +202,7 @@ export default function ComplaintDetailsPage(): React.JSX.Element {
                   key={`${message.createdAt}-${index}`}
                   className={`max-w-[88%] rounded-card p-3 ${
                     mine
-                      ? "self-end bg-[#FEF3C7]"
+                      ? "self-end bg-warning-surface"
                       : "self-start bg-bg-secondary"
                   }`}
                 >
@@ -250,7 +250,7 @@ export default function ComplaintDetailsPage(): React.JSX.Element {
           <button
             type="submit"
             disabled={!reply.trim() || replyMutation.isPending}
-            className="min-h-[44px] rounded-input bg-primary px-4 text-sm font-semibold text-white disabled:opacity-50"
+            className="min-h-[44px] rounded-input bg-primary px-4 text-sm font-semibold text-on-primary disabled:opacity-50"
           >
             {t("complaints.thread.send")}
           </button>

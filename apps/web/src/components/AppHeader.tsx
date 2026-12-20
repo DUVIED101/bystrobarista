@@ -29,7 +29,7 @@ function NotificationBell(): React.JSX.Element {
     >
       <MdiIcon path={active ? mdiBell : mdiBellOutline} size={22} />
       {unreadCount > 0 && (
-        <span className="absolute -right-0.5 -top-0.5 min-w-[16px] rounded-full bg-[#EF4444] px-1 text-center text-[10px] font-bold leading-4 text-white">
+        <span className="absolute -right-0.5 -top-0.5 min-w-[16px] rounded-full bg-[#EF4444] px-1 text-center text-[10px] font-bold leading-4 text-on-accent">
           {unreadCount > 99 ? "99+" : unreadCount}
         </span>
       )}
@@ -62,7 +62,7 @@ export function AppHeader(): React.JSX.Element {
   const user = useAuthStore((s) => s.user);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-white">
+    <header className="sticky top-0 z-40 border-b border-line bg-surface">
       <div className="group mx-auto flex max-w-5xl items-center justify-between gap-3 px-4 py-3 md:gap-4">
         <BackBar />
         <Link

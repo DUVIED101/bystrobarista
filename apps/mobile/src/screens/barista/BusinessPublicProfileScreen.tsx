@@ -15,7 +15,7 @@ import { transformedImageUrl } from '../../utils/imageTransform';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
 import type { TFunction } from 'i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { BusinessService } from '@bystrobarista/core/services/BusinessService';
 import { ReviewService } from '@bystrobarista/core/services/ReviewService';
 import { safeExternalUrl } from '@bystrobarista/core/utils/safeUrl';
@@ -31,6 +31,7 @@ import type {
 } from '@bystrobarista/core/types/business';
 import type { UserId } from '@bystrobarista/core/types/ids';
 import type { UserReviewAggregate } from '@bystrobarista/core/types/review';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = NativeStackScreenProps<BaristaStackParamList, 'BusinessPublicProfile'>;
 
@@ -75,6 +76,8 @@ const socialLabel = (platform: SocialPlatform, t: TFunction): string =>
 export const BusinessPublicProfileScreen: React.FC<Props> = ({ route, navigation }) => {
   const { businessOwnerId } = route.params;
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
 
   const [business, setBusiness] = useState<Business | null>(null);
   const [branches, setBranches] = useState<Branch[]>([]);
@@ -131,7 +134,7 @@ export const BusinessPublicProfileScreen: React.FC<Props> = ({ route, navigation
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -165,7 +168,7 @@ export const BusinessPublicProfileScreen: React.FC<Props> = ({ route, navigation
             </TouchableOpacity>
           ) : (
             <View style={styles.avatarPlaceholder}>
-              <MaterialCommunityIcons name="storefront" size={36} color={COLORS.primary} />
+              <MaterialCommunityIcons name="storefront" size={36} color={colors.primary} />
             </View>
           )}
           <Text style={styles.businessName}>{business.name}</Text>
@@ -210,7 +213,7 @@ export const BusinessPublicProfileScreen: React.FC<Props> = ({ route, navigation
                 style={styles.row}
                 onPress={() => handleOpenLink(business.website!)}>
                 <View style={styles.rowIcon}>
-                  <MaterialCommunityIcons name="web" size={22} color={COLORS.text} />
+                  <MaterialCommunityIcons name="web" size={22} color={colors.text} />
                 </View>
                 <View style={styles.rowLabelWrap}>
                   <Text style={styles.rowLabel}>
@@ -231,7 +234,7 @@ export const BusinessPublicProfileScreen: React.FC<Props> = ({ route, navigation
                     <MaterialCommunityIcons
                       name={socialIconName(link.platform)}
                       size={22}
-                      color={COLORS.text}
+                      color={colors.text}
                     />
                   </View>
                   <View style={styles.rowLabelWrap}>
@@ -267,7 +270,7 @@ export const BusinessPublicProfileScreen: React.FC<Props> = ({ route, navigation
             {branches.map(branch => (
               <View key={branch.id} style={styles.row}>
                 <View style={styles.rowIcon}>
-                  <MaterialCommunityIcons name="map-marker" size={22} color={COLORS.text} />
+                  <MaterialCommunityIcons name="map-marker" size={22} color={colors.text} />
                 </View>
                 <View style={styles.rowLabelWrap}>
                   <Text style={styles.rowLabel}>{branch.name}</Text>
@@ -292,10 +295,10 @@ export const BusinessPublicProfileScreen: React.FC<Props> = ({ route, navigation
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   loadingContainer: {
     flex: 1,
@@ -304,18 +307,18 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   scrollContent: {
     paddingBottom: 32,
   },
   header: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     paddingVertical: 24,
     paddingHorizontal: 16,
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   avatarImage: {
     width: 72,
@@ -327,7 +330,7 @@ const styles = StyleSheet.create({
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
@@ -335,13 +338,13 @@ const styles = StyleSheet.create({
   businessName: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
     textAlign: 'center',
   },
   businessDescription: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 24,
     marginBottom: 8,
@@ -352,18 +355,18 @@ const styles = StyleSheet.create({
   },
   reliabilityText: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 10,
   },
   jobsCta: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 12,
     borderRadius: RADII.pill,
     marginTop: 8,
   },
   jobsCtaText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -373,15 +376,15 @@ const styles = StyleSheet.create({
   },
   section: {
     marginTop: 16,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   sectionTitle: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.4,
     paddingHorizontal: 16,
@@ -394,7 +397,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   rowIcon: {
     width: 32,
@@ -406,16 +409,16 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   rowSubLabel: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   chevron: {
     fontSize: 22,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginLeft: 8,
   },
-});
+}));

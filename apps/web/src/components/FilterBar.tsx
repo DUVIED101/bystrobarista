@@ -21,8 +21,8 @@ const DISTANCE_OPTIONS_KM = [5, 10, 25, 50];
 const chip = (active: boolean): string =>
   `rounded-full border px-3 py-1.5 text-sm font-medium whitespace-nowrap ${
     active
-      ? "border-primary bg-primary text-white"
-      : "border-line bg-white text-ink"
+      ? "border-primary bg-primary text-on-primary"
+      : "border-line bg-surface text-ink"
   }`;
 
 // Web port of mobile's FilterBar: jobType chips, metro multi-select (with

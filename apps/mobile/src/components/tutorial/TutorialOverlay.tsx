@@ -12,7 +12,7 @@ import {
 } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { selectCurrentStep, useTutorialStore } from '@bystrobarista/core/stores/tutorialStore';
 import {
   resolvePresentation,
@@ -38,6 +38,7 @@ import { pickAnchorEntries, useTutorialAnchorStore } from '../../stores/tutorial
 import { TutorialCard } from './TutorialCard';
 import { TutorialChip } from './TutorialChip';
 import { describeRoute, navigateToRoute, toTutorialRoute } from './tutorialBindings';
+import { makeStyles } from '../../theme/ThemeContext';
 
 const CARD_MAX_WIDTH = 360;
 const CARD_MARGIN = 16;
@@ -77,6 +78,7 @@ const openRoute = async (
 
 export const TutorialOverlay: React.FC = () => {
   const { t } = useTranslation();
+  const styles = useStyles();
   const status = useTutorialStore(s => s.status);
   const showReplayHint = useTutorialStore(s => s.showReplayHint);
   const holdsCount = useTutorialStore(s => s.holds.length);
@@ -461,7 +463,7 @@ export const TutorialOverlay: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   root: {
     zIndex: 100,
     elevation: 100,
@@ -478,7 +480,7 @@ const styles = StyleSheet.create({
     position: 'absolute',
     borderRadius: RADII.card,
     borderWidth: 2,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
   },
   center: {
     ...StyleSheet.absoluteFillObject,
@@ -503,4 +505,4 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: CARD_MAX_WIDTH,
   },
-});
+}));

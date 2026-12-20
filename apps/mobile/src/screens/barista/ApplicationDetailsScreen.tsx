@@ -2,7 +2,6 @@ import React, { useState, useEffect, useMemo, useRef, useCallback } from 'react'
 import {
   View,
   Text,
-  StyleSheet,
   SafeAreaView,
   ScrollView,
   TouchableOpacity,
@@ -14,7 +13,6 @@ import { useTranslation } from 'react-i18next';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useFocusEffect, type RouteProp } from '@react-navigation/native';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { EmploymentStageActions } from '../../components/EmploymentStageActions';
 import { ShiftCountdownBanner } from '../../components/ShiftCountdownBanner';
 import { Skeleton } from '../../components/Skeleton';
@@ -37,6 +35,7 @@ import {
 import type { Application, DisputeSummary } from '@bystrobarista/core/types/application';
 import type { ApplicationId, BranchId, UserId } from '@bystrobarista/core/types/ids';
 import type { ApplicationReview } from '@bystrobarista/core/types/review';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type BaristaStackParamList = {
   JobFeed: undefined;
@@ -55,6 +54,8 @@ type Props = {
 
 export const ApplicationDetailsScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
   const queryClient = useQueryClient();
   const userId = useAuthStore(s => s.user?.id);
@@ -224,7 +225,7 @@ export const ApplicationDetailsScreen: React.FC<Props> = ({ navigation, route })
       case 'expired':
         return '#6B7280';
       default:
-        return COLORS.textSecondary;
+        return colors.textSecondary;
     }
   };
 
@@ -729,8 +730,8 @@ export const ApplicationDetailsScreen: React.FC<Props> = ({ navigation, route })
               </View>
             )}
             {completedByBarista && !completedByBusiness && (
-              <View style={[styles.completionBanner, { backgroundColor: '#FEF3C7' }]}>
-                <Text style={[styles.completionText, { color: '#92400E' }]}>
+              <View style={[styles.completionBanner, { backgroundColor: colors.warningSurface }]}>
+                <Text style={[styles.completionText, { color: colors.onWarningSurface }]}>
                   {t('applications.details.completedAwaitingBusiness')}
                 </Text>
               </View>
@@ -765,7 +766,7 @@ export const ApplicationDetailsScreen: React.FC<Props> = ({ navigation, route })
                 onPress={handleMarkComplete}
                 disabled={isMarkingComplete || !canMarkComplete}>
                 {isMarkingComplete ? (
-                  <ActivityIndicator size="small" color="#fff" />
+                  <ActivityIndicator size="small" color={colors.onAccent} />
                 ) : (
                   <Text style={styles.completeButtonText}>
                     {t('applications.details.markCompleteAction')}
@@ -848,27 +849,27 @@ export const ApplicationDetailsScreen: React.FC<Props> = ({ navigation, route })
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   skeletonStatus: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
   },
   skeletonSection: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   skeletonGap: {
     marginTop: 8,
@@ -880,17 +881,17 @@ const styles = StyleSheet.create({
     paddingBottom: 20,
   },
   statusContainer: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
   },
   statusLabel: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   statusBadge: {
@@ -900,74 +901,74 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   statusText: {
-    color: '#FFFFFF',
+    color: colors.onAccent,
     fontSize: 16,
     fontWeight: '600',
   },
   appliedDate: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   section: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   jobTitle: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   businessName: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   businessNameLink: {
-    color: COLORS.primary,
+    color: colors.primary,
   },
   branchName: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 4,
   },
   metroStation: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
     marginTop: 8,
   },
   compensation: {
     fontSize: 16,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
     marginTop: 12,
   },
   coverLetter: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 22,
   },
   requirementItem: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 22,
     marginBottom: 4,
   },
   address: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 22,
     marginBottom: 4,
   },
@@ -978,21 +979,21 @@ const styles = StyleSheet.create({
   },
   detailLabel: {
     fontSize: 15,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   detailValue: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '500',
     textAlign: 'right',
     flexShrink: 1,
     marginLeft: 12,
   },
   footer: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   withdrawButton: {
     backgroundColor: '#EF4444',
@@ -1001,7 +1002,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   withdrawButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -1012,10 +1013,10 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   completeButtonDisabled: {
-    backgroundColor: COLORS.textSecondary,
+    backgroundColor: colors.textSecondary,
   },
   completeButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -1023,11 +1024,11 @@ const styles = StyleSheet.create({
     marginTop: 8,
     textAlign: 'center',
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   cancelLockedHint: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: 8,
     fontStyle: 'italic',
@@ -1049,11 +1050,11 @@ const styles = StyleSheet.create({
     paddingVertical: 14,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.textSecondary,
+    borderColor: colors.textSecondary,
     alignItems: 'center',
   },
   disputeButtonText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 15,
     fontWeight: '500',
   },
@@ -1061,39 +1062,39 @@ const styles = StyleSheet.create({
     marginTop: 12,
     padding: 12,
     borderRadius: 10,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.backgroundSecondary,
   },
   disputeStatusLabel: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 2,
   },
   disputeStatusValue: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   disputeResolutionNote: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
     lineHeight: 16,
   },
   employmentStage: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   employmentMeta: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
   },
   employmentActions: {
     marginTop: 12,
   },
   completionBanner: {
-    backgroundColor: '#D1FAE5',
+    backgroundColor: colors.successSurface,
     padding: 16,
     borderRadius: 12,
     alignItems: 'center',
@@ -1101,20 +1102,20 @@ const styles = StyleSheet.create({
   completionText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#065F46',
+    color: colors.onSuccessSurface,
   },
   reviewBanner: {
-    backgroundColor: '#FEF3C7',
+    backgroundColor: colors.warningSurface,
     paddingVertical: 14,
     paddingHorizontal: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: '#FCD34D',
+    borderColor: colors.warning,
   },
   reviewBannerText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#92400E',
+    color: colors.onWarningSurface,
   },
-});
+}));

@@ -5,7 +5,6 @@ import {
   Modal,
   Platform,
   ScrollView,
-  StyleSheet,
   Text,
   TextInput,
   TouchableOpacity,
@@ -13,10 +12,10 @@ import {
 } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityIcons';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import type { EmploymentEndReason, EmploymentSide } from '@bystrobarista/core/types/employment';
 import { endReasonLabelKey, endReasonsForSide } from '@bystrobarista/core/utils/employment';
 import { clampToEffectiveLength, effectiveTextLength } from '../utils/textLength';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 const MAX_COMMENT_LENGTH = 500;
 
@@ -34,6 +33,8 @@ export const EndEmploymentModal: React.FC<EndEmploymentModalProps> = ({
   onClose,
 }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [reason, setReason] = useState<EmploymentEndReason | null>(null);
   const [comment, setComment] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -95,7 +96,7 @@ export const EndEmploymentModal: React.FC<EndEmploymentModalProps> = ({
                   <MaterialCommunityIcons
                     name={selected ? 'radiobox-marked' : 'radiobox-blank'}
                     size={22}
-                    color={selected ? COLORS.primary : COLORS.textSecondary}
+                    color={selected ? colors.primary : colors.textSecondary}
                   />
                   <Text style={styles.reasonText} maxFontSizeMultiplier={1.6}>
                     {t(endReasonLabelKey(item))}
@@ -108,7 +109,7 @@ export const EndEmploymentModal: React.FC<EndEmploymentModalProps> = ({
               value={comment}
               onChangeText={text => setComment(clampToEffectiveLength(text, MAX_COMMENT_LENGTH))}
               placeholder={t('employment.end.commentPlaceholder')}
-              placeholderTextColor={COLORS.textSecondary}
+              placeholderTextColor={colors.textSecondary}
               style={styles.input}
               multiline
               textAlignVertical="top"
@@ -125,7 +126,7 @@ export const EndEmploymentModal: React.FC<EndEmploymentModalProps> = ({
               disabled={!reason || isSubmitting}
               accessibilityRole="button">
               {isSubmitting ? (
-                <ActivityIndicator color="#fff" />
+                <ActivityIndicator color={colors.onAccent} />
               ) : (
                 <Text style={styles.submitText} maxFontSizeMultiplier={1.6}>
                   {t('employment.end.confirm')}
@@ -149,14 +150,14 @@ export const EndEmploymentModal: React.FC<EndEmploymentModalProps> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   backdrop: {
     flex: 1,
     backgroundColor: 'rgba(0,0,0,0.4)',
     justifyContent: 'flex-end',
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderTopLeftRadius: 16,
     borderTopRightRadius: 16,
     padding: 20,
@@ -166,19 +167,19 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 6,
   },
   subtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 16,
     lineHeight: 20,
   },
   reasonLabel: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 6,
   },
   reasonRow: {
@@ -190,24 +191,24 @@ const styles = StyleSheet.create({
   },
   reasonText: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
   },
   input: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     minHeight: 80,
     maxHeight: 160,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     marginTop: 10,
   },
   counter: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'right',
     marginTop: 6,
     marginBottom: 16,
@@ -222,7 +223,7 @@ const styles = StyleSheet.create({
     opacity: 0.5,
   },
   submitText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -233,6 +234,6 @@ const styles = StyleSheet.create({
   },
   cancelText: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
-});
+}));

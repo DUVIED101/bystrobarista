@@ -58,7 +58,7 @@ export default function ShiftsPage(): React.JSX.Element {
           return (
             <div
               key={entry.id}
-              className="mb-3 rounded-card border border-line bg-white p-4"
+              className="mb-3 rounded-card border border-line bg-surface p-4"
             >
               <div className="flex items-start justify-between gap-2">
                 <Link

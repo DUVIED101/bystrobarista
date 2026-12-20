@@ -15,7 +15,6 @@ import FastImage from 'react-native-fast-image';
 import { transformedImageUrl } from '../../utils/imageTransform';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { BaristaProfileService } from '@bystrobarista/core/services/BaristaProfileService';
 import { JobService } from '@bystrobarista/core/services/JobService';
 import { JobOfferService } from '@bystrobarista/core/services/JobOfferService';
@@ -48,6 +47,8 @@ import { MetroService } from '@bystrobarista/core/utils/metro';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
 import { navigateBusinessFlow } from '../../navigation/businessFlow';
 import { resolveOfferEntry, type OfferableJobsState } from '@bystrobarista/core/utils/offerRoute';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<BusinessStackParamList, 'ViewBaristaProfile'>;
@@ -62,7 +63,7 @@ const formatMonthYearShort = (year: number, month: number): string => {
   return formatted.charAt(0).toUpperCase() + formatted.slice(1);
 };
 
-const medBookBadgeStyle = (status: MedicalBookStatus) => {
+const medBookBadgeStyle = (status: MedicalBookStatus, colors: ThemeColors) => {
   switch (status) {
     case 'valid':
       return { backgroundColor: 'rgba(39, 174, 96, 0.12)' };
@@ -71,20 +72,20 @@ const medBookBadgeStyle = (status: MedicalBookStatus) => {
     case 'expired':
       return { backgroundColor: 'rgba(231, 76, 60, 0.14)' };
     default:
-      return { backgroundColor: COLORS.backgroundSecondary };
+      return { backgroundColor: colors.backgroundSecondary };
   }
 };
 
-const medBookBadgeTextStyle = (status: MedicalBookStatus) => {
+const medBookBadgeTextStyle = (status: MedicalBookStatus, colors: ThemeColors) => {
   switch (status) {
     case 'valid':
-      return { color: COLORS.success };
+      return { color: colors.success };
     case 'expiringSoon':
-      return { color: COLORS.warning };
+      return { color: colors.warning };
     case 'expired':
-      return { color: COLORS.error };
+      return { color: colors.error };
     default:
-      return { color: COLORS.textSecondary };
+      return { color: colors.textSecondary };
   }
 };
 
@@ -92,6 +93,8 @@ export const ViewBaristaProfileScreen: React.FC<Props> = ({ navigation, route })
   const { baristaId } = route.params;
   const currentUser = useAuthStore(state => state.user);
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const scrollRef = useRef<ScrollView>(null);
 
   const [profile, setProfile] = useState<BaristaProfile | null>(null);
@@ -198,7 +201,7 @@ export const ViewBaristaProfileScreen: React.FC<Props> = ({ navigation, route })
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -218,7 +221,7 @@ export const ViewBaristaProfileScreen: React.FC<Props> = ({ navigation, route })
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor={COLORS.primary}
+            tintColor={colors.primary}
           />
         }>
         <View style={styles.header}>
@@ -382,8 +385,8 @@ export const ViewBaristaProfileScreen: React.FC<Props> = ({ navigation, route })
           return (
             <View style={styles.section}>
               <Text style={styles.sectionTitle}>{t('medicalBook.label')}</Text>
-              <View style={[styles.medBookBadge, medBookBadgeStyle(medStatus)]}>
-                <Text style={[styles.medBookBadgeText, medBookBadgeTextStyle(medStatus)]}>
+              <View style={[styles.medBookBadge, medBookBadgeStyle(medStatus, colors)]}>
+                <Text style={[styles.medBookBadgeText, medBookBadgeTextStyle(medStatus, colors)]}>
                   {t(`medicalBook.status.${medStatus}`, {
                     date: profile.medicalBookExpiresOn
                       ? new Date(profile.medicalBookExpiresOn).toLocaleDateString(
@@ -565,10 +568,10 @@ export const ViewBaristaProfileScreen: React.FC<Props> = ({ navigation, route })
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   loadingContainer: {
     flex: 1,
@@ -584,9 +587,9 @@ const styles = StyleSheet.create({
   header: {
     flexDirection: 'row',
     padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   avatarContainer: {
     marginRight: 16,
@@ -600,14 +603,14 @@ const styles = StyleSheet.create({
     width: 80,
     height: 80,
     borderRadius: 40,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
   },
   avatarInitials: {
     fontSize: 28,
     fontWeight: 'bold',
-    color: '#fff',
+    color: colors.onPrimary,
   },
   headerInfo: {
     flex: 1,
@@ -616,16 +619,16 @@ const styles = StyleSheet.create({
   name: {
     fontSize: 22,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   city: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
   },
   experience: {
     fontSize: 14,
-    color: COLORS.primary,
+    color: colors.primary,
     marginTop: 8,
     fontWeight: '600',
   },
@@ -638,20 +641,20 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 14,
     paddingHorizontal: 20,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     marginTop: 12,
   },
   reviewsLinkLabel: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   reviewsLinkChevron: {
     fontSize: 22,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   reportInlineSlot: {
     marginTop: 6,
@@ -659,27 +662,27 @@ const styles = StyleSheet.create({
     alignSelf: 'flex-start',
   },
   section: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 20,
     marginTop: 12,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   sectionTitle: {
     fontSize: 18,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   bioText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 24,
   },
   infoText: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   chipsContainer: {
     flexDirection: 'row',
@@ -690,11 +693,11 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     paddingHorizontal: 16,
     borderRadius: 999,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
   },
   chipText: {
     fontSize: 14,
-    color: '#fff',
+    color: colors.onPrimary,
     fontWeight: '500',
   },
   dayRow: {
@@ -707,26 +710,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
     paddingVertical: 6,
     borderRadius: 999,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     alignItems: 'center',
   },
   dayChipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   dayChipText: {
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
   },
   dayChipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontWeight: '600',
   },
   certificationItem: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
     paddingVertical: 4,
   },
   medBookBadge: {
@@ -750,27 +753,27 @@ const styles = StyleSheet.create({
   },
   workExpTotal: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontWeight: '500',
   },
   workExpRow: {
     paddingVertical: 10,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   workExpTitle: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   workExpRange: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   workExpDescription: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     marginTop: 4,
   },
   portfolioGrid: {
@@ -788,7 +791,7 @@ const styles = StyleSheet.create({
     marginTop: 16,
   },
   messageButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingVertical: 16,
     alignItems: 'center',
@@ -797,12 +800,12 @@ const styles = StyleSheet.create({
   messageButtonText: {
     fontSize: 16,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onPrimary,
   },
   offerJobHint: {
     marginTop: 8,
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
   },
   reliabilityRow: {
@@ -810,6 +813,6 @@ const styles = StyleSheet.create({
   },
   reliabilityText: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
-});
+}));

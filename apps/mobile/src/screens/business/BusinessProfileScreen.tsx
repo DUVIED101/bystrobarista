@@ -16,7 +16,7 @@ import MaterialCommunityIcons from 'react-native-vector-icons/MaterialCommunityI
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
 import { BusinessService } from '@bystrobarista/core/services/BusinessService';
 import { ReviewService } from '@bystrobarista/core/services/ReviewService';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
@@ -31,6 +31,7 @@ import type { UserReviewAggregate } from '@bystrobarista/core/types/review';
 import type { BusinessProfileStackParamList } from '../../navigation/BusinessProfileStack';
 import type { TFunction } from 'i18next';
 import { TutorialAnchor } from '../../components/tutorial/TutorialAnchor';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = NativeStackScreenProps<BusinessProfileStackParamList, 'BusinessProfileHome'>;
 
@@ -74,6 +75,8 @@ const socialLabel = (platform: SocialPlatform, t: TFunction): string =>
 
 export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const userId = useAuthStore(s => s.user?.id) as UserId | undefined;
   const unreadCount = useNotificationFeedStore(s => s.unreadCount);
 
@@ -154,7 +157,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
     return (
       <SafeAreaView style={styles.container} edges={['left', 'right']}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -185,7 +188,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
           <MaterialCommunityIcons
             name="storefront-outline"
             size={56}
-            color={COLORS.textSecondary}
+            color={colors.textSecondary}
           />
           <Text style={styles.emptyTitle}>{t('businessProfile.noBusinessTitle')}</Text>
           <Text style={styles.emptySubtitle}>{t('businessProfile.noBusinessSubtitle')}</Text>
@@ -233,7 +236,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor={COLORS.primary}
+            tintColor={colors.primary}
           />
         }>
         <View style={styles.header}>
@@ -249,7 +252,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
             </TouchableOpacity>
           ) : (
             <View style={styles.avatarPlaceholder}>
-              <MaterialCommunityIcons name="storefront" size={36} color={COLORS.primary} />
+              <MaterialCommunityIcons name="storefront" size={36} color={colors.primary} />
             </View>
           )}
           <Text style={styles.businessName}>{business.name}</Text>
@@ -260,7 +263,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
           )}
           {business.isVerified ? (
             <View style={styles.verifiedBadge}>
-              <MaterialCommunityIcons name="check-decagram" size={16} color={COLORS.success} />
+              <MaterialCommunityIcons name="check-decagram" size={16} color={colors.success} />
               <Text style={styles.verifiedText}>{t('businessProfile.verified')}</Text>
             </View>
           ) : (
@@ -268,13 +271,13 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
               <MaterialCommunityIcons
                 name="alert-circle-outline"
                 size={16}
-                color={COLORS.warning}
+                color={colors.warning}
               />
               <Text style={styles.unverifiedText}>{t('businessProfile.unverified')}</Text>
             </View>
           )}
           <TouchableOpacity style={styles.editButton} onPress={handleEditProfile}>
-            <MaterialCommunityIcons name="pencil-outline" size={16} color={COLORS.primary} />
+            <MaterialCommunityIcons name="pencil-outline" size={16} color={colors.primary} />
             <Text style={styles.editButtonText}>{t('businessProfile.editProfile')}</Text>
           </TouchableOpacity>
         </View>
@@ -287,7 +290,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
                 style={styles.row}
                 onPress={() => handleOpenLink(business.website!)}>
                 <View style={styles.rowIcon}>
-                  <MaterialCommunityIcons name="web" size={22} color={COLORS.text} />
+                  <MaterialCommunityIcons name="web" size={22} color={colors.text} />
                 </View>
                 <View style={styles.rowLabelWrap}>
                   <Text style={styles.rowLabel}>{t('businessProfile.website')}</Text>
@@ -306,7 +309,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
                     <MaterialCommunityIcons
                       name={socialIconName(link.platform)}
                       size={22}
-                      color={COLORS.text}
+                      color={colors.text}
                     />
                   </View>
                   <View style={styles.rowLabelWrap}>
@@ -339,7 +342,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
 
           <TouchableOpacity style={styles.row} onPress={handleManageBranches}>
             <View style={styles.rowIcon}>
-              <MaterialCommunityIcons name="map-marker-multiple" size={22} color={COLORS.text} />
+              <MaterialCommunityIcons name="map-marker-multiple" size={22} color={colors.text} />
             </View>
             <View style={styles.rowLabelWrap}>
               <Text style={styles.rowLabel}>{t('businessProfile.branches')}</Text>
@@ -350,7 +353,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
 
           <TouchableOpacity style={styles.row} onPress={handleReviews}>
             <View style={styles.rowIcon}>
-              <MaterialCommunityIcons name="star-outline" size={22} color={COLORS.text} />
+              <MaterialCommunityIcons name="star-outline" size={22} color={colors.text} />
             </View>
             <View style={styles.rowLabelWrap}>
               <Text style={styles.rowLabel}>{t('businessProfile.reviews')}</Text>
@@ -369,7 +372,7 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
                 })
               }>
               <View style={styles.rowIcon}>
-                <MaterialCommunityIcons name="shield-check-outline" size={22} color={COLORS.text} />
+                <MaterialCommunityIcons name="shield-check-outline" size={22} color={colors.text} />
               </View>
               <View style={styles.rowLabelWrap}>
                 <Text style={styles.rowLabel}>{t('reliability.sectionTitle')}</Text>
@@ -396,10 +399,10 @@ export const BusinessProfileScreen: React.FC<Props> = ({ navigation }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   loadingContainer: {
     flex: 1,
@@ -416,24 +419,24 @@ const styles = StyleSheet.create({
   emptyTitle: {
     fontSize: 18,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     textAlign: 'center',
     marginTop: 8,
   },
   emptySubtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: 12,
   },
   emptyCta: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 14,
     borderRadius: RADII.pill,
   },
   emptyCtaText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 15,
     fontWeight: '600',
   },
@@ -441,18 +444,18 @@ const styles = StyleSheet.create({
     paddingBottom: 32,
   },
   header: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     paddingVertical: 24,
     paddingHorizontal: 16,
     alignItems: 'center',
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   avatarPlaceholder: {
     width: 72,
     height: 72,
     borderRadius: 36,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 12,
@@ -465,7 +468,7 @@ const styles = StyleSheet.create({
   },
   businessDescription: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 24,
     marginBottom: 8,
@@ -477,18 +480,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: RADII.pill,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     marginTop: 12,
   },
   editButtonText: {
     fontSize: 13,
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   businessName: {
     fontSize: 20,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
     textAlign: 'center',
   },
@@ -503,7 +506,7 @@ const styles = StyleSheet.create({
   },
   verifiedText: {
     fontSize: 12,
-    color: COLORS.success,
+    color: colors.success,
     fontWeight: '600',
   },
   unverifiedBadge: {
@@ -517,20 +520,20 @@ const styles = StyleSheet.create({
   },
   unverifiedText: {
     fontSize: 12,
-    color: COLORS.warning,
+    color: colors.warning,
     fontWeight: '600',
   },
   section: {
     marginTop: 16,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderTopWidth: 1,
     borderBottomWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   sectionTitle: {
     fontSize: 12,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textTransform: 'uppercase',
     letterSpacing: 0.4,
     paddingHorizontal: 16,
@@ -543,7 +546,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     paddingVertical: 14,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   rowIcon: {
     width: 32,
@@ -555,16 +558,16 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
   },
   rowSubLabel: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 2,
   },
   chevron: {
     fontSize: 22,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginLeft: 8,
   },
-});
+}));

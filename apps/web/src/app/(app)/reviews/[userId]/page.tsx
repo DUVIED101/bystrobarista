@@ -32,7 +32,7 @@ export default function UserReviewsPage(): React.JSX.Element {
     <div className="mx-auto max-w-2xl">
       <h1 className="mb-4 text-2xl font-bold">{t("reviews.title")}</h1>
 
-      <div className="mb-4 rounded-card border border-line bg-white p-4 text-center">
+      <div className="mb-4 rounded-card border border-line bg-surface p-4 text-center">
         {aggregate && aggregate.reviewCount > 0 ? (
           <StarRow
             rating={aggregate.averageRating}
@@ -56,7 +56,7 @@ export default function UserReviewsPage(): React.JSX.Element {
         reviews.map((review) => (
           <div
             key={review.id}
-            className="mb-3 rounded-card border border-line bg-white p-4"
+            className="mb-3 rounded-card border border-line bg-surface p-4"
           >
             <div className="flex items-center justify-between">
               <StarRow rating={review.rating} showValue />

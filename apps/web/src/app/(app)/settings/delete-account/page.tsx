@@ -172,18 +172,18 @@ export default function DeleteAccountPage(): React.JSX.Element {
           className="flex flex-col gap-4"
         >
           {activeJobsCount > 0 && (
-            <div className="rounded-card border border-[#FCD34D] bg-[#FEF3C7] p-4">
-              <p className="mb-2 text-sm text-[#92400E]">
+            <div className="rounded-card border border-warning bg-warning-surface p-4">
+              <p className="mb-2 text-sm text-on-warning-surface">
                 {t("settings.delete.activeJobsWarning", {
                   count: activeJobsCount,
                 })}
               </p>
-              <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-[#92400E]">
+              <label className="flex cursor-pointer items-center gap-2 text-sm font-medium text-on-warning-surface">
                 <input
                   type="checkbox"
                   checked={forceChecked}
                   onChange={(e) => setForceChecked(e.target.checked)}
-                  className="h-4 w-4 accent-[#92400E]"
+                  className="h-4 w-4 accent-on-warning-surface"
                 />
                 {t("settings.delete.forceCheckbox")}
               </label>
@@ -285,7 +285,7 @@ export default function DeleteAccountPage(): React.JSX.Element {
           <button
             type="submit"
             disabled={!canSubmit}
-            className="rounded-card bg-error px-4 py-3 text-sm font-semibold text-white disabled:opacity-50"
+            className="rounded-card bg-error px-4 py-3 text-sm font-semibold text-on-accent disabled:opacity-50"
           >
             {t("settings.delete.submit")}
           </button>

@@ -1,8 +1,8 @@
 import React from 'react';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
+import { useThemeColors } from '../theme/ThemeContext';
 import { SettingsStack, type SettingsStackParamList } from './SettingsStack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import type { NavigatorScreenParams } from '@react-navigation/native';
 
 export type BusinessProfileStackParamList = {
@@ -21,11 +21,12 @@ const Stack = createNativeStackNavigator<BusinessProfileStackParamList>();
 
 export const BusinessProfileStack: React.FC = () => {
   const { t } = useTranslation();
+  const colors = useThemeColors();
   return (
     <Stack.Navigator
       screenOptions={{
-        headerStyle: { backgroundColor: COLORS.background },
-        headerTintColor: COLORS.text,
+        headerStyle: { backgroundColor: colors.surface },
+        headerTintColor: colors.text,
         headerShadowVisible: false,
         headerBackTitleVisible: false,
       }}>

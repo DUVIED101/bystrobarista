@@ -3,12 +3,12 @@ import { View, Text, StyleSheet, ScrollView, Switch, ActivityIndicator } from 'r
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
 import { NotificationPreferencesService } from '@bystrobarista/core/services/NotificationPreferencesService';
 import type { UserId } from '@bystrobarista/core/types/ids';
 import type { UpdateNotificationPreferences } from '@bystrobarista/core/types/notificationPreferences';
 import { showErrorToast } from '../../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type PrefKey = keyof UpdateNotificationPreferences;
 
@@ -94,6 +94,8 @@ const BUSINESS_PREF_ROWS: ReadonlyArray<PrefRow> = [
 export const NotificationsScreen: React.FC = () => {
   const navigation = useNavigation();
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const userId = useAuthStore(s => s.user?.id);
   const accountType = useAuthStore(s => s.user?.accountType);
   const prefRows = accountType === 'business' ? BUSINESS_PREF_ROWS : BARISTA_PREF_ROWS;
@@ -166,7 +168,7 @@ export const NotificationsScreen: React.FC = () => {
   if (isLoading) {
     return (
       <SafeAreaView style={styles.container} edges={[]}>
-        <ActivityIndicator style={styles.loading} color={COLORS.primary} />
+        <ActivityIndicator style={styles.loading} color={colors.primary} />
       </SafeAreaView>
     );
   }
@@ -183,7 +185,7 @@ export const NotificationsScreen: React.FC = () => {
                 <Switch
                   value={prefs[row.key]}
                   onValueChange={v => handleToggle(row.key, v)}
-                  trackColor={{ false: COLORS.border, true: COLORS.primary }}
+                  trackColor={{ false: colors.border, true: colors.primary }}
                   thumbColor="#fff"
                 />
               </View>
@@ -195,10 +197,10 @@ export const NotificationsScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   loading: {
     flex: 1,
@@ -207,7 +209,7 @@ const styles = StyleSheet.create({
     paddingVertical: 16,
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     marginHorizontal: 16,
     borderRadius: 12,
     overflow: 'hidden',
@@ -222,13 +224,13 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
     marginRight: 12,
   },
   separator: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     marginLeft: 16,
   },
-});
+}));

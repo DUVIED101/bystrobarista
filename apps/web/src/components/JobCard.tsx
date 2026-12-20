@@ -27,11 +27,11 @@ const formatShiftDate = (date: string, locale: string): string => {
 };
 
 const STATUS_CLASSES: Record<Job["status"], string> = {
-  open: "bg-success",
-  in_review: "bg-warning",
-  filled: "bg-ink-secondary",
-  expired: "bg-error",
-  cancelled: "bg-error",
+  open: "bg-success text-on-accent",
+  in_review: "bg-warning text-on-accent",
+  filled: "bg-ink-secondary text-surface",
+  expired: "bg-error text-on-accent",
+  cancelled: "bg-error text-on-accent",
 };
 
 const getStatusText = (status: Job["status"], t: TFunction): string => {
@@ -111,7 +111,7 @@ export const JobCard = React.memo<JobCardProps>(function JobCard({
     <Link
       href={`/jobs/${job.id}`}
       data-tour={tourKey}
-      className="mb-3 block rounded-card border border-line bg-white p-4 shadow-sm transition-shadow hover:shadow-md"
+      className="mb-3 block rounded-card border border-line bg-surface p-4 shadow-sm transition-shadow hover:shadow-md"
     >
       <div className="mb-2 flex items-start justify-between gap-2">
         <h3 className="flex-1 text-lg font-bold">{job.title}</h3>
@@ -122,7 +122,7 @@ export const JobCard = React.memo<JobCardProps>(function JobCard({
             </span>
           )}
           <span
-            className={`rounded-chip px-2 py-1 text-xs font-semibold text-white ${STATUS_CLASSES[job.status]}`}
+            className={`rounded-chip px-2 py-1 text-xs font-semibold ${STATUS_CLASSES[job.status]}`}
           >
             {statusText}
           </span>
@@ -150,7 +150,7 @@ export const JobCard = React.memo<JobCardProps>(function JobCard({
               {jobTypeText}
             </span>
             {hasUrgentTag && (
-              <span className="rounded-chip bg-error px-2.5 py-1 text-xs font-medium text-white">
+              <span className="rounded-chip bg-error px-2.5 py-1 text-xs font-medium text-on-accent">
                 {t("jobs.urgent")}
               </span>
             )}

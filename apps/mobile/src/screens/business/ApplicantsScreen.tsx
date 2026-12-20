@@ -3,7 +3,6 @@ import { useFocusEffect, type RouteProp } from '@react-navigation/native';
 import {
   View,
   Text,
-  StyleSheet,
   SafeAreaView,
   FlatList,
   ActivityIndicator,
@@ -17,7 +16,6 @@ import { useTranslation } from 'react-i18next';
 import FastImage from 'react-native-fast-image';
 import { transformedImageUrl } from '../../utils/imageTransform';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ApplicationService } from '@bystrobarista/core/services/ApplicationService';
 import { ChatService } from '@bystrobarista/core/services/ChatService';
 import { JobService } from '@bystrobarista/core/services/JobService';
@@ -48,13 +46,15 @@ import type { ApplicationReview } from '@bystrobarista/core/types/review';
 import type { BusinessStackParamList } from '../../navigation/BusinessStack';
 import type { TFunction } from 'i18next';
 import { showErrorToast, showSuccessToast } from '../../stores/errorToastStore';
+import type { ThemeColors } from '@bystrobarista/core/config/theme';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = {
   navigation: NativeStackNavigationProp<BusinessStackParamList, 'Applicants'>;
   route: RouteProp<BusinessStackParamList, 'Applicants'>;
 };
 
-const getStatusColor = (status: ApplicationStatus): string => {
+const getStatusColor = (status: ApplicationStatus, colors: ThemeColors): string => {
   switch (status) {
     case 'accepted':
       return '#10B981';
@@ -67,7 +67,7 @@ const getStatusColor = (status: ApplicationStatus): string => {
     case 'expired':
       return '#6B7280';
     default:
-      return COLORS.textSecondary;
+      return '#6B7280';
   }
 };
 
@@ -163,6 +163,8 @@ const ApplicantItem = React.memo<ApplicantItemProps>(
     t,
   }) => {
     const { i18n } = useTranslation();
+    const styles = useStyles();
+    const colors = useThemeColors();
     const handleAccept = useCallback(() => onAccept(applicationId), [onAccept, applicationId]);
     const handleReject = useCallback(() => onReject(applicationId), [onReject, applicationId]);
     const handleCancelShift = useCallback(
@@ -206,7 +208,7 @@ const ApplicantItem = React.memo<ApplicantItemProps>(
       displayName = baristaProfile.lastName.trim();
     }
 
-    const statusColor = getStatusColor(application.status);
+    const statusColor = getStatusColor(application.status, colors);
     const statusText = getStatusText(application.status, t);
     const isActionable = application.status === 'pending' || application.status === 'under_review';
     // Permanent hires end through the employment lifecycle, never through the
@@ -284,7 +286,7 @@ const ApplicantItem = React.memo<ApplicantItemProps>(
               onPress={handleConfirmCompletion}
               disabled={isProcessing || !canConfirmCompletion}>
               {isProcessing ? (
-                <ActivityIndicator size="small" color="#fff" />
+                <ActivityIndicator size="small" color={colors.onAccent} />
               ) : (
                 <Text style={styles.confirmCompletionButtonText}>
                   {t('applicants.confirmCompletion')}
@@ -368,7 +370,7 @@ const ApplicantItem = React.memo<ApplicantItemProps>(
               onPress={handleAccept}
               disabled={isProcessing}>
               {isProcessing ? (
-                <ActivityIndicator size="small" color="#fff" />
+                <ActivityIndicator size="small" color={colors.onAccent} />
               ) : (
                 <Text style={styles.actionButtonText}>{t('applicants.accept')}</Text>
               )}
@@ -378,7 +380,7 @@ const ApplicantItem = React.memo<ApplicantItemProps>(
               onPress={handleReject}
               disabled={isProcessing}>
               {isProcessing ? (
-                <ActivityIndicator size="small" color="#fff" />
+                <ActivityIndicator size="small" color={colors.onAccent} />
               ) : (
                 <Text style={styles.actionButtonText}>{t('applicants.reject')}</Text>
               )}
@@ -395,6 +397,8 @@ export const ApplicantsScreen: React.FC<Props> = ({ navigation, route }) => {
   const user = useAuthStore(s => s.user);
 
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [applications, setApplications] = useState<Application[]>([]);
   const [pendingOffers, setPendingOffers] = useState<JobOffer[]>([]);
   const [cancellingOfferIds, setCancellingOfferIds] = useState<Set<string>>(new Set());
@@ -991,7 +995,7 @@ export const ApplicantsScreen: React.FC<Props> = ({ navigation, route }) => {
           <RefreshControl
             refreshing={isRefreshing}
             onRefresh={handleRefresh}
-            tintColor={COLORS.primary}
+            tintColor={colors.primary}
           />
         }
       />
@@ -1012,19 +1016,19 @@ export const ApplicantsScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   skeletonList: {
     padding: 16,
   },
   skeletonCard: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     padding: 16,
     marginBottom: 12,
   },
@@ -1045,29 +1049,29 @@ const styles = StyleSheet.create({
   header: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 4,
   },
   subtitle: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   listContent: {
     padding: 16,
   },
   applicantCard: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   applicantHeader: {
     flexDirection: 'row',
@@ -1090,7 +1094,7 @@ const styles = StyleSheet.create({
     width: 48,
     height: 48,
     borderRadius: 24,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 12,
@@ -1098,7 +1102,7 @@ const styles = StyleSheet.create({
   avatarPlaceholderText: {
     fontSize: 20,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onPrimary,
   },
   applicantInfo: {
     flex: 1,
@@ -1106,12 +1110,12 @@ const styles = StyleSheet.create({
   baristaName: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 2,
   },
   experienceText: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   statusBadge: {
     paddingHorizontal: 12,
@@ -1122,28 +1126,28 @@ const styles = StyleSheet.create({
   statusText: {
     fontSize: 12,
     fontWeight: '600',
-    color: '#fff',
+    color: colors.onAccent,
   },
   coverLetterContainer: {
     marginBottom: 12,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   coverLetterLabel: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   coverLetterText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 20,
   },
   appliedDate: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 12,
   },
   viewProfileButton: {
@@ -1151,14 +1155,14 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     alignItems: 'center',
     marginBottom: 12,
   },
   viewProfileButtonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   actionButtons: {
     flexDirection: 'row',
@@ -1178,7 +1182,7 @@ const styles = StyleSheet.create({
     backgroundColor: '#EF4444',
   },
   actionButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -1189,12 +1193,12 @@ const styles = StyleSheet.create({
   emptyText: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     paddingHorizontal: 32,
   },
@@ -1206,13 +1210,13 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     marginBottom: 12,
   },
   chatButtonText: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   unreadBadge: {
     position: 'absolute',
@@ -1226,7 +1230,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 6,
   },
   unreadBadgeText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 12,
     fontWeight: '600',
   },
@@ -1238,10 +1242,10 @@ const styles = StyleSheet.create({
     marginBottom: 12,
   },
   confirmCompletionButtonDisabled: {
-    backgroundColor: COLORS.textSecondary,
+    backgroundColor: '#6B7280',
   },
   confirmCompletionButtonText: {
-    color: '#fff',
+    color: colors.onAccent,
     fontSize: 14,
     fontWeight: '600',
   },
@@ -1250,7 +1254,7 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     textAlign: 'center',
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   cancelShiftButton: {
     paddingVertical: 12,
@@ -1269,44 +1273,44 @@ const styles = StyleSheet.create({
     marginBottom: 12,
     paddingTop: 12,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
     gap: 8,
   },
   employmentTitle: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   employmentStage: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   reviewBanner: {
     marginTop: 8,
-    backgroundColor: '#FEF3C7',
+    backgroundColor: colors.warningSurface,
     paddingVertical: 12,
     paddingHorizontal: 14,
     borderRadius: 12,
     borderWidth: 1,
-    borderColor: '#FCD34D',
+    borderColor: colors.warning,
   },
   reviewBannerText: {
     fontSize: 14,
     fontWeight: '600',
-    color: '#92400E',
+    color: colors.onWarningSurface,
   },
   pendingOffersSection: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     marginBottom: 16,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   pendingOffersTitle: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   pendingOfferRow: {
@@ -1315,7 +1319,7 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     paddingVertical: 12,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   pendingOfferTappable: {
     flex: 1,
@@ -1332,19 +1336,19 @@ const styles = StyleSheet.create({
     width: 36,
     height: 36,
     borderRadius: 18,
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     justifyContent: 'center',
     alignItems: 'center',
     marginRight: 10,
   },
   pendingOfferAvatarText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 14,
     fontWeight: '600',
   },
   pendingOfferInfo: { flex: 1 },
-  pendingOfferName: { fontSize: 15, fontWeight: '600', color: COLORS.text },
-  pendingOfferDate: { fontSize: 12, color: COLORS.textSecondary, marginTop: 2 },
+  pendingOfferName: { fontSize: 15, fontWeight: '600', color: colors.text },
+  pendingOfferDate: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
   pendingOfferCancelButton: {
     paddingVertical: 8,
     paddingHorizontal: 12,
@@ -1363,11 +1367,11 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.textSecondary,
+    borderColor: colors.textSecondary,
     alignItems: 'center',
   },
   disputeButtonText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 13,
     fontWeight: '500',
   },
@@ -1375,16 +1379,16 @@ const styles = StyleSheet.create({
     marginTop: 8,
     padding: 12,
     borderRadius: 10,
-    backgroundColor: '#F3F4F6',
+    backgroundColor: colors.backgroundSecondary,
   },
   disputeStatusLabel: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 2,
   },
   disputeStatusValue: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
-});
+}));

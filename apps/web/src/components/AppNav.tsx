@@ -42,7 +42,7 @@ type NavItem = {
 function NavBadge({ count }: { count: number }): React.JSX.Element | null {
   if (count <= 0) return null;
   return (
-    <span className="absolute -right-2 -top-1 min-w-[16px] rounded-full bg-[#EF4444] px-1 text-center text-[10px] font-bold leading-4 text-white">
+    <span className="absolute -right-2 -top-1 min-w-[16px] rounded-full bg-[#EF4444] px-1 text-center text-[10px] font-bold leading-4 text-on-accent">
       {count > 99 ? "99+" : count}
     </span>
   );
@@ -164,7 +164,7 @@ export function MobileTabBar(): React.JSX.Element {
 
   return (
     <nav
-      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-white pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 flex border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
       aria-label="Основная навигация"
     >
       {items.map((item) => {

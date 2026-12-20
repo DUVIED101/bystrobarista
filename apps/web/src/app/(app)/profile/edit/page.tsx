@@ -80,8 +80,8 @@ const toIso = (d: Date): string => {
 const chip = (active: boolean): string =>
   `rounded-full border px-3 py-1.5 text-sm font-medium whitespace-nowrap ${
     active
-      ? "border-primary bg-primary text-white"
-      : "border-line bg-white text-ink"
+      ? "border-primary bg-primary text-on-primary"
+      : "border-line bg-surface text-ink"
   }`;
 
 const sectionLabel = "text-sm font-medium text-ink";
@@ -387,7 +387,7 @@ function BaristaProfileEditWizard(): React.JSX.Element {
               aria-current={i === currentStep ? "step" : undefined}
               className={`flex h-7 w-7 items-center justify-center rounded-full text-xs font-semibold ${
                 i <= currentStep
-                  ? "bg-primary text-white"
+                  ? "bg-primary text-on-primary"
                   : "bg-bg-secondary text-ink-secondary"
               }`}
             >
@@ -400,7 +400,7 @@ function BaristaProfileEditWizard(): React.JSX.Element {
         ))}
       </ol>
 
-      <div className="mt-6 rounded-card border border-line bg-white p-4 sm:p-6">
+      <div className="mt-6 rounded-card border border-line bg-surface p-4 sm:p-6">
         <h2 className="text-lg font-semibold">
           {t(`baristaSetup.step${currentStep + 1}Title`)}
         </h2>
@@ -810,7 +810,7 @@ function BaristaProfileEditWizard(): React.JSX.Element {
             onClick={handleNext}
             disabled={saving}
             data-tour="profile.wizardFooter"
-            className="flex-1 rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="flex-1 rounded-card bg-primary px-4 py-2.5 text-sm font-semibold text-on-primary disabled:opacity-50"
           >
             {saving
               ? t("baristaProfileScreen.saving")

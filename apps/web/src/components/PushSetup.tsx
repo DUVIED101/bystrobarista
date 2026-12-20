@@ -124,7 +124,7 @@ export function PushSetup(): React.JSX.Element | null {
     <div
       role="dialog"
       aria-live="polite"
-      className="mx-auto mb-4 max-w-5xl rounded-card border border-line bg-white p-4 shadow-sm"
+      className="mx-auto mb-4 max-w-5xl rounded-card border border-line bg-surface p-4 shadow-sm"
     >
       <p className="font-semibold">{t("push.prompt.title")}</p>
       <p className="mt-1 text-sm text-ink-secondary">{t("push.prompt.body")}</p>
@@ -133,7 +133,7 @@ export function PushSetup(): React.JSX.Element | null {
           type="button"
           onClick={() => void handleEnable()}
           disabled={busy}
-          className="rounded-input bg-primary px-4 py-2 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-input bg-primary px-4 py-2 text-sm font-semibold text-on-primary disabled:opacity-50"
         >
           {t("push.prompt.enable")}
         </button>

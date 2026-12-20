@@ -4,8 +4,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useTranslation } from 'react-i18next';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import type { SettingsStackParamList } from '../../navigation/SettingsStack';
+import { makeStyles } from '../../theme/ThemeContext';
 
 type Navigation = NativeStackNavigationProp<SettingsStackParamList, 'Documents'>;
 
@@ -14,18 +14,22 @@ type RowProps = {
   onPress: () => void;
 };
 
-const DocumentRow: React.FC<RowProps> = ({ label, onPress }) => (
-  <TouchableOpacity activeOpacity={0.6} onPress={onPress}>
-    <View style={styles.row}>
-      <Text style={styles.rowLabel}>{label}</Text>
-      <Text style={styles.chevron}>{'>'}</Text>
-    </View>
-  </TouchableOpacity>
-);
+const DocumentRow: React.FC<RowProps> = ({ label, onPress }) => {
+  const styles = useStyles();
+  return (
+    <TouchableOpacity activeOpacity={0.6} onPress={onPress}>
+      <View style={styles.row}>
+        <Text style={styles.rowLabel}>{label}</Text>
+        <Text style={styles.chevron}>{'>'}</Text>
+      </View>
+    </TouchableOpacity>
+  );
+};
 
 export const DocumentsScreen: React.FC = () => {
   const navigation = useNavigation<Navigation>();
   const { t } = useTranslation();
+  const styles = useStyles();
 
   useLayoutEffect(() => {
     navigation.setOptions({ title: t('settings.items.documents') });
@@ -69,16 +73,16 @@ export const DocumentsScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   scrollContent: {
     paddingVertical: 16,
   },
   card: {
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.surface,
     marginHorizontal: 16,
     borderRadius: 12,
     overflow: 'hidden',
@@ -93,17 +97,17 @@ const styles = StyleSheet.create({
   },
   rowLabel: {
     fontSize: 16,
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
   },
   chevron: {
     fontSize: 18,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginLeft: 12,
   },
   separator: {
     height: StyleSheet.hairlineWidth,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
     marginLeft: 16,
   },
-});
+}));

@@ -10,9 +10,9 @@ import {
 const buttonClasses = (
   style?: "default" | "cancel" | "destructive",
 ): string => {
-  if (style === "destructive") return "bg-error text-white";
+  if (style === "destructive") return "bg-error text-on-accent";
   if (style === "cancel") return "bg-bg-secondary text-ink";
-  return "bg-primary text-white";
+  return "bg-primary text-on-primary";
 };
 
 // Renders core-initiated alerts (getPlatform().alert.show) as a modal.
@@ -35,7 +35,7 @@ export function AlertHost(): React.JSX.Element | null {
       aria-modal="true"
       aria-labelledby="bb-alert-title"
     >
-      <div className="w-full max-w-sm rounded-card bg-white p-6 shadow-xl">
+      <div className="w-full max-w-sm rounded-card bg-surface p-6 shadow-xl">
         <h2 id="bb-alert-title" className="text-lg font-semibold">
           {current.title}
         </h2>

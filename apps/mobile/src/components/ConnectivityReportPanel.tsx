@@ -1,21 +1,13 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import {
-  View,
-  Text,
-  StyleSheet,
-  TouchableOpacity,
-  ActivityIndicator,
-  TextInput,
-  Switch,
-} from 'react-native';
+import { View, Text, TouchableOpacity, ActivityIndicator, TextInput, Switch } from 'react-native';
 import { useTranslation } from 'react-i18next';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { SUPABASE_URL } from '@env';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { useDiagnosticsStore } from '../stores/diagnosticsStore';
 import type { ConnectivityReport, ProbeTargetId } from '../utils/connectivityProbe';
 import { getAppVersionLabel } from '../config/version';
 import { FORCE_PROXY_STORAGE_KEY, PROXY_URL } from '../config/supabaseHost';
+import { makeStyles, useThemeColors } from '../theme/ThemeContext';
 
 const labelKey = (id: ProbeTargetId): string => `connectionError.probe.${id}`;
 
@@ -39,6 +31,8 @@ const buildDiagnosticText = (report: ConnectivityReport | null): string => {
 
 export const ConnectivityReportPanel: React.FC = () => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const report = useDiagnosticsStore(s => s.lastReport);
   const isProbing = useDiagnosticsStore(s => s.isProbing);
   const runProbe = useDiagnosticsStore(s => s.runProbe);
@@ -89,7 +83,7 @@ export const ConnectivityReportPanel: React.FC = () => {
           void runProbe();
         }}>
         {isProbing ? (
-          <ActivityIndicator size="small" color={COLORS.primary} />
+          <ActivityIndicator size="small" color={colors.primary} />
         ) : (
           <Text style={styles.secondaryButtonText}>{t('connectionError.rerunCheck')}</Text>
         )}
@@ -127,10 +121,10 @@ export const ConnectivityReportPanel: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     width: '100%',
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     borderRadius: 12,
     padding: 16,
     gap: 12,
@@ -138,7 +132,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 14,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
   },
   results: {
     gap: 8,
@@ -153,45 +147,45 @@ const styles = StyleSheet.create({
     height: 10,
     borderRadius: 5,
   },
-  dotOk: { backgroundColor: COLORS.success },
-  dotFail: { backgroundColor: COLORS.error },
+  dotOk: { backgroundColor: colors.success },
+  dotFail: { backgroundColor: colors.error },
   targetLabel: {
     flex: 1,
     fontSize: 13,
-    color: COLORS.text,
+    color: colors.text,
   },
   status: {
     fontSize: 12,
     fontWeight: '600',
   },
-  statusOk: { color: COLORS.success },
-  statusFail: { color: COLORS.error },
+  statusOk: { color: colors.success },
+  statusFail: { color: colors.error },
   latency: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     minWidth: 64,
     textAlign: 'right',
   },
   lastRun: {
     fontSize: 11,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
   },
   noReport: {
     fontSize: 13,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   secondaryButton: {
     paddingVertical: 10,
     paddingHorizontal: 16,
     borderRadius: 10,
     borderWidth: 1,
-    borderColor: COLORS.primary,
+    borderColor: colors.primary,
     alignItems: 'center',
   },
   buttonDisabled: { opacity: 0.5 },
   secondaryButtonText: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontWeight: '600',
   },
   copyBlock: {
@@ -199,14 +193,14 @@ const styles = StyleSheet.create({
   },
   copyLabel: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   copyText: {
     fontSize: 12,
-    color: COLORS.text,
-    backgroundColor: COLORS.background,
+    color: colors.text,
+    backgroundColor: colors.surface,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 8,
     padding: 8,
     minHeight: 100,
@@ -216,7 +210,7 @@ const styles = StyleSheet.create({
     gap: 4,
     paddingTop: 8,
     borderTopWidth: 1,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   toggleRow: {
     flexDirection: 'row',
@@ -226,12 +220,12 @@ const styles = StyleSheet.create({
   toggleLabel: {
     fontSize: 13,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
   },
   toggleHelp: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     lineHeight: 16,
   },
-});
+}));

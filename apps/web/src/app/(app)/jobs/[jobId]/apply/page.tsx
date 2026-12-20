@@ -90,7 +90,7 @@ export default function ApplyPage(): React.JSX.Element {
       <h1 className="mb-4 text-2xl font-bold">{t("apply.title")}</h1>
 
       {job && (
-        <section className="mb-6 rounded-card border border-line bg-white p-4">
+        <section className="mb-6 rounded-card border border-line bg-surface p-4">
           <h2 className="mb-1 text-sm font-semibold text-ink-secondary">
             {t("apply.jobSummary")}
           </h2>

@@ -40,7 +40,7 @@ export const TutorialCard = React.forwardRef<HTMLDivElement, Props>(
         aria-modal="false"
         aria-label={title}
         style={style}
-        className={`pointer-events-auto rounded-card border border-line bg-white p-4 text-ink shadow-xl ${className}`}
+        className={`pointer-events-auto rounded-card border border-line bg-surface p-4 text-ink shadow-xl ${className}`}
       >
         {stepLabel && (
           <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-ink-secondary">
@@ -68,7 +68,7 @@ export const TutorialCard = React.forwardRef<HTMLDivElement, Props>(
               <button
                 type="button"
                 onClick={onPrimary}
-                className="min-h-[40px] rounded-input bg-primary px-4 text-sm font-semibold text-white"
+                className="min-h-[40px] rounded-input bg-primary px-4 text-sm font-semibold text-on-primary"
               >
                 {primaryLabel}
               </button>

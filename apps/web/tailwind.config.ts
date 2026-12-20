@@ -1,24 +1,44 @@
 import type { Config } from "tailwindcss";
-import { COLORS, RADII, SPACING } from "@bystrobarista/core/config/constants";
+import { RADII, SPACING } from "@bystrobarista/core/config/constants";
+import {
+  themeCssVariable,
+  type ThemeColors,
+} from "@bystrobarista/core/config/theme";
 
-// Design tokens come straight from the RN app's constants so the web palette
-// can never drift from mobile. Tailwind's jiti loader compiles the core TS
-// import at config-eval time.
+// Colors resolve to CSS variables generated from the shared theme tokens
+// (see ThemeStyles), so light/dark is a class switch on <html> and opacity
+// modifiers like bg-primary/5 keep working.
+const token = (key: keyof ThemeColors): string =>
+  `rgb(var(${themeCssVariable(key)}) / <alpha-value>)`;
+
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
+  darkMode: "class",
   theme: {
     extend: {
       colors: {
-        primary: COLORS.primary,
-        secondary: COLORS.secondary,
-        accent: COLORS.accent,
-        "bg-secondary": COLORS.backgroundSecondary,
-        ink: COLORS.text,
-        "ink-secondary": COLORS.textSecondary,
-        line: COLORS.border,
-        success: COLORS.success,
-        error: COLORS.error,
-        warning: COLORS.warning,
+        primary: token("primary"),
+        "on-primary": token("onPrimary"),
+        secondary: token("secondary"),
+        accent: token("accent"),
+        "on-accent": token("onAccent"),
+        page: token("background"),
+        surface: token("surface"),
+        "bg-secondary": token("backgroundSecondary"),
+        ink: token("text"),
+        "ink-secondary": token("textSecondary"),
+        line: token("border"),
+        success: token("success"),
+        error: token("error"),
+        warning: token("warning"),
+        "success-surface": token("successSurface"),
+        "on-success-surface": token("onSuccessSurface"),
+        "warning-surface": token("warningSurface"),
+        "on-warning-surface": token("onWarningSurface"),
+        "error-surface": token("errorSurface"),
+        "on-error-surface": token("onErrorSurface"),
+        "info-surface": token("infoSurface"),
+        "on-info-surface": token("onInfoSurface"),
       },
       borderRadius: {
         card: `${RADII.card}px`,

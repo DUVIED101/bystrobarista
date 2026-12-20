@@ -25,7 +25,7 @@ import { ProfileVisibilityBanner } from "@/components/ProfileVisibilityBanner";
 
 function SkeletonCard(): React.JSX.Element {
   return (
-    <div className="mb-3 animate-pulse rounded-card border border-line bg-white p-4">
+    <div className="mb-3 animate-pulse rounded-card border border-line bg-surface p-4">
       <div className="mb-2 h-4 w-2/3 rounded bg-bg-secondary" />
       <div className="mb-2 h-3 w-1/2 rounded bg-bg-secondary" />
       <div className="mb-2 h-3 w-2/5 rounded bg-bg-secondary" />
@@ -103,19 +103,19 @@ function BaristaJobFeed(): React.JSX.Element {
         <Link
           href="/profile/edit"
           data-tour="profile.createCta"
-          className="mb-4 flex items-center justify-between rounded-card border border-[#FCD34D] bg-[#FEF3C7] px-4 py-3"
+          className="mb-4 flex items-center justify-between rounded-card border border-warning bg-warning-surface px-4 py-3"
         >
           <span>
-            <span className="block font-semibold text-[#92400E]">
+            <span className="block font-semibold text-on-warning-surface">
               {t("jobFeed.profileBannerTitle")}
             </span>
-            <span className="block text-sm text-[#92400E]">
+            <span className="block text-sm text-on-warning-surface">
               {t("jobFeed.profileBannerSubtitleNoProfile")}
             </span>
           </span>
           <span
             aria-hidden="true"
-            className="text-2xl font-semibold text-[#92400E]"
+            className="text-2xl font-semibold text-on-warning-surface"
           >
             ›
           </span>
@@ -146,7 +146,7 @@ function BaristaJobFeed(): React.JSX.Element {
           <button
             type="button"
             onClick={() => void jobsQuery.refetch()}
-            className="rounded-input bg-primary px-4 py-2 text-sm font-medium text-white"
+            className="rounded-input bg-primary px-4 py-2 text-sm font-medium text-on-primary"
           >
             {t("jobDetails.retry")}
           </button>

@@ -1,8 +1,8 @@
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet } from 'react-native';
+import { View, Text } from 'react-native';
 import FastImage from 'react-native-fast-image';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { transformedImageUrl } from '../utils/imageTransform';
+import { makeStyles } from '../theme/ThemeContext';
 
 type AvatarProps = {
   size: number;
@@ -26,6 +26,7 @@ const computeInitials = (name?: string | null): string => {
 };
 
 export const Avatar = React.memo<AvatarProps>(({ size, uri, name }) => {
+  const styles = useStyles();
   const radius = size / 2;
   const containerStyle = useMemo(
     () => ({ width: size, height: size, borderRadius: radius }),
@@ -49,17 +50,17 @@ export const Avatar = React.memo<AvatarProps>(({ size, uri, name }) => {
 });
 Avatar.displayName = 'Avatar';
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   image: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
   },
   fallback: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     alignItems: 'center',
     justifyContent: 'center',
   },
   initials: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontWeight: '700',
   },
-});
+}));

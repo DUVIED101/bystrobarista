@@ -12,7 +12,6 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 import { useFocusEffect } from '@react-navigation/native';
 import { useTranslation } from 'react-i18next';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ComplaintService } from '@bystrobarista/core/services/ComplaintService';
 import type { ComplaintListItem, ComplaintRef } from '@bystrobarista/core/types';
 import {
@@ -26,6 +25,7 @@ import {
   formatComplaintDate,
 } from '../../components/complaints/complaintUi';
 import { showErrorToast } from '../../stores/errorToastStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type Props = NativeStackScreenProps<SettingsStackParamList, 'Complaints'>;
 
@@ -38,6 +38,7 @@ type RowProps = {
 
 const ComplaintRow = React.memo<RowProps>(({ item, onOpen }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
   const handlePress = useCallback(() => onOpen(item.ref), [onOpen, item.ref]);
   return (
     <TouchableOpacity
@@ -81,6 +82,8 @@ const ComplaintRow = React.memo<RowProps>(({ item, onOpen }) => {
 
 export const ComplaintsScreen: React.FC<Props> = ({ navigation, route }) => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [tab, setTab] = useState<Tab>(route.params?.tab ?? 'mine');
   const [items, setItems] = useState<ComplaintListItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -105,7 +108,7 @@ export const ComplaintsScreen: React.FC<Props> = ({ navigation, route }) => {
         </TouchableOpacity>
       ),
     });
-  }, [navigation, t]);
+  }, [navigation, t, styles]);
 
   useEffect(() => {
     if (route.params?.tab) setTab(route.params.tab);
@@ -178,7 +181,7 @@ export const ComplaintsScreen: React.FC<Props> = ({ navigation, route }) => {
         {renderTab('against', against)}
       </View>
       {loading ? (
-        <ActivityIndicator style={styles.loader} color={COLORS.primary} />
+        <ActivityIndicator style={styles.loader} color={colors.primary} />
       ) : (
         <FlatList
           data={visible}
@@ -198,16 +201,16 @@ export const ComplaintsScreen: React.FC<Props> = ({ navigation, route }) => {
   );
 };
 
-const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.background },
+const useStyles = makeStyles(colors => ({
+  container: { flex: 1, backgroundColor: colors.background },
   loader: { flex: 1, justifyContent: 'center' },
   headerBack: { paddingHorizontal: 4, paddingVertical: 2 },
-  headerBackText: { fontSize: 28, color: COLORS.primary, lineHeight: 30 },
+  headerBackText: { fontSize: 28, color: colors.primary, lineHeight: 30 },
   tabBar: {
     flexDirection: 'row',
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
   },
   tab: {
     flex: 1,
@@ -219,21 +222,21 @@ const styles = StyleSheet.create({
     borderBottomWidth: 2,
     borderBottomColor: 'transparent',
   },
-  tabActive: { borderBottomColor: COLORS.primary },
-  tabText: { fontSize: 16, fontWeight: '500', color: COLORS.textSecondary },
-  tabTextActive: { color: COLORS.primary, fontWeight: '600' },
+  tabActive: { borderBottomColor: colors.primary },
+  tabText: { fontSize: 16, fontWeight: '500', color: colors.textSecondary },
+  tabTextActive: { color: colors.primary, fontWeight: '600' },
   tabDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#EF4444' },
   list: { padding: 16 },
   emptyList: { flexGrow: 1 },
   emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
-  emptyText: { fontSize: 16, fontWeight: '600', color: COLORS.text, textAlign: 'center' },
-  emptyHint: { fontSize: 14, color: COLORS.textSecondary, textAlign: 'center', marginTop: 8 },
+  emptyText: { fontSize: 16, fontWeight: '600', color: colors.text, textAlign: 'center' },
+  emptyHint: { fontSize: 14, color: colors.textSecondary, textAlign: 'center', marginTop: 8 },
   card: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     borderRadius: 12,
     padding: 16,
     borderWidth: StyleSheet.hairlineWidth,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     marginBottom: 10,
   },
   cardHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
@@ -241,21 +244,21 @@ const styles = StyleSheet.create({
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
-    backgroundColor: COLORS.border,
+    backgroundColor: colors.border,
   },
-  typeChipText: { fontSize: 11, fontWeight: '600', color: COLORS.text },
+  typeChipText: { fontSize: 11, fontWeight: '600', color: colors.text },
   statusBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
-  statusText: { fontSize: 11, color: '#fff', fontWeight: '600' },
-  title: { fontSize: 15, fontWeight: '600', color: COLORS.text, marginBottom: 2 },
-  subtitle: { fontSize: 13, color: COLORS.textSecondary, marginBottom: 2 },
-  reasons: { fontSize: 13, color: COLORS.text, marginTop: 2, marginBottom: 8 },
+  statusText: { fontSize: 11, color: colors.onAccent, fontWeight: '600' },
+  title: { fontSize: 15, fontWeight: '600', color: colors.text, marginBottom: 2 },
+  subtitle: { fontSize: 13, color: colors.textSecondary, marginBottom: 2 },
+  reasons: { fontSize: 13, color: colors.text, marginTop: 2, marginBottom: 8 },
   cardFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  date: { fontSize: 12, color: COLORS.textSecondary },
+  date: { fontSize: 12, color: colors.textSecondary },
   replyBadge: {
     paddingHorizontal: 8,
     paddingVertical: 3,
     borderRadius: 999,
-    backgroundColor: '#FEE2E2',
+    backgroundColor: colors.errorSurface,
   },
-  replyBadgeText: { fontSize: 11, fontWeight: '600', color: '#B91C1C' },
-});
+  replyBadgeText: { fontSize: 11, fontWeight: '600', color: colors.onErrorSurface },
+}));

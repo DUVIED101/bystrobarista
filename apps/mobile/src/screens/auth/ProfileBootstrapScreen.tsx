@@ -3,7 +3,6 @@ import {
   Alert,
   View,
   Text,
-  StyleSheet,
   ActivityIndicator,
   TouchableOpacity,
   SafeAreaView,
@@ -14,8 +13,10 @@ import { useNavigation } from '@react-navigation/native';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { supabase } from '../../config/supabase';
 import { useAuthStore } from '@bystrobarista/core/stores/authStore';
-import { COLORS } from '@bystrobarista/core/config/constants';
-import { readPendingAccountType, clearPendingAccountType } from '@bystrobarista/core/utils/socialAuthStash';
+import {
+  readPendingAccountType,
+  clearPendingAccountType,
+} from '@bystrobarista/core/utils/socialAuthStash';
 import { consumeStashedConsent } from '@bystrobarista/core/utils/consentStash';
 import {
   getOutstandingLegalAcceptances,
@@ -25,6 +26,7 @@ import type { LegalDocumentKind } from '@bystrobarista/core/config/legalVersions
 import type { BootstrapStackParamList } from '../../navigation/BootstrapStack';
 import type { AccountType, User } from '@bystrobarista/core/types';
 import type { UserId } from '@bystrobarista/core/types/ids';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type SignupMetadata = {
   account_type?: string;
@@ -63,6 +65,8 @@ const toUser = (row: ProfileRow): User => ({
 
 export const ProfileBootstrapScreen: React.FC = () => {
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const navigation = useNavigation<BootstrapNav>();
   const [error, setError] = useState<string | null>(null);
   const [isWorking, setIsWorking] = useState(true);
@@ -271,7 +275,7 @@ export const ProfileBootstrapScreen: React.FC = () => {
   if (isWorking) {
     return (
       <View style={styles.container}>
-        <ActivityIndicator size="large" color={COLORS.primary} />
+        <ActivityIndicator size="large" color={colors.primary} />
         <Text style={styles.message}>{t('auth.profileBootstrap.working')}</Text>
       </View>
     );
@@ -341,7 +345,7 @@ export const ProfileBootstrapScreen: React.FC = () => {
             disabled={isAcceptingConsent}
             activeOpacity={0.85}>
             {isAcceptingConsent ? (
-              <ActivityIndicator color={COLORS.background} />
+              <ActivityIndicator color={colors.onPrimary} />
             ) : (
               <Text style={styles.primaryButtonText}>
                 {t('auth.profileBootstrap.consentAccept')}
@@ -379,33 +383,33 @@ export const ProfileBootstrapScreen: React.FC = () => {
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
     paddingHorizontal: 32,
   },
   message: {
     marginTop: 16,
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   title: {
     fontSize: 20,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   errorText: {
     fontSize: 14,
-    color: COLORS.error,
+    color: colors.error,
     textAlign: 'center',
     marginBottom: 24,
   },
   primaryButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     borderRadius: 999,
     paddingVertical: 14,
     paddingHorizontal: 24,
@@ -417,7 +421,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   primaryButtonText: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -427,12 +431,12 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
   secondaryButtonText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 14,
   },
   consentSafeArea: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   consentScroll: {
     flex: 1,
@@ -445,18 +449,18 @@ const styles = StyleSheet.create({
   consentTitle: {
     fontSize: 22,
     fontWeight: '700',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 12,
   },
   consentBody: {
     fontSize: 15,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 24,
     lineHeight: 22,
   },
   consentIntro: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     fontWeight: '600',
     marginBottom: 12,
   },
@@ -471,18 +475,18 @@ const styles = StyleSheet.create({
     height: 22,
     borderRadius: 4,
     borderWidth: 1.5,
-    borderColor: COLORS.border,
-    backgroundColor: COLORS.background,
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 2,
   },
   checkboxChecked: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   checkboxMark: {
-    color: COLORS.background,
+    color: colors.onPrimary,
     fontSize: 14,
     fontWeight: '700',
     lineHeight: 16,
@@ -490,11 +494,11 @@ const styles = StyleSheet.create({
   consentLabel: {
     flex: 1,
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
     lineHeight: 20,
   },
   consentLink: {
-    color: COLORS.primary,
+    color: colors.primary,
     textDecorationLine: 'underline',
   },
-});
+}));

@@ -13,7 +13,7 @@ import {
 } from "@bystrobarista/core/utils/profileVisibility";
 
 const bannerClass =
-  "mb-4 rounded-card border border-[#FCD34D] bg-[#FEF3C7] px-4 py-3 text-[#92400E]";
+  "mb-4 rounded-card border border-warning bg-warning-surface px-4 py-3 text-on-warning-surface";
 
 export function ProfileVisibilityBanner({
   profile,
@@ -61,7 +61,7 @@ export function ProfileVisibilityBanner({
           <p className="mt-0.5 text-sm">
             {t("profileVisibility.notLooking.body")}
           </p>
-          <label className="mt-2 flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-input bg-white/70 px-3 py-2">
+          <label className="mt-2 flex min-h-[44px] cursor-pointer items-center justify-between gap-3 rounded-input bg-surface/70 px-3 py-2">
             <span className="text-sm font-medium">
               {t("profileVisibility.notLooking.toggle")}
             </span>
@@ -89,7 +89,7 @@ export function ProfileVisibilityBanner({
           </p>
           <Link
             href="/profile/edit"
-            className="mt-2 inline-block rounded-card bg-primary px-4 py-2 text-sm font-semibold text-white"
+            className="mt-2 inline-block rounded-card bg-primary px-4 py-2 text-sm font-semibold text-on-primary"
           >
             {t("profileVisibility.belowThreshold.cta")}
           </Link>

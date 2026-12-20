@@ -1,10 +1,10 @@
 import React, { useEffect, useState } from 'react';
-import { ActivityIndicator, StyleSheet } from 'react-native';
+import { ActivityIndicator } from 'react-native';
 import type { NativeStackScreenProps } from '@react-navigation/native-stack';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { ComplaintService } from '@bystrobarista/core/services/ComplaintService';
 import type { ApplicationId, ComplaintRef, DisputeId } from '@bystrobarista/core/types';
 import { ComplaintDetailsView } from '../../components/complaints/ComplaintDetailsView';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type ParamList = {
   DisputeDetails: { applicationId?: string; disputeId?: string };
@@ -14,6 +14,8 @@ type Props = NativeStackScreenProps<ParamList, 'DisputeDetails'>;
 
 export const DisputeDetailsScreen: React.FC<Props> = ({ route }) => {
   const { applicationId, disputeId } = route.params;
+  const styles = useStyles();
+  const colors = useThemeColors();
   const [complaintRef, setComplaintRef] = useState<ComplaintRef | null>(
     disputeId ? { kind: 'dispute', id: disputeId as DisputeId } : null
   );
@@ -41,11 +43,11 @@ export const DisputeDetailsScreen: React.FC<Props> = ({ route }) => {
   }, [applicationId, disputeId]);
 
   if (resolving) {
-    return <ActivityIndicator style={styles.loader} color={COLORS.primary} />;
+    return <ActivityIndicator style={styles.loader} color={colors.primary} />;
   }
   return <ComplaintDetailsView complaintRef={complaintRef} />;
 };
 
-const styles = StyleSheet.create({
-  loader: { flex: 1, justifyContent: 'center', backgroundColor: COLORS.background },
-});
+const useStyles = makeStyles(colors => ({
+  loader: { flex: 1, justifyContent: 'center', backgroundColor: colors.background },
+}));

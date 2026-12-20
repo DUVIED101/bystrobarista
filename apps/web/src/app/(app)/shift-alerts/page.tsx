@@ -100,7 +100,7 @@ function ShiftAlertContent(): React.JSX.Element {
           type="button"
           disabled={busy}
           onClick={() => void handleCancel()}
-          className="rounded-card bg-error px-4 py-2.5 text-sm font-semibold text-white disabled:opacity-50"
+          className="rounded-card bg-error px-4 py-2.5 text-sm font-semibold text-on-accent disabled:opacity-50"
         >
           {t("shifts.noResponseAlert.cancelAction")}
         </button>

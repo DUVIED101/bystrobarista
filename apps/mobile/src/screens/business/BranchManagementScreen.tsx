@@ -6,7 +6,6 @@ import {
   TouchableOpacity,
   StyleSheet,
   SafeAreaView,
-  StatusBar,
   ScrollView,
   ActivityIndicator,
   Alert,
@@ -18,7 +17,6 @@ import {
 import { useTranslation } from 'react-i18next';
 import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import type { RouteProp } from '@react-navigation/native';
-import { COLORS } from '@bystrobarista/core/config/constants';
 import { EquipmentChips } from '../../components/EquipmentChips';
 import {
   BusinessService,
@@ -41,6 +39,7 @@ import { showErrorToast, showSuccessToast } from '../../stores/errorToastStore';
 import { handleApiError } from '../../utils/handleApiError';
 import { isAccountBlocked } from '@bystrobarista/core/utils/errorHandler';
 import { useTutorialStore } from '@bystrobarista/core/stores/tutorialStore';
+import { makeStyles, useThemeColors } from '../../theme/ThemeContext';
 
 type BusinessStackParamList = {
   BusinessProfileSetup: undefined;
@@ -65,6 +64,7 @@ type BranchRowProps = {
 const BranchRow = React.memo<BranchRowProps>(
   ({ branch, onEdit, onDelete, onAddPhoto, onRemovePhoto, onOpenCheatSheet }) => {
     const { t } = useTranslation();
+    const styles = useStyles();
     const handleAdd = useCallback(() => onAddPhoto(branch.id), [branch.id, onAddPhoto]);
     const handleRemove = useCallback(
       (photoUrl: string) => onRemovePhoto(branch.id, photoUrl),
@@ -121,6 +121,8 @@ const BranchRow = React.memo<BranchRowProps>(
 export const BranchManagementScreen: React.FC<Props> = ({ route, navigation }) => {
   const { businessId } = route.params;
   const { t } = useTranslation();
+  const styles = useStyles();
+  const colors = useThemeColors();
   const ownerId = useAuthStore(s => s.user?.id);
 
   const [branches, setBranches] = useState<Branch[]>([]);
@@ -486,7 +488,7 @@ export const BranchManagementScreen: React.FC<Props> = ({ route, navigation }) =
     return (
       <SafeAreaView style={styles.container}>
         <View style={styles.loadingContainer}>
-          <ActivityIndicator size="large" color={COLORS.primary} />
+          <ActivityIndicator size="large" color={colors.primary} />
         </View>
       </SafeAreaView>
     );
@@ -512,7 +514,6 @@ export const BranchManagementScreen: React.FC<Props> = ({ route, navigation }) =
 
   return (
     <SafeAreaView style={styles.container}>
-      <StatusBar barStyle="dark-content" backgroundColor={COLORS.background} />
       <View style={styles.header}>
         <Text style={styles.title}>{t('branches.title')}</Text>
       </View>
@@ -528,7 +529,7 @@ export const BranchManagementScreen: React.FC<Props> = ({ route, navigation }) =
             <RefreshControl
               refreshing={isRefreshing}
               onRefresh={handleRefresh}
-              tintColor={COLORS.primary}
+              tintColor={colors.primary}
             />
           }>
           {isAddingBranch && (
@@ -644,7 +645,7 @@ export const BranchManagementScreen: React.FC<Props> = ({ route, navigation }) =
                 onPress={handleSaveBranch}
                 disabled={isSaveDisabled}>
                 {isSaving ? (
-                  <ActivityIndicator color="#fff" />
+                  <ActivityIndicator color={colors.onPrimary} />
                 ) : (
                   <Text style={styles.saveButtonText}>{saveLabel}</Text>
                 )}
@@ -686,10 +687,10 @@ export const BranchManagementScreen: React.FC<Props> = ({ route, navigation }) =
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   container: {
     flex: 1,
-    backgroundColor: COLORS.background,
+    backgroundColor: colors.background,
   },
   loadingContainer: {
     flex: 1,
@@ -699,13 +700,13 @@ const styles = StyleSheet.create({
   header: {
     padding: 16,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderBottomColor: colors.border,
+    backgroundColor: colors.surface,
   },
   title: {
     fontSize: 24,
     fontWeight: 'bold',
-    color: COLORS.text,
+    color: colors.text,
   },
   flex: {
     flex: 1,
@@ -718,12 +719,13 @@ const styles = StyleSheet.create({
   },
   formContainer: {
     padding: 20,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     marginBottom: 20,
     borderBottomWidth: 1,
-    borderBottomColor: COLORS.border,
+    borderBottomColor: colors.border,
   },
   formTitle: {
+    color: colors.text,
     fontSize: 20,
     fontWeight: '600',
     marginBottom: 20,
@@ -734,46 +736,47 @@ const styles = StyleSheet.create({
   label: {
     fontSize: 16,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     marginBottom: 8,
   },
   required: {
-    color: COLORS.error,
+    color: colors.error,
   },
   input: {
+    color: colors.text,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: 12,
     padding: 12,
     fontSize: 16,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   inputError: {
-    borderColor: COLORS.error,
+    borderColor: colors.error,
   },
   errorText: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 12,
     marginTop: 4,
   },
   addressHintMuted: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 12,
     marginTop: 4,
   },
   addressHintFound: {
-    color: COLORS.success,
+    color: colors.success,
     fontSize: 12,
     marginTop: 4,
   },
   addressHintNotFound: {
-    color: COLORS.warning,
+    color: colors.warning,
     fontSize: 12,
     marginTop: 4,
   },
   hint: {
     fontSize: 12,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginTop: 4,
   },
   coordinatesRow: {
@@ -793,22 +796,22 @@ const styles = StyleSheet.create({
     paddingVertical: 8,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: COLORS.border,
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   equipmentChipSelected: {
-    backgroundColor: COLORS.primary,
-    borderColor: COLORS.primary,
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
   equipmentChipText: {
     fontSize: 14,
-    color: COLORS.text,
+    color: colors.text,
   },
   equipmentChipTextSelected: {
-    color: '#fff',
+    color: colors.onPrimary,
   },
   saveButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     padding: 16,
     borderRadius: 999,
     alignItems: 'center',
@@ -818,7 +821,7 @@ const styles = StyleSheet.create({
     opacity: 0.6,
   },
   saveButtonText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
@@ -826,6 +829,7 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   sectionTitle: {
+    color: colors.text,
     fontSize: 18,
     fontWeight: '600',
     marginBottom: 16,
@@ -836,34 +840,34 @@ const styles = StyleSheet.create({
   },
   emptyText: {
     fontSize: 16,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 8,
   },
   emptySubtext: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     textAlign: 'center',
     marginBottom: 20,
   },
   emptyCta: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingHorizontal: 24,
     paddingVertical: 14,
     borderRadius: 999,
     alignItems: 'center',
   },
   emptyCtaText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
   branchCard: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     padding: 16,
     borderRadius: 12,
     marginBottom: 12,
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
   },
   branchHeader: {
     flexDirection: 'row',
@@ -874,7 +878,7 @@ const styles = StyleSheet.create({
   branchName: {
     fontSize: 18,
     fontWeight: '600',
-    color: COLORS.text,
+    color: colors.text,
     flex: 1,
   },
   cheatSheetButton: {
@@ -884,16 +888,16 @@ const styles = StyleSheet.create({
     marginTop: 12,
     paddingTop: 12,
     borderTopWidth: StyleSheet.hairlineWidth,
-    borderTopColor: COLORS.border,
+    borderTopColor: colors.border,
   },
   cheatSheetButtonText: {
     fontSize: 15,
     fontWeight: '600',
-    color: COLORS.primary,
+    color: colors.primary,
   },
   cheatSheetChevron: {
     fontSize: 20,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   branchActions: {
     flexDirection: 'row',
@@ -901,17 +905,17 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   editButton: {
-    color: COLORS.primary,
+    color: colors.primary,
     fontSize: 14,
     fontWeight: '600',
   },
   deleteButton: {
-    color: COLORS.error,
+    color: colors.error,
     fontSize: 14,
   },
   branchAddress: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 4,
   },
   metroRow: {
@@ -922,11 +926,11 @@ const styles = StyleSheet.create({
   metroIcon: {
     fontSize: 16,
     marginRight: 4,
-    color: COLORS.primary,
+    color: colors.primary,
   },
   branchMetro: {
     fontSize: 14,
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   equipmentContainer: {
     flexDirection: 'row',
@@ -934,13 +938,13 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   equipmentBadge: {
-    backgroundColor: COLORS.backgroundSecondary,
+    backgroundColor: colors.backgroundSecondary,
     paddingHorizontal: 8,
     paddingVertical: 4,
     borderRadius: 12,
   },
   equipmentText: {
     fontSize: 12,
-    color: COLORS.text,
+    color: colors.text,
   },
-});
+}));

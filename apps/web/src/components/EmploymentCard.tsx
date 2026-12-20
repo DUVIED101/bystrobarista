@@ -45,7 +45,7 @@ export function EmploymentCard({
     .join(" · ");
 
   return (
-    <div className="mb-3 rounded-card border border-line bg-white p-4">
+    <div className="mb-3 rounded-card border border-line bg-surface p-4">
       <div className="flex items-start justify-between gap-2">
         <Link
           href={`/baristas/${employment.baristaId}`}
@@ -58,7 +58,7 @@ export function EmploymentCard({
               className="h-12 w-12 rounded-full object-cover"
             />
           ) : (
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-sm font-bold text-white">
+            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-sm font-bold text-on-primary">
               {name[0]}
             </div>
           )}
@@ -69,7 +69,7 @@ export function EmploymentCard({
           </div>
         </Link>
         <span
-          className={`shrink-0 rounded-chip px-2 py-1 text-xs font-semibold text-white ${EMPLOYMENT_BADGE[employment.status]}`}
+          className={`shrink-0 rounded-chip px-2 py-1 text-xs font-semibold text-on-accent ${EMPLOYMENT_BADGE[employment.status]}`}
         >
           {t(`employment.stageShort.${employment.status}`)}
         </span>

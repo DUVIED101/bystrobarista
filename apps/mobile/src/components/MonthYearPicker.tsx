@@ -1,9 +1,10 @@
 import React, { useMemo, useState } from 'react';
-import { Modal, Platform, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Modal, Platform, Pressable, Text, TouchableOpacity, View } from 'react-native';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { Picker } from '@react-native-picker/picker';
 import { useTranslation } from 'react-i18next';
-import { COLORS, RADII } from '@bystrobarista/core/config/constants';
+import { RADII } from '@bystrobarista/core/config/constants';
+import { makeStyles } from '../theme/ThemeContext';
 
 type Props = {
   value: { year: number; month: number } | null;
@@ -39,6 +40,7 @@ export const MonthYearPicker: React.FC<Props> = ({
   maxYear,
 }) => {
   const { t, i18n } = useTranslation();
+  const styles = useStyles();
   const locale = i18n.language === 'ru' ? 'ru-RU' : 'en-US';
   const resolvedPlaceholder =
     placeholder ?? t('monthYearPicker.placeholder', { defaultValue: 'Выбрать' });
@@ -158,30 +160,30 @@ export const MonthYearPicker: React.FC<Props> = ({
   );
 };
 
-const styles = StyleSheet.create({
+const useStyles = makeStyles(colors => ({
   label: {
     fontSize: 13,
     fontWeight: '500',
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     marginBottom: 4,
   },
   button: {
     borderWidth: 1,
-    borderColor: COLORS.border,
+    borderColor: colors.border,
     borderRadius: RADII.input,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
   },
   buttonDisabled: {
     opacity: 0.4,
   },
   text: {
     fontSize: 15,
-    color: COLORS.text,
+    color: colors.text,
   },
   placeholderText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
   },
   backdrop: {
     flex: 1,
@@ -189,7 +191,7 @@ const styles = StyleSheet.create({
     justifyContent: 'flex-end',
   },
   sheet: {
-    backgroundColor: '#fff',
+    backgroundColor: colors.surface,
     paddingHorizontal: 16,
     paddingTop: 12,
     paddingBottom: 24,
@@ -204,7 +206,7 @@ const styles = StyleSheet.create({
   },
   wheelItem: {
     fontSize: 20,
-    color: '#000',
+    color: colors.text,
   },
   sheetActions: {
     flexDirection: 'row',
@@ -217,19 +219,19 @@ const styles = StyleSheet.create({
     paddingHorizontal: 16,
   },
   cancelText: {
-    color: COLORS.textSecondary,
+    color: colors.textSecondary,
     fontSize: 16,
     fontWeight: '500',
   },
   doneButton: {
-    backgroundColor: COLORS.primary,
+    backgroundColor: colors.primary,
     paddingVertical: 12,
     paddingHorizontal: 24,
     borderRadius: RADII.pill,
   },
   doneText: {
-    color: '#fff',
+    color: colors.onPrimary,
     fontSize: 16,
     fontWeight: '600',
   },
-});
+}));

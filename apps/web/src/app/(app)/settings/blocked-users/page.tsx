@@ -42,7 +42,7 @@ export default function BlockedUsersPage(): React.JSX.Element {
           </p>
         </div>
       ) : (
-        <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-white">
+        <div className="divide-y divide-line overflow-hidden rounded-card border border-line bg-surface">
           {blocked.map((entry) => (
             <div
               key={entry.userId}
