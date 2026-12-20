@@ -50,6 +50,9 @@ const TAB_BAR_HEIGHT = 49;
 const SPOTLIGHT_REMEASURE_MS = 250;
 const HINT_REMEASURE_MS = 500;
 const FADE_MS = 180;
+// The welcome card appears the instant MainTabs mounts after sign-up, often
+// under a finger still tapping through registration; ignore that carry-over.
+const CARD_TAP_GUARD_MS = 600;
 
 const sameRect = (a: Rect | null, b: Rect | null): boolean =>
   a === b ||
@@ -99,6 +102,7 @@ export const TutorialOverlay: React.FC = () => {
   const [collapsedKey, setCollapsedKey] = useState<TutorialStepKey | null>(null);
   const [reduceMotion, setReduceMotion] = useState(false);
   const opacity = useRef(new Animated.Value(0)).current;
+  const shownAtRef = useRef(0);
 
   const active = status === 'active' && holdsCount === 0 && currentStep !== null;
 
@@ -227,6 +231,7 @@ export const TutorialOverlay: React.FC = () => {
       : null;
   useEffect(() => {
     if (!visibleKey) return;
+    shownAtRef.current = Date.now();
     if (reduceMotion) {
       opacity.setValue(1);
       return;
@@ -288,9 +293,15 @@ export const TutorialOverlay: React.FC = () => {
             title={title}
             body={body}
             primaryLabel={t('tutorial.common.start')}
-            onPrimary={() => store.completeStep(stepKey)}
+            onPrimary={() => {
+              if (Date.now() - shownAtRef.current >= CARD_TAP_GUARD_MS) {
+                store.completeStep(stepKey);
+              }
+            }}
             tertiaryLabel={skipAllLabel}
-            onTertiary={() => store.skipAll()}
+            onTertiary={() => {
+              if (Date.now() - shownAtRef.current >= CARD_TAP_GUARD_MS) store.skipAll();
+            }}
             maxBodyHeight={maxBodyHeight}
             style={{ width: cardWidth }}
           />

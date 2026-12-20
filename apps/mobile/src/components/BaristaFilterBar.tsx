@@ -309,15 +309,10 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
           )}
 
           <TouchableOpacity
-            style={[styles.filterChip, selectedEquipmentCount > 0 && styles.filterChipActive]}
-            onPress={() => setShowEquipmentModal(true)}>
-            <Text
-              style={[
-                styles.filterChipText,
-                selectedEquipmentCount > 0 && styles.filterChipTextActive,
-              ]}>
-              {t('baristaFilterBar.equipment', { defaultValue: 'Оборудование' })}
-              {selectedEquipmentCount > 0 && ` (${selectedEquipmentCount})`}
+            style={[styles.filterChip, hasCity && styles.filterChipActive]}
+            onPress={() => setShowCityModal(true)}>
+            <Text style={[styles.filterChipText, hasCity && styles.filterChipTextActive]}>
+              {cityLabel}
             </Text>
           </TouchableOpacity>
 
@@ -361,10 +356,15 @@ export const BaristaFilterBar = React.memo<BaristaFilterBarProps>(
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={[styles.filterChip, hasCity && styles.filterChipActive]}
-            onPress={() => setShowCityModal(true)}>
-            <Text style={[styles.filterChipText, hasCity && styles.filterChipTextActive]}>
-              {cityLabel}
+            style={[styles.filterChip, selectedEquipmentCount > 0 && styles.filterChipActive]}
+            onPress={() => setShowEquipmentModal(true)}>
+            <Text
+              style={[
+                styles.filterChipText,
+                selectedEquipmentCount > 0 && styles.filterChipTextActive,
+              ]}>
+              {t('baristaFilterBar.equipment', { defaultValue: 'Оборудование' })}
+              {selectedEquipmentCount > 0 && ` (${selectedEquipmentCount})`}
             </Text>
           </TouchableOpacity>
 

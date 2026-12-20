@@ -317,30 +317,16 @@ export default function BaristasPage(): React.JSX.Element {
         <div className="mb-4 flex flex-col gap-4 rounded-card border border-line bg-surface p-4">
           <div className="flex flex-col gap-1.5">
             <span className={filterLabel}>
-              {t("baristaFilterBar.equipment")}
+              {t("baristaFilterBar.cityPlaceholder")}
             </span>
-            <div className="flex flex-wrap gap-2">
-              {EQUIPMENT_TYPES.map((equipment) => (
-                <button
-                  key={equipment}
-                  type="button"
-                  onClick={() =>
-                    setFilters({
-                      ...filters,
-                      equipment: toggleIn(
-                        filters.equipment,
-                        equipment as Equipment,
-                      ),
-                    })
-                  }
-                  className={chip(
-                    Boolean(filters.equipment?.includes(equipment)),
-                  )}
-                >
-                  {equipment}
-                </button>
-              ))}
-            </div>
+            <CitySelect
+              value={filters.city}
+              onChange={(code) =>
+                setFilters({ ...filters, city: code, metroStations: undefined })
+              }
+              allowAny
+              className={chip(filters.city !== undefined)}
+            />
           </div>
 
           <div className="flex flex-col gap-1.5">
@@ -425,16 +411,30 @@ export default function BaristasPage(): React.JSX.Element {
 
           <div className="flex flex-col gap-1.5">
             <span className={filterLabel}>
-              {t("baristaFilterBar.cityPlaceholder")}
+              {t("baristaFilterBar.equipment")}
             </span>
-            <CitySelect
-              value={filters.city}
-              onChange={(code) =>
-                setFilters({ ...filters, city: code, metroStations: undefined })
-              }
-              allowAny
-              className={chip(filters.city !== undefined)}
-            />
+            <div className="flex flex-wrap gap-2">
+              {EQUIPMENT_TYPES.map((equipment) => (
+                <button
+                  key={equipment}
+                  type="button"
+                  onClick={() =>
+                    setFilters({
+                      ...filters,
+                      equipment: toggleIn(
+                        filters.equipment,
+                        equipment as Equipment,
+                      ),
+                    })
+                  }
+                  className={chip(
+                    Boolean(filters.equipment?.includes(equipment)),
+                  )}
+                >
+                  {equipment}
+                </button>
+              ))}
+            </div>
           </div>
 
           <label className="flex flex-col gap-1.5">
