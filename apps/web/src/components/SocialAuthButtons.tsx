@@ -51,13 +51,19 @@ const GSI_SCALE = 1.4;
 
 type GsiState = "loading" | "ready" | "unavailable";
 
-function Spinner({ light }: { light: boolean }): React.JSX.Element {
+function Spinner({
+  light,
+  className = "",
+}: {
+  light: boolean;
+  className?: string;
+}): React.JSX.Element {
   return (
     <span
       aria-hidden="true"
       className={`h-5 w-5 animate-spin rounded-full border-2 border-t-transparent ${
         light ? "border-white" : "border-ink"
-      }`}
+      } ${className}`}
     />
   );
 }
@@ -303,10 +309,10 @@ export function SocialAuthButtons({
             disabled={locked}
             aria-label={t("auth.social.appleLabel")}
             title={t("auth.social.appleLabel")}
-            className={`${buttonBase} bg-black text-white`}
+            className={`${buttonBase} bg-black text-white dark:bg-white dark:text-black`}
           >
             {busy === "apple" ? (
-              <Spinner light />
+              <Spinner light className="dark:border-black" />
             ) : (
               <MdiIcon path={mdiApple} size={28} />
             )}
@@ -317,9 +323,15 @@ export function SocialAuthButtons({
             className="relative flex h-14 w-14 items-center justify-center"
             aria-busy={busy === "google"}
           >
+            {/* Google's button lives in a cross-origin iframe with the default
+                light scheme; inside our dark tree Chrome paints an opaque
+                white backdrop behind it unless the schemes match. */}
             <div
               ref={gsiContainer}
-              style={{ transform: `scale(${GSI_SCALE})` }}
+              style={{
+                transform: `scale(${GSI_SCALE})`,
+                colorScheme: "light",
+              }}
             />
             {busy === "google" && (
               <div className="absolute inset-0 flex items-center justify-center rounded-full bg-white/80">
