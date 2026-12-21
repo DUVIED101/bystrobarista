@@ -10,7 +10,11 @@ import { ReviewService } from "@bystrobarista/core/services/ReviewService";
 import { useAuthStore } from "@bystrobarista/core/stores/authStore";
 import { isPermanentApplication } from "@bystrobarista/core/utils/employment";
 import { getShiftEnd } from "@bystrobarista/core/utils/shiftLifecycle";
-import type { ApplicationId, UserId } from "@bystrobarista/core/types/ids";
+import type {
+  ApplicationId,
+  BranchId,
+  UserId,
+} from "@bystrobarista/core/types/ids";
 import { APPLICATION_BADGE, applicationStatusLabel } from "@/lib/applicationUi";
 import { formatDateOnly } from "@/lib/dates";
 import { EMPLOYMENT_BADGE } from "@/lib/employmentUi";
@@ -18,6 +22,7 @@ import { useEmploymentActions } from "@/hooks/useEmploymentActions";
 import { EmploymentStagePanel } from "@/components/EmploymentStagePanel";
 import { EndEmploymentModal } from "@/components/EndEmploymentModal";
 import { ReviewModal } from "@/components/ReviewModal";
+import { CheatSheetCard } from "@/components/CheatSheetCard";
 
 // Port of ApplicationDetailsScreen (barista side): status, job summary,
 // cover letter, completion banners, withdraw / mark-complete / review /
@@ -203,6 +208,13 @@ export default function ApplicationDetailsPage(): React.JSX.Element {
             </p>
           )}
         </section>
+      )}
+
+      {job?.branchId && (
+        <CheatSheetCard
+          branchId={job.branchId as BranchId}
+          status={application.status}
+        />
       )}
 
       {application.coverLetter && (

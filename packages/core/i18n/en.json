@@ -1412,6 +1412,8 @@
     "removeTechCard": "Remove recipe",
     "notes": "Good to know",
     "notesPlaceholder": "Where the keys are, how to close the register, what to do before leaving",
+    "photoUploadFailed": "Couldn't upload the photo",
+    "saveFailed": "Couldn't save the cheat sheet",
     "saved": "Cheat sheet saved"
   },
   "workloadType": {
