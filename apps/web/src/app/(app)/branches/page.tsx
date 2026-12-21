@@ -2,6 +2,7 @@
 
 /* eslint-disable @next/next/no-img-element */
 
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -649,6 +650,15 @@ export default function BranchesPage(): React.JSX.Element {
                   </span>
                 </div>
               </div>
+              <Link
+                href={`/branches/${branch.id}/cheat-sheet?name=${encodeURIComponent(branch.name)}`}
+                className="mt-3 flex items-center justify-between border-t border-line pt-3 text-sm font-semibold text-primary"
+              >
+                {t("cheatSheet.openEditor")}
+                <span aria-hidden="true" className="text-ink-secondary">
+                  ›
+                </span>
+              </Link>
             </div>
           ))}
         </>
