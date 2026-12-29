@@ -11,6 +11,7 @@ import {
   type JwtClaims,
 } from "@bystrobarista/core/utils/jwtClaims";
 import { signPayload, verifyPayload } from "@/lib/signedCookie";
+import { SERVER_SUPABASE_URL } from "@/lib/serverSupabase";
 
 type CookieToSet = { name: string; value: string; options?: CookieOptions };
 
@@ -87,7 +88,7 @@ async function getJwks(): Promise<Jwks | undefined> {
   }
   try {
     const res = await fetch(
-      `${process.env.NEXT_PUBLIC_SUPABASE_URL}/auth/v1/.well-known/jwks.json`,
+      `${SERVER_SUPABASE_URL}/auth/v1/.well-known/jwks.json`,
       {
         headers: { apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY! },
         signal: AbortSignal.timeout(JWKS_FETCH_TIMEOUT_MS),
@@ -133,7 +134,7 @@ export async function middleware(request: NextRequest) {
   let response = NextResponse.next({ request });
 
   const supabase = createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    SERVER_SUPABASE_URL,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       // The browser side is plain supabase-js over our own cookie storage

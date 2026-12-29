@@ -1,15 +1,14 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { STABLE_STORAGE_KEY } from "@bystrobarista/core/config/authStorage";
+import { SERVER_SUPABASE_URL } from "@/lib/serverSupabase";
 
 type CookieToSet = { name: string; value: string; options?: CookieOptions };
 
-// Server components / route handlers always hit Supabase directly — Vercel's
-// edge isn't behind Russian ISP blocks, only browsers are.
 export function createSupabaseServerClient() {
   const cookieStore = cookies();
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    SERVER_SUPABASE_URL,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       // Pin the cookie name to the project-stable key the browser client
