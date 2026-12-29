@@ -1,6 +1,7 @@
 import { createServerClient, type CookieOptions } from "@supabase/ssr";
 import type { NextRequest, NextResponse } from "next/server";
 import { STABLE_STORAGE_KEY } from "@bystrobarista/core/config/authStorage";
+import { SERVER_SUPABASE_URL } from "@/lib/serverSupabase";
 
 type CookieToSet = { name: string; value: string; options?: CookieOptions };
 
@@ -12,7 +13,7 @@ export function createSupabaseRouteClient(
   response: NextResponse,
 ) {
   return createServerClient(
-    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    SERVER_SUPABASE_URL,
     process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
     {
       // The browser side is plain supabase-js over our own cookie storage

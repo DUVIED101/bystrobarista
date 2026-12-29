@@ -7,6 +7,7 @@ import {
 import { OAUTH_STATE_COOKIE, readOAuthState } from "@/lib/oauthState";
 import { siteOrigin } from "@/lib/siteOrigin";
 import { createSupabaseRouteClient } from "@/lib/supabase/route";
+import { SERVER_SUPABASE_URL } from "@/lib/serverSupabase";
 
 const YANDEX_TOKEN_URL = "https://oauth.yandex.ru/token";
 
@@ -74,7 +75,7 @@ export async function GET(request: NextRequest): Promise<NextResponse> {
 
   const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
   const exchangeRes = await fetch(
-    `${process.env.NEXT_PUBLIC_SUPABASE_URL}/functions/v1/yandex-oauth-exchange`,
+    `${SERVER_SUPABASE_URL}/functions/v1/yandex-oauth-exchange`,
     {
       method: "POST",
       headers: {
